@@ -4,10 +4,12 @@ import "../styles/fonts.css";
 import "../styles/base.css";
 import "../styles/variables.css";
 import "../styles/utilites.css";
+
+const isLocalEnv = import.meta.env.APP_ENV === "local";
 ---
 
 <!doctype html>
-<html lang="ru" class="page">
+<html lang="ru" class:list={["page", { "page--local": isLocalEnv }]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -26,8 +28,11 @@ import "../styles/utilites.css";
     overflow-x: hidden;
 
     scrollbar-gutter: stable;
-    scroll-behavior: smooth;
     scroll-padding-top: var(--scroll-padding-top);
+  }
+
+  .page:not(.page--local) {
+    scroll-behavior: smooth;
   }
 
   .page__body {
