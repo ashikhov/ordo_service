@@ -11,6 +11,45 @@ import PracticalSolutionCard from "./PracticalSolutionCard.astro";
       Почему <span class="text-accent">выбирают нас</span>?
     </SupTitle>
     <Title level={2} class="practical-solutions__title">Делаем рабочие решения</Title>
-    <PracticalSolutionCard />
+    <div class="practical-solutions__slider swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><PracticalSolutionCard /></div>
+        <div class="swiper-slide"><PracticalSolutionCard /></div>
+        <div class="swiper-slide"><PracticalSolutionCard /></div>
+        <div class="swiper-slide"><PracticalSolutionCard /></div>
+        <div class="swiper-slide"><PracticalSolutionCard /></div>
+      </div>
+    </div>
   </Container>
 </section>
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation } from "swiper/modules";
+
+  new Swiper(".practical-solutions__slider", {
+    modules: [Navigation],
+    slidesPerView: "auto",
+    centeredSlides: true,
+    loop: true,
+    spaceBetween: 32,
+  });
+</script>
+
+<style>
+  .practical-solutions__slider {
+    margin-top: 48px;
+    margin-left: calc(-1 * var(--container-padding-x));
+    margin-right: calc(-1 * var(--container-padding-x));
+  }
+
+  .practical-solutions__slider :global(.swiper-slide) {
+    width: 760px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .practical-solutions__slider :global(.swiper-slide-active) {
+    opacity: 1;
+  }
+</style>

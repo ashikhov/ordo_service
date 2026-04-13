@@ -1,5 +1,246 @@
 ---
+import { Image } from "astro:assets";
+import avatar from "../assets/images/avatar.png";
+import mrDoorsLogo from "../assets/images/mr-doors-logo.png";
+import autogenIcon from "../assets/icons/autogen.svg";
+import langchainIcon from "../assets/icons/langchain.svg";
+import llamaindexIcon from "../assets/icons/llamaindex.svg";
 
+const stack = [
+  { title: "LangChain", icon: langchainIcon },
+  { title: "LlamaIndex", icon: llamaindexIcon },
+  { title: "Autogen", icon: autogenIcon },
+];
+
+const metrics = [
+  {
+    value: "-30%",
+    description: "Лидов, потерянных до первого контакта",
+  },
+  {
+    value: "-10%",
+    description: "Снижение CPL",
+  },
+];
 ---
 
-<article class="practical-solution-card"></article>
+<article class="practical-solution-card">
+  <div class="practical-solution-card__header">
+    <div class="practical-solution-card__logo-box">
+      <Image src={mrDoorsLogo} alt="Mr.Doors" width={144} height={144} />
+    </div>
+
+    <div class="practical-solution-card__intro">
+      <h3 class="practical-solution-card__title">Модуль автоматической приоритизации</h3>
+
+      <ul class="practical-solution-card__stack" aria-label="Использованный стек">
+        {
+          stack.map(({ title, icon }) => (
+            <li class="practical-solution-card__stack-item">
+              <Image src={icon} alt="" width={24} height={24} aria-hidden="true" />
+              <span>{title}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="practical-solution-card__metrics" aria-label="Результаты проекта">
+    {
+      metrics.map(({ value, description }) => (
+        <div class="practical-solution-card__metric">
+          <div class="practical-solution-card__metric-value">{value}</div>
+          <p class="practical-solution-card__metric-description">{description}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="practical-solution-card__testimonial">
+    <div class="practical-solution-card__author">
+      <div class="practical-solution-card__avatar">
+        <Image src={avatar} alt="Андрей Рубцов" width={96} height={96} />
+      </div>
+      <div class="practical-solution-card__author-text">
+        <strong>Андрей Рубцов</strong>
+        <span>Руководитель контакт-центра</span>
+      </div>
+    </div>
+
+    <blockquote class="practical-solution-card__quote">
+      «Раньше диспетчер тратил по 2–3 часа в день только на ручное распределение, и всё равно были
+      накладки - один менеджер сидит без дела, другой не успевает перезвонить. Сейчас система сама
+      всё раскидывает, и я вижу, что горячие лиды уходят в работу быстро. Стало меньше жалоб от
+      клиентов по времени обратной связи.»
+    </blockquote>
+  </div>
+</article>
+
+<style>
+  .practical-solution-card {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+
+    padding: 48px 56px 52px;
+
+    border-radius: 32px;
+    background: #f5f4f2;
+    color: #b2aaa3;
+  }
+
+  .practical-solution-card__header {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .practical-solution-card__logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 144px;
+    height: 144px;
+
+    border-radius: 16px;
+    background: #ececea;
+  }
+
+  .practical-solution-card__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 4px;
+  }
+
+  .practical-solution-card__title {
+    max-width: 560px;
+
+    margin: 0;
+
+    font-size: 41px;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.82px;
+    color: #2f2f31;
+  }
+
+  .practical-solution-card__stack {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  .practical-solution-card__stack-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 10px 16px;
+
+    border-radius: 999px;
+    background: #efefee;
+
+    font-size: 17px;
+    line-height: 1;
+    color: #9b9791;
+  }
+
+  .practical-solution-card__metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+
+    padding-left: 184px;
+  }
+
+  .practical-solution-card__metric {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .practical-solution-card__metric-value {
+    font-size: 82px;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -4.1px;
+    color: #ff7d3d;
+  }
+
+  .practical-solution-card__metric-description {
+    max-width: 340px;
+
+    margin: 0;
+
+    font-size: 21px;
+    line-height: 0.96;
+    color: #b2aaa3;
+  }
+
+  .practical-solution-card__testimonial {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 44px;
+    align-items: end;
+
+    padding-left: 40px;
+  }
+
+  .practical-solution-card__author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .practical-solution-card__avatar {
+    overflow: hidden;
+
+    width: 96px;
+    height: 96px;
+
+    border-radius: 50%;
+    background: #d7d4d2;
+  }
+
+  .practical-solution-card__author-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    text-align: center;
+  }
+
+  .practical-solution-card__author-text strong {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #3b3938;
+  }
+
+  .practical-solution-card__author-text span {
+    font-size: 15px;
+    line-height: 1.1;
+    color: #b2aaa3;
+  }
+
+  .practical-solution-card__quote {
+    max-width: 780px;
+    margin: 0;
+
+    font-size: 17px;
+    line-height: 1.34;
+    color: #b2aaa3;
+  }
+</style>
