@@ -1,0 +1,55 @@
+---
+const { class: className, type = "button", variant = "primary", icon, href, ...props } = Astro.props;
+const Tag = href ? "a" : "button";
+const tagProps = href ? { href, ...props } : { type, ...props };
+---
+
+<Tag class:list={["button", className, `button--${variant}`, "text-trim-both"]} {...tagProps}>
+  {
+    icon && (
+      <svg class="button__icon" width="24" height="24" fill="none">
+        <use href={`#${icon}`} />
+      </svg>
+    )
+  }
+  <slot />
+</Tag>
+
+<style is:global>
+  .button {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+
+    padding: 13px 14px;
+
+    transition:
+      color var(--transition-base),
+      background-color var(--transition-base),
+      border-color var(--transition-base);
+
+    color: var(--text-white);
+    border-radius: 16px;
+    background: var(--accent-primery);
+    border: 1px solid var(--accent-primery);
+    box-shadow: 0 0 2px 0 rgba(23, 103, 103, 0.15);
+  }
+
+  .button--outline {
+    font-size: 20px;
+
+    padding: 9px 10px;
+
+    border-radius: 8px;
+    border: 2px solid rgba(255, 115, 54, 0.3);
+    background: var(--bg-beige);
+    color: var(--text-brown);
+  }
+</style>

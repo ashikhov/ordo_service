@@ -1,0 +1,64 @@
+---
+const { menu, class: className, ...props } = Astro.props;
+
+interface MenuItem {
+  title: string;
+  href: string;
+  active?: boolean;
+}
+
+interface Props {
+  menu: MenuItem[];
+  class?: string;
+}
+---
+
+<nav class:list={["nav", className]} {...props}>
+  <ul class="nav__list">
+    {
+      menu.map(item => (
+        <li class:list={["nav__item", item.active && "nav__item--active"]}>
+          <a href={item.href} class="nav__link">
+            {item.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .nav {
+    padding: 17px 45px;
+
+    border-radius: 12px;
+    background: var(--Bg-bridge, #242424);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+
+    width: 100%;
+  }
+
+  .nav__link {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    transition: color var(--transition-base);
+
+    color: var(--text-white);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav__link:hover {
+      color: var(--accent-primery);
+    }
+  }
+</style>

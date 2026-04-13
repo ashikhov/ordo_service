@@ -1,0 +1,112 @@
+---
+import Container from "./Container.astro";
+import Title from "./Title.astro";
+import Button from "./Button.astro";
+---
+
+<section class="hero section">
+  <Container class="hero__container">
+    <div class="hero__content">
+      <ul class="hero__list">
+        <li class="hero__item">
+          <span class="hero__item-value">ROI>100</span>
+          <span class="hero__item-text">с гарантией по договору</span>
+        </li>
+        <li class="hero__item">
+          <span class="hero__item-value">+30</span>
+          <span class="hero__item-text">успешных кейсов</span>
+        </li>
+      </ul>
+      <Title level={1} class="hero__title">
+        Внедряем инновации<br /> с <span class="text-gradient">окупаемостью менее 12 месяцев</span><br /> для вашего бизнеса
+      </Title>
+      <div class="hero__block">
+        <div class="hero__block-text">Как ИИ может оптимизировать бизнес ?</div>
+        <Button class="hero__block-button">Получить консультацию</Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-top: 164px;
+    padding-bottom: 73px;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 1109px;
+    width: 100%;
+    min-height: 800px;
+  }
+
+  .hero__list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 12px;
+  }
+
+  .hero__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+
+    border-radius: 10px;
+    background: rgba(227, 227, 227, 0.05);
+  }
+
+  .hero__item-value {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
+
+    padding: 1px 8px;
+
+    color: var(--text-white);
+    border-radius: 6px;
+    background: var(--accent-primery);
+  }
+
+  .hero__item-text {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+  }
+
+  .hero__block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    margin-top: 361px;
+    max-width: 475px;
+    padding: 12px;
+
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero__block-text {
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero__block-button {
+  }
+</style>

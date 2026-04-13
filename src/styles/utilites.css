@@ -28,17 +28,12 @@
 }
 
 .section {
-  margin-bottom: 100px;
+  margin-bottom: 160px;
 }
 
-@media (max-width: 1919px) {
-  .section {
-    margin-bottom: 80px;
-  }
-}
-
-@media (max-width: 767px) {
-  .section {
-    margin-bottom: 60px;
-  }
+.text-gradient {
+  background: var(--, linear-gradient(90deg, #ff7336 0%, #ffd477 86.54%, #ff5e5e 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

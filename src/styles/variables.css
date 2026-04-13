@@ -7,15 +7,19 @@
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
 
+  --container-padding-x: 20px;
+
   --bg-black: #1a1a1a;
   --bg-bridge: #242424;
   --bg-grey2: #ededed;
   --bg-darkorange: #ba7c52;
+  --bg-beige: #eadaca;
 
   --text-white: #f5f5f5;
   --text-grey: #a89f98;
   --text-blackorange: #47403b;
   --text-whiteorange: #e0ab95;
+  --text-brown: #994521;
 
   --accent-primery: #ff7336;
   --accent-three: #ffcd90;

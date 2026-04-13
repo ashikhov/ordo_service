@@ -1,0 +1,77 @@
+---
+import Container from "./Container.astro";
+import logo from "../assets/images/logo.svg";
+import { Image } from "astro:assets";
+import Nav from "./Nav.astro";
+import Button from "./Button.astro";
+
+const menu = [
+  {
+    title: "Кейсы",
+    href: "#cases",
+  },
+  {
+    title: "Процесс работы",
+    href: "#process",
+  },
+  {
+    title: "Сферы применения",
+    href: "#application",
+  },
+  {
+    title: "Отзывы ",
+    href: "#reviews",
+  },
+  {
+    title: "Контакты",
+    href: "#contacts",
+  },
+];
+---
+
+<header class="header">
+  <Container class="header__container">
+    <a href="/" class="header__logo">
+      <Image class="header__logo-image" src={logo} alt="OrdoAI" width={150} height={40} />
+    </a>
+    <Nav menu={menu} class="header__nav" />
+    <Button class="header__button" variant="outline">Оставить заявку</Button>
+  </Container>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    z-index: 9;
+  }
+
+  .header__container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    padding: 9px 10px;
+
+    border-radius: 12px;
+    background: var(--bg-bridge);
+    backdrop-filter: blur(4px);
+  }
+
+  .header__nav {
+    flex: 1 1 auto;
+  }
+
+  .header__button {
+    flex: 0 0 317px;
+  }
+</style>

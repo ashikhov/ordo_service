@@ -1,0 +1,47 @@
+---
+const { center = false, id, class: className, level = 2, ...props } = Astro.props;
+const normalizedLevel = Math.min(6, Math.max(1, Number(level) || 2));
+const titleClasses = ["title", center && "title--center", className];
+---
+
+{
+  normalizedLevel === 1 ? (
+    <h1 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h1>
+  ) : normalizedLevel === 2 ? (
+    <h2 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h2>
+  ) : normalizedLevel === 3 ? (
+    <h3 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h3>
+  ) : normalizedLevel === 4 ? (
+    <h4 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h4>
+  ) : normalizedLevel === 5 ? (
+    <h5 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h5>
+  ) : (
+    <h6 id={id} class:list={titleClasses} {...props}>
+      <slot />
+    </h6>
+  )
+}
+
+<style>
+  .title {
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%;
+    letter-spacing: -1.2px;
+
+    text-wrap: balance;
+
+    color: var(--text-white);
+  }
+</style>
