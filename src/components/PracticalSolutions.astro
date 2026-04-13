@@ -3,23 +3,27 @@ import Container from "./Container.astro";
 import SupTitle from "./SupTitle.astro";
 import Title from "./Title.astro";
 import PracticalSolutionCard from "./PracticalSolutionCard.astro";
+import Button from "./Button.astro";
 ---
 
 <section class="practical-solutions section">
-  <Container class="practical-solutions__container">
+  <Container class="practical-solutions__container practical-solutions__container--top">
     <SupTitle>
       Почему <span class="text-accent">выбирают нас</span>?
     </SupTitle>
     <Title level={2} class="practical-solutions__title">Делаем рабочие решения</Title>
-    <div class="practical-solutions__slider swiper">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide"><PracticalSolutionCard /></div>
-        <div class="swiper-slide"><PracticalSolutionCard /></div>
-        <div class="swiper-slide"><PracticalSolutionCard /></div>
-        <div class="swiper-slide"><PracticalSolutionCard /></div>
-        <div class="swiper-slide"><PracticalSolutionCard /></div>
-      </div>
+  </Container>
+  <div class="practical-solutions__slider swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><PracticalSolutionCard /></div>
+      <div class="swiper-slide"><PracticalSolutionCard /></div>
+      <div class="swiper-slide"><PracticalSolutionCard /></div>
+      <div class="swiper-slide"><PracticalSolutionCard /></div>
+      <div class="swiper-slide"><PracticalSolutionCard /></div>
     </div>
+  </div>
+  <Container class="practical-solutions__container practical-solutions__container--bottom">
+    <Button class="practical-solutions__button">Оставить заявку</Button>
   </Container>
 </section>
 
@@ -32,24 +36,48 @@ import PracticalSolutionCard from "./PracticalSolutionCard.astro";
     slidesPerView: "auto",
     centeredSlides: true,
     loop: true,
-    spaceBetween: 32,
+    spaceBetween: 40,
   });
 </script>
 
-<style>
+<style is:global>
+  .practical-solutions {
+    --slide-width: 760px;
+  }
+  .practical-solutions__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .practical-solutions__container--top {
+    gap: 20px;
+
+    margin-bottom: 48px;
+  }
+  .practical-solutions__container--bottom {
+    margin-top: 20px;
+  }
+
   .practical-solutions__slider {
     margin-top: 48px;
     margin-left: calc(-1 * var(--container-padding-x));
     margin-right: calc(-1 * var(--container-padding-x));
   }
 
-  .practical-solutions__slider :global(.swiper-slide) {
-    width: 760px;
+  .practical-solutions__slider .swiper-slide {
+    width: var(--slide-width);
     opacity: 0.5;
     transition: opacity 0.3s ease;
   }
 
-  .practical-solutions__slider :global(.swiper-slide-active) {
+  .practical-solutions__slider .swiper-slide-active {
     opacity: 1;
+  }
+
+  .practical-solutions__button {
+    font-size: 20px;
+
+    max-width: var(--slide-width);
+    width: 100%;
   }
 </style>
