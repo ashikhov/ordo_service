@@ -1,0 +1,26 @@
+---
+const { class: className, ...props } = Astro.props;
+---
+
+<div class:list={["sup-title", className]} {...props}>
+  <slot />
+</div>
+
+<style is:global>
+  .sup-title {
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    width: fit-content;
+    padding: 10px 16px;
+
+    border-radius: 10px;
+    background: var(--bg-bridge);
+
+    .text-accent {
+      color: var(--accent-primery);
+    }
+  }
+</style>

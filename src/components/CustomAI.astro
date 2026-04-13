@@ -1,0 +1,33 @@
+---
+import Container from "./Container.astro";
+import SupTitle from "./SupTitle.astro";
+import Title from "./Title.astro";
+---
+
+<section class="custom-ai section">
+  <Container class="custom-ai__container">
+    <SupTitle>
+      Чем <span class="text-accent">индивидуальный ИИ</span> лучше?
+    </SupTitle>
+    <Title class="custom-ai__title" level={2}>
+      <span class="text-accent">Собственная ИИ система</span> - не помощник, а <span class="text-accent"
+        >полноценный отдел</span
+      >, выполняющий работу ваших сотрудников вместо них
+    </Title>
+  </Container>
+</section>
+
+<style>
+  .custom-ai__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .custom-ai__title {
+    max-width: 1326px;
+
+    text-align: center;
+  }
+</style>
