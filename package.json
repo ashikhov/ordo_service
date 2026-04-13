@@ -15,6 +15,7 @@
     "@fontsource-variable/manrope": "^5.2.8",
     "a11y-dialog": "^8.1.5",
     "astro": "^6.1.5",
+    "gsap": "^3.15.0",
     "inputmask": "^5.0.9",
     "just-validate": "^4.3.0",
     "reset-css": "^5.0.2",
