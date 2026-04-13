@@ -1,0 +1,27 @@
+:root {
+  --header-height: 68px;
+  --scroll-padding-top: calc(var(--header-height) + 20px);
+
+  --font-family-base: "Manrope Variable", sans-serif;
+
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  --bg-black: #1a1a1a;
+  --bg-bridge: #242424;
+  --bg-grey2: #ededed;
+  --bg-darkorange: #ba7c52;
+
+  --text-white: #f5f5f5;
+  --text-grey: #a89f98;
+  --text-blackorange: #47403b;
+  --text-whiteorange: #e0ab95;
+
+  --accent-primery: #ff7336;
+  --accent-three: #ffcd90;
+  --accent-four: #30221c;
+  --accent-four2: #99784e;
+  --accent-four3: #763e26;
+
+  --gr-grey: #b0aba4;
+}
