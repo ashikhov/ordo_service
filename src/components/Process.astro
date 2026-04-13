@@ -1,0 +1,50 @@
+---
+import Container from "./Container.astro";
+import Title from "./Title.astro";
+import ProcessCard from "./ProcessCard.astro";
+
+const cards = [
+  {
+    title: "Диагностика инфраструктуры",
+    description: "Изучаем структуру бизнеса: процессы продаж, данные в CRM и ERP, структуру команды.",
+    theme: "light",
+  },
+  {
+    title: "Подбираем быстрое и эффективное решение",
+    description:
+      "Подбираем решение, который даст быстрый положительный результат. На основе нашего опыта и последних технологий анализируем и получаем максимальный эффект",
+    theme: "light",
+  },
+  {
+    title: "Строим системное ядро",
+    description:
+      "Разрабатываем основу, которая даст первые результаты. Закладываем план на дальнейшие масштабированием системы",
+    theme: "dark",
+  },
+  {
+    title: "Получаем результат",
+    description: "Получаем результат через прикладные инструменты, связанные через построенное ядро с вашим бизнесом  ",
+    theme: "dark",
+  },
+];
+---
+
+<section class="process section">
+  <Container class="process__container">
+    <Title level={2} class="process__title" variant="center">Берем весь процесс на себя</Title>
+    <div class="process__grid">
+      {cards.map((card, index) => <ProcessCard {...card} number={index + 1} />)}
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  .process__title {
+    margin-bottom: 48px;
+  }
+
+  .process__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+</style>

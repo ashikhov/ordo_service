@@ -1,7 +1,7 @@
 ---
-const { center = false, id, class: className, level = 2, ...props } = Astro.props;
+const { variant = "default", id, class: className, level = 2, ...props } = Astro.props;
 const normalizedLevel = Math.min(6, Math.max(1, Number(level) || 2));
-const titleClasses = ["title", center && "title--center", className];
+const titleClasses = ["title", variant && `title--${variant}`, className];
 ---
 
 {
@@ -43,5 +43,9 @@ const titleClasses = ["title", center && "title--center", className];
     text-wrap: balance;
 
     color: var(--text-white);
+  }
+
+  .title--center {
+    text-align: center;
   }
 </style>

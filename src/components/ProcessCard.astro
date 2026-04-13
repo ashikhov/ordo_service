@@ -1,0 +1,113 @@
+---
+const { title, description, theme, number, class: className, ...props } = Astro.props;
+---
+
+<article class:list={["process-card", theme && `process-card--${theme}`, className]} {...props}>
+  <div class="process-card__number">{"{"}<span class="process-card__number-value">{number}</span>{"}"}</div>
+  <h3 class="process-card__title">{title}</h3>
+  <p class="process-card__description">{description}</p>
+</article>
+
+<style>
+  .process-card {
+    --color-border: rgba(168, 159, 152, 0.4);
+    --position-figure: 16px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-self: flex-end;
+
+    padding: 44px;
+    height: 313px;
+
+    background: var(--text-white);
+
+    &::before,
+    &::after {
+      position: absolute;
+
+      content: "";
+
+      width: 26px;
+      height: 26px;
+    }
+
+    &::before {
+      bottom: var(--position-figure);
+      left: var(--position-figure);
+
+      border-left: 4px solid var(--color-border);
+      border-bottom: 4px solid var(--color-border);
+    }
+
+    &::after {
+      top: var(--position-figure);
+      right: var(--position-figure);
+
+      border-right: 4px solid var(--color-border);
+      border-top: 4px solid var(--color-border);
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      height: 480px;
+    }
+  }
+
+  .process-card--dark {
+    --color-border: rgba(255, 205, 144, 0.4);
+
+    align-self: flex-start;
+
+    background-color: rgba(255, 115, 54, 0.4);
+
+    .process-card__number {
+      color: rgba(255, 205, 144, 0.4);
+    }
+
+    .process-card__title {
+      color: var(--text-white);
+    }
+
+    .process-card__description {
+      color: var(--text-whiteorange);
+    }
+  }
+
+  .process-card__number {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    margin-bottom: 28px;
+
+    color: rgba(168, 159, 152, 0.4);
+  }
+
+  .process-card__number-value {
+    color: var(--accent-primery);
+  }
+
+  .process-card__title {
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%;
+
+    margin-bottom: 20px;
+
+    color: var(--text-blackorange);
+  }
+
+  .process-card__description {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    color: var(--text-grey);
+  }
+</style>
