@@ -38,6 +38,90 @@ const cards = [
   </Container>
 </section>
 
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const grid = document.querySelector(".process__grid");
+  if (grid) {
+    const allCards   = gsap.utils.toArray<HTMLElement>(".process-card");
+    const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
+    const darkCards  = gsap.utils.toArray<HTMLElement>(".process-card--dark");
+
+    // Начальные состояния — до создания таймлайна
+    gsap.set(lightCards, {
+      autoAlpha: 0,
+      y: 60,
+      scale: 0.88,
+      rotateX: 16,
+      transformPerspective: 1400,
+      transformOrigin: "center bottom",
+    });
+
+    gsap.set(darkCards, {
+      autoAlpha: 0,
+      y: -55,
+      scale: 0.88,
+      rotateX: -16,
+      transformPerspective: 1400,
+      transformOrigin: "center top",
+    });
+
+    // Скрываем текст внутри карточек
+    allCards.forEach((card) => {
+      gsap.set(card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description"), {
+        autoAlpha: 0,
+        y: 16,
+      });
+    });
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".process__grid",
+        start: "top 75%",
+        once: true,
+      },
+    });
+
+    // 1. Белые кубики — снизу с лёгким 3D-наклоном
+    tl.to(lightCards, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      rotateX: 0,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: "power3.out",
+    });
+
+    // 2. Коричневые кубики — сверху, стартуют когда первый белый уже на месте
+    tl.to(darkCards, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      rotateX: 0,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: "power3.out",
+    }, 0.2);
+
+    // 3. Текст — fade up внутри каждой карточки по порядку
+    allCards.forEach((card, i) => {
+      const delay = i * 0.15 + 0.55;
+      const elems = card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description");
+      tl.to(elems, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.45,
+        stagger: 0.1,
+        ease: "power2.out",
+      }, delay);
+    });
+  }
+</script>
+
 <style is:global>
   .process__title {
     margin-bottom: 48px;
