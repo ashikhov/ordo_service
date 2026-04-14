@@ -182,7 +182,7 @@ const reviews = {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 34px 12px 0;
+    padding: 40px 20px 0;
   }
 
   .reputation__cell--right:nth-last-child(4) {
@@ -202,23 +202,30 @@ const reviews = {
   }
 
   .reputation__cell--left {
-    border-right: 2px solid red;
+    border-right: 2px solid rgba(176, 171, 164, 0.1);
+  }
+  .reputation__cell--right {
+    border-left: 2px solid rgba(176, 171, 164, 0.1);
   }
 
-  .reputation__cell--right {
-    border-left: 2px solid red;
+  .reputation__cell--left .reputation-review-card {
+    padding-left: 0;
+  }
+
+  .reputation__cell--right .reputation-review-card {
+    padding-right: 0;
   }
 
   .reputation__cell--left:nth-child(n + 2) {
-    border-top: 2px solid red;
+    border-top: 2px solid rgba(176, 171, 164, 0.1);
   }
 
   .reputation__cell--stat {
-    border-top: 2px solid red;
+    border-top: 2px solid rgba(176, 171, 164, 0.1);
   }
 
   .reputation__cell--right:nth-last-child(-n + 3) {
-    border-top: 2px solid red;
+    border-top: 2px solid rgba(176, 171, 164, 0.1);
   }
 
   .reputation__metric-card {
@@ -232,6 +239,7 @@ const reviews = {
 
     width: 100%;
     padding: 54px 32px 64px;
+    margin-top: auto;
 
     border-radius: 8px;
     background: rgba(255, 115, 54, 0.4);
