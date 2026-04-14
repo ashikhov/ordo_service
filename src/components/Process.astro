@@ -55,6 +55,8 @@ const cards = [
     const allCards = gsap.utils.toArray<HTMLElement>(".process-card");
     const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
     const darkCards = gsap.utils.toArray<HTMLElement>(".process-card--dark");
+    const getPracticalOverflow = () => Math.max(practicalSection.scrollHeight - window.innerHeight, 0);
+    const getStackStart = () => stack.offsetTop + getPracticalOverflow();
 
     grid.style.minHeight = `${grid.getBoundingClientRect().height}px`;
 
@@ -80,8 +82,8 @@ const cards = [
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: stack,
-        start: "top top",
-        end: "+=220%",
+        start: getStackStart,
+        end: () => getStackStart() + window.innerHeight * 2.2,
         pin: true,
         scrub: 1,
         anticipatePin: 1,
