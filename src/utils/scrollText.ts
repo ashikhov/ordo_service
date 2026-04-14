@@ -158,14 +158,15 @@ export function initScrollSpotlight(
     words.forEach(word => {
       const line = word.querySelector<HTMLElement>(".scroll-word__line")!;
 
-      tl.set(word, { color: white })
+      const fade = 0.15;
+      tl.to(word, { color: white, duration: fade, ease: "none" })
         .fromTo(
           line,
           { width: "0%" },
           { width: "100%", ease: "none", duration: 1 },
           "<"
         )
-        .set(word, { color: grey })
+        .to(word, { color: grey, duration: fade, ease: "none" })
         .set(line, { width: "0%" });
     });
   });
