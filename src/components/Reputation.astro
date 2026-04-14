@@ -136,7 +136,7 @@ const reviews = {
     isolation: isolate;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 450px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 576px minmax(0, 1fr);
     grid-template-rows: repeat(4, minmax(108px, auto));
   }
 
@@ -204,12 +204,12 @@ const reviews = {
   .reputation__cell--left,
   .reputation__cell--center-top,
   .reputation__cell--right {
-    border-top: 1px solid rgba(245, 245, 245, 0.36);
+    border-top: 2px solid red;
   }
 
   .reputation__cell--left,
   .reputation__cell--center-top {
-    border-right: 1px solid rgba(245, 245, 245, 0.36);
+    border-right: 2px solid red;
   }
 
   .reputation__metric-card {
@@ -219,6 +219,7 @@ const reviews = {
     flex-direction: column;
     align-items: center;
     gap: 50px;
+    overflow: hidden;
 
     width: 100%;
     padding: 54px 32px 64px;
