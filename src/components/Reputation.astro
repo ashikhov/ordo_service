@@ -94,6 +94,7 @@ const reviews = {
 
       <div class="reputation__cell reputation__cell--stat">
         <article class="reputation__metric-card">
+          <div class="reputation__metric-card__bg" aria-hidden="true"></div>
           <div class="reputation__metric-value-box">
             <div class="reputation__metric-value">80<span class="reputation__metric-value-unit">%</span></div>
             <p class="reputation__metric-text">Клиентов приходят за повторной услугой</p>
@@ -229,6 +230,9 @@ const reviews = {
   }
 
   .reputation__metric-card {
+    --metric-glow-opacity: 0;
+    --metric-glow-scale: 0.88;
+
     position: relative;
 
     display: flex;
@@ -241,7 +245,7 @@ const reviews = {
     margin-top: auto;
 
     border-radius: 8px;
-    background: url("../assets/images/oragne-ellipse-bg.svg") no-repeat center center / cover;
+    background: var(--bg-bridge);
     box-shadow:
       0 0 4px 0 rgba(255, 115, 54, 0.1),
       0 2px 50px 0 rgba(255, 115, 54, 0.1);
@@ -251,14 +255,37 @@ const reviews = {
     &::before {
       position: absolute;
       inset: 0;
+      z-index: 1;
 
       content: "";
 
-      border-radius: 8px;
+      pointer-events: none;
+
+      border-radius: inherit;
+      opacity: var(--metric-glow-opacity);
+      transform: scale(var(--metric-glow-scale));
+      transform-origin: center;
+
       box-shadow:
         0 -4px 30px 0 rgba(255, 212, 119, 0.2),
         0 4px 250px 0 rgba(255, 115, 54, 0.3);
     }
+  }
+
+  .reputation__metric-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+    background: url("../assets/images/oragne-ellipse-bg.svg") no-repeat center center / cover;
+  }
+
+  .reputation__metric-value-box {
+    position: relative;
+    z-index: 2;
   }
 
   .reputation__metric-value {
@@ -289,7 +316,7 @@ const reviews = {
 
   .reputation__metric-link {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     display: inline-flex;
     align-items: center;
@@ -310,3 +337,68 @@ const reviews = {
     }
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>(".reputation");
+  const grid = section?.querySelector<HTMLElement>(".reputation__grid");
+  const cells = grid ? (Array.from(grid.children) as HTMLElement[]) : [];
+  const metricCard = section?.querySelector<HTMLElement>(".reputation__metric-card");
+  const metricBg = section?.querySelector<HTMLElement>(".reputation__metric-card__bg");
+
+  if (section && grid && cells.length > 0 && metricCard && metricBg) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      gsap.set(cells, { opacity: 1 });
+      gsap.set(metricBg, { opacity: 1 });
+      metricCard.style.setProperty("--metric-glow-opacity", "1");
+      metricCard.style.setProperty("--metric-glow-scale", "1");
+    } else {
+      gsap.set(cells, { opacity: 0.1 });
+      gsap.set(metricBg, { opacity: 0 });
+      metricCard.style.setProperty("--metric-glow-opacity", "0");
+      metricCard.style.setProperty("--metric-glow-scale", "0.88");
+
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: section,
+          start: "top 75%",
+          end: "bottom 25%",
+          scrub: 0.5,
+        },
+      });
+
+      const cellStagger = 0.028;
+      const cellDuration = 0.4;
+      const cellsEnd = (cells.length - 1) * cellStagger + cellDuration;
+
+      tl.to(
+        cells,
+        {
+          opacity: 1,
+          duration: cellDuration,
+          stagger: cellStagger,
+        },
+        0
+      );
+
+      tl.to(metricBg, { opacity: 1, duration: 0.22 }, cellsEnd + 0.02);
+
+      tl.to(
+        metricCard,
+        {
+          "--metric-glow-opacity": 1,
+          "--metric-glow-scale": 1,
+          duration: 0.22,
+        },
+        cellsEnd + 0.02
+      );
+    }
+  }
+</script>
