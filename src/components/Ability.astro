@@ -94,3 +94,12 @@ import abilityPreview from "../assets/images/ability-preview.svg";
     border-radius: 8px;
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { initScrollSpotlight } from "../utils/scrollText";
+
+  gsap.registerPlugin(ScrollTrigger);
+  initScrollSpotlight(".ability__title");
+</script>
