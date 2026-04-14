@@ -1,0 +1,49 @@
+---
+import Container from "./Container.astro";
+import SupTitle from "./SupTitle.astro";
+import picture1 from "../assets/images/warranty/1.svg";
+import picture2 from "../assets/images/warranty/2.svg";
+import picture3 from "../assets/images/warranty/3.svg";
+import picture4 from "../assets/images/warranty/4.svg";
+import WarrantyCard from "./WarrantyCard.astro";
+
+const items = [
+  {
+    title: "Получаем корпоративные скидки,<br/> для снижения ваших затрат",
+    picture: picture1,
+  },
+  {
+    title: "100% исключительных прав на код<br/> и обученную ИИ-модель приходят вам",
+    picture: picture2,
+  },
+  {
+    title: "Создаем защищенные<br/> изолированные системы",
+    picture: picture3,
+  },
+  {
+    title: "3 месяца поддержки после<br/> внедрения",
+    picture: picture4,
+  },
+];
+---
+
+<section class="warranty section">
+  <Container class="warranty__container">
+    <SupTitle level={2} variant="center" class="warranty__sup-title">Гарантия</SupTitle>
+    <div class="warranty__list">
+      {items.map(item => <WarrantyCard {...item} />)}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .warranty__sup-title {
+    margin-bottom: 60px;
+  }
+
+  .warranty__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+</style>

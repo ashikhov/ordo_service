@@ -1,0 +1,35 @@
+---
+import Image from "astro/components/Image.astro";
+
+const { title, picture } = Astro.props;
+---
+
+<article class="warranty-card">
+  <Image class="warranty-card__picture" src={picture} alt={title} width={910} height={360} />
+
+  <h3 class="warranty-card__title" set:html={title} />
+</article>
+
+<style>
+  .warranty-card {
+    overflow: hidden;
+
+    border-radius: 8px;
+    background: var(--bg-bridge);
+  }
+
+  .warranty-card__picture {
+    width: 100%;
+
+    object-fit: cover;
+  }
+
+  .warranty-card__title {
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%;
+
+    padding: 30px 24px 20px;
+  }
+</style>
