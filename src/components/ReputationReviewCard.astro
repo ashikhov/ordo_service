@@ -21,8 +21,8 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
       <Picture
         src={avatar}
         alt={authorName}
-        width={40}
-        height={40}
+        width={30}
+        height={30}
         formats={["avif", "webp"]}
         densities={[1, 2]}
         loading="lazy"
@@ -40,11 +40,10 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
   .reputation-review-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
+    gap: 20px;
 
     min-height: 100%;
-    padding: 28px 34px 34px;
+    padding: 20px;
 
     color: var(--text-white);
   }
@@ -58,24 +57,25 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
     margin: 0;
 
     font-size: 18px;
-    font-weight: 500;
-    line-height: 1.28;
-    letter-spacing: -0.02em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+
     text-wrap: balance;
   }
 
   .reputation-review-card__author {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .reputation-review-card__avatar {
     overflow: hidden;
     flex-shrink: 0;
 
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
 
     border-radius: 50%;
   }
@@ -98,18 +98,19 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
   }
 
   .reputation-review-card__author-name {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
   }
 
   .reputation-review-card__author-role {
-    font-size: 16px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
 
-    color: rgba(245, 245, 245, 0.55);
+    color: var(--text-grey);
   }
 
   .reputation-review-card__author-role::before {
@@ -117,10 +118,10 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
 
     display: inline-block;
     width: 1px;
-    height: 18px;
+    height: 20px;
     margin-right: 12px;
     vertical-align: middle;
 
-    background-color: rgba(245, 245, 245, 0.28);
+    background-color: var(--text-grey);
   }
 </style>
