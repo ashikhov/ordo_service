@@ -28,7 +28,8 @@ interface Props {
   quote: string;
 }
 
-const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, authorName, authorRole, quote } = Astro.props;
+const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, authorName, authorRole, quote } =
+  Astro.props;
 ---
 
 <article class="practical-solution-card">
@@ -65,7 +66,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
             metrics.map(({ value, description }) => (
               <div class="practical-solution-card__metric">
                 <div class="practical-solution-card__metric-value" set:html={value} />
-                <p class="practical-solution-card__metric-description">{description}</p>
+                <p class="practical-solution-card__metric-description" set:html={description} />
               </div>
             ))
           }
@@ -144,14 +145,15 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
   }
 
   .practical-solution-card__title {
-    max-width: 378px;
-
     margin: 0;
 
     font-size: 28px;
     font-style: normal;
     font-weight: 500;
     line-height: 130%;
+
+    text-wrap: balance;
+
     color: var(--bg-bridge);
   }
 
@@ -198,6 +200,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     font-style: normal;
     font-weight: 500;
     line-height: 1;
+    flex-shrink: 0;
     color: #ff874a;
   }
 
@@ -205,7 +208,13 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     font-weight: 300;
     line-height: 1;
 
+    text-wrap: balance;
+
     color: #ffaf72;
+  }
+
+  .practical-solution-card__metric-unit--small {
+    font-size: 40px;
   }
 
   .practical-solution-card__metric-description {
@@ -217,6 +226,10 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     text-wrap: balance;
 
     color: var(--text-grey);
+
+    strong {
+      font-weight: 700;
+    }
   }
 
   .practical-solution-card__testimonial {
