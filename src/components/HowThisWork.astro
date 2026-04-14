@@ -1,0 +1,20 @@
+---
+import Container from "./Container.astro";
+import SupTitle from "./SupTitle.astro";
+---
+
+<section class="how-this-work section">
+  <Container class="how-this-work__container">
+    <SupTitle class="how-this-work__sup-title" level={2}>
+      Как ИИ работает <span class="text-accent">в связке</span>
+    </SupTitle>
+  </Container>
+</section>
+
+<style is:global>
+  .how-this-work__sup-title {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+  }
+</style>
