@@ -230,8 +230,7 @@ const reviews = {
   }
 
   .reputation__metric-card {
-    --metric-glow-opacity: 0;
-    --metric-glow-scale: 0.88;
+    --metric-shadow-strength: 0;
 
     position: relative;
 
@@ -247,29 +246,12 @@ const reviews = {
     border-radius: 8px;
     background: var(--bg-bridge);
     box-shadow:
-      0 0 4px 0 rgba(255, 115, 54, 0.1),
-      0 2px 50px 0 rgba(255, 115, 54, 0.1);
+      0 calc(-4px * var(--metric-shadow-strength, 0)) calc(30px * var(--metric-shadow-strength, 0)) 0
+        rgba(255, 212, 119, calc(0.2 * var(--metric-shadow-strength, 0))),
+      0 calc(4px * var(--metric-shadow-strength, 0)) calc(250px * var(--metric-shadow-strength, 0)) 0
+        rgba(255, 115, 54, calc(0.3 * var(--metric-shadow-strength, 0)));
 
     text-align: center;
-
-    &::before {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-
-      content: "";
-
-      pointer-events: none;
-
-      border-radius: inherit;
-      opacity: var(--metric-glow-opacity);
-      transform: scale(var(--metric-glow-scale));
-      transform-origin: center;
-
-      box-shadow:
-        0 -4px 30px 0 rgba(255, 212, 119, 0.2),
-        0 4px 250px 0 rgba(255, 115, 54, 0.3);
-    }
   }
 
   .reputation__metric-card__bg {
@@ -356,49 +338,49 @@ const reviews = {
     if (reducedMotion) {
       gsap.set(cells, { opacity: 1 });
       gsap.set(metricBg, { opacity: 1 });
-      metricCard.style.setProperty("--metric-glow-opacity", "1");
-      metricCard.style.setProperty("--metric-glow-scale", "1");
+      metricCard.style.setProperty("--metric-shadow-strength", "1");
     } else {
       gsap.set(cells, { opacity: 0.1 });
       gsap.set(metricBg, { opacity: 0 });
-      metricCard.style.setProperty("--metric-glow-opacity", "0");
-      metricCard.style.setProperty("--metric-glow-scale", "0.88");
+      metricCard.style.setProperty("--metric-shadow-strength", "0");
 
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: section,
-          start: "top 75%",
-          end: "bottom 25%",
-          scrub: 0.5,
-        },
+      const played = new WeakSet<HTMLElement>();
+
+      const revealOnce = (cell: HTMLElement) => {
+        if (played.has(cell)) return;
+        played.add(cell);
+
+        gsap.to(cell, { opacity: 1, duration: 0.42, ease: "power2.out" });
+
+        if (cell.classList.contains("reputation__cell--stat")) {
+          gsap.to(metricBg, { opacity: 1, duration: 0.32, ease: "power2.out" });
+          gsap.to(metricCard, {
+            "--metric-shadow-strength": 1,
+            duration: 0.45,
+            ease: "power2.out",
+          });
+        }
+      };
+
+      cells.forEach(cell => {
+        ScrollTrigger.create({
+          trigger: cell,
+          start: "bottom bottom",
+          once: true,
+          onEnter: () => {
+            revealOnce(cell);
+          },
+        });
       });
 
-      const cellStagger = 0.028;
-      const cellDuration = 0.4;
-      const cellsEnd = (cells.length - 1) * cellStagger + cellDuration;
-
-      tl.to(
-        cells,
-        {
-          opacity: 1,
-          duration: cellDuration,
-          stagger: cellStagger,
-        },
-        0
-      );
-
-      tl.to(metricBg, { opacity: 1, duration: 0.22 }, cellsEnd + 0.02);
-
-      tl.to(
-        metricCard,
-        {
-          "--metric-glow-opacity": 1,
-          "--metric-glow-scale": 1,
-          duration: 0.22,
-        },
-        cellsEnd + 0.02
-      );
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        cells.forEach(cell => {
+          if (cell.getBoundingClientRect().bottom <= window.innerHeight) {
+            revealOnce(cell);
+          }
+        });
+      });
     }
   }
 </script>
