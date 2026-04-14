@@ -1,6 +1,28 @@
 ---
 import Container from "./Container.astro";
 import SupTitle from "./SupTitle.astro";
+
+const cards = [
+  {
+    title: "AI онлайн-менеджер",
+    items: [
+      "Переписка на сайте, в мессенджерах и email",
+      "Оцифровывание медиаматериалов продукта",
+      "Формирует КП до встречи с клиентом",
+    ],
+    position: "top-left",
+  },
+  {
+    title: "Аккаунт менеджер",
+    items: ["Повторные касания с сформированной базой", "Follow-up контакт с лидом", "Предложения в нужный момент"],
+    position: "top-right",
+  },
+  {
+    title: "ML модуль",
+    items: ["Находит паттерны потерь", "Анализирует все сделки и записи встреч"],
+    position: "bottom",
+  },
+];
 ---
 
 <section class="how-this-work section">
@@ -8,13 +30,196 @@ import SupTitle from "./SupTitle.astro";
     <SupTitle class="how-this-work__sup-title" level={2}>
       Как ИИ работает <span class="text-accent">в связке</span>
     </SupTitle>
+
+    <!-- <div class="how-this-work__scheme">
+      <div class="how-this-work__grid" aria-hidden="true"></div>
+
+      <svg class="how-this-work__lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker
+            id="how-this-work-arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="8"
+            markerHeight="8"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          </marker>
+        </defs>
+
+        <path
+          class="how-this-work__path how-this-work__path--accent"
+          d="M 135 72 H 205 M 795 72 H 865 V 432 H 500"
+          marker-start="url(#how-this-work-arrow)"
+          marker-end="url(#how-this-work-arrow)"></path>
+        <path class="how-this-work__path how-this-work__path--accent" d="M 205 72 V 432 H 500"></path>
+        <path
+          class="how-this-work__path how-this-work__path--muted"
+          d="M 290 72 H 710 M 340 246 V 344 H 500 M 660 246 V 344 H 500"></path>
+      </svg>
+
+      <div class="how-this-work__cards">
+        {
+          cards.map(card => (
+            <article class:list={["how-this-work__card", `how-this-work__card--${card.position}`]}>
+              <h3 class="how-this-work__card-title">{card.title}</h3>
+              <ul class="how-this-work__card-list">
+                {card.items.map(item => (
+                  <li class="how-this-work__card-item">{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div> -->
   </Container>
 </section>
 
 <style is:global>
+  .how-this-work__container {
+    display: flex;
+    flex-direction: column;
+  }
+
   .how-this-work__sup-title {
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 48px;
+  }
+
+  .how-this-work__scheme {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: clamp(28px, 4vw, 44px);
+    min-height: 620px;
+
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 115, 54, 0.12), transparent 34%), #050505;
+  }
+
+  .how-this-work__grid,
+  .how-this-work__lines,
+  .how-this-work__cards {
+    position: absolute;
+    inset: 0;
+  }
+
+  .how-this-work__grid {
+    opacity: 0.34;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+    background-size: 68px 68px;
+    background-position: center;
+  }
+
+  .how-this-work__lines {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    color: var(--accent-primery);
+  }
+
+  .how-this-work__path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .how-this-work__path--accent {
+    stroke: currentColor;
+    stroke-dasharray: 10 10;
+  }
+
+  .how-this-work__path--muted {
+    stroke: rgba(245, 245, 245, 0.42);
+    stroke-dasharray: 10 12;
+  }
+
+  .how-this-work__cards {
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px) minmax(120px, 1fr) minmax(260px, 320px) minmax(0, 1fr);
+    grid-template-rows: auto 92px auto;
+    align-items: stretch;
+  }
+
+  .how-this-work__card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+
+    border: 1px dashed rgba(255, 115, 54, 0.6);
+    border-radius: 12px;
+    background: rgba(37, 37, 37, 0.92);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .how-this-work__card--top-left {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .how-this-work__card--top-right {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .how-this-work__card--bottom {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .how-this-work__card-title {
+    margin: 0;
+    padding: 20px;
+
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%;
+    letter-spacing: -0.56px;
+    text-align: center;
+    color: var(--text-white);
+
+    border-radius: 8px;
+    background: var(--accent-primery);
+  }
+
+  .how-this-work__card-list {
+    display: grid;
+    gap: 20px;
+
+    border-radius: 8px;
+    border: 1px dashed linear-gradient(90deg, #ff7336 0%, #ffd477 86.54%, #ff5e5e 100%);
+    background: var(--bg-black);
+  }
+
+  .how-this-work__card-item {
+    display: grid;
+    place-items: center;
+    flex: 1;
+
+    min-height: 76px;
+    padding: 18px 16px;
+
+    font-size: clamp(14px, 1vw, 18px);
+    line-height: 1.35;
+    text-align: center;
+    color: rgba(245, 245, 245, 0.82);
+
+    border-radius: 8px;
+    background: rgba(57, 57, 57, 0.88);
+  }
+
+  .how-this-work__card--bottom .how-this-work__card-item {
+    color: var(--text-whiteorange);
   }
 </style>
