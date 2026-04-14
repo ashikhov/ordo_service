@@ -46,9 +46,9 @@ const cards = [
 
   const grid = document.querySelector(".process__grid");
   if (grid) {
-    const allCards   = gsap.utils.toArray<HTMLElement>(".process-card");
+    const allCards = gsap.utils.toArray<HTMLElement>(".process-card");
     const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
-    const darkCards  = gsap.utils.toArray<HTMLElement>(".process-card--dark");
+    const darkCards = gsap.utils.toArray<HTMLElement>(".process-card--dark");
 
     // Фиксируем высоту сетки до анимации, чтобы не было дёргания
     const gridEl = grid as HTMLElement;
@@ -56,10 +56,10 @@ const cards = [
 
     // Начальные состояния через clipPath (карточки занимают место, но не видны)
     gsap.set(lightCards, { clipPath: "inset(100% 0 0% 0)" }); // белые: скрыты снизу
-    gsap.set(darkCards,  { clipPath: "inset(0% 0 100% 0)" }); // коричневые: скрыты сверху
+    gsap.set(darkCards, { clipPath: "inset(0% 0 100% 0)" }); // коричневые: скрыты сверху
 
     // Скрываем текст внутри карточек
-    allCards.forEach((card) => {
+    allCards.forEach(card => {
       gsap.set(card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description"), {
         autoAlpha: 0,
         y: 12,
@@ -82,28 +82,48 @@ const cards = [
     });
 
     // Коричневые вырастают сверху вниз — одновременно с белыми
-    tl.to(darkCards, {
-      clipPath: "inset(0% 0 0% 0)",
-      duration: 0.7,
-      ease: "power3.out",
-    }, "<");
+    tl.to(
+      darkCards,
+      {
+        clipPath: "inset(0% 0 0% 0)",
+        duration: 0.7,
+        ease: "power3.out",
+      },
+      "<"
+    );
 
     // Текст появляется внутри карточек по порядку
     allCards.forEach((card, i) => {
       const delay = i * 0.1 + 0.4;
       const elems = card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description");
-      tl.to(elems, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.08,
-        ease: "power2.out",
-      }, delay);
+      tl.to(
+        elems,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        delay
+      );
     });
   }
 </script>
 
 <style is:global>
+  .process {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--bg-black);
+
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .process__title {
     margin-bottom: 48px;
   }

@@ -1,0 +1,126 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  text: string;
+  authorName: string;
+  authorRole: string;
+  avatar: ImageMetadata;
+  variant?: "default" | "featured";
+}
+
+const { text, authorName, authorRole, avatar, variant = "default" } = Astro.props;
+---
+
+<article class:list={["reputation-review-card", `reputation-review-card--${variant}`]}>
+  <p class="reputation-review-card__text">{text}</p>
+
+  <div class="reputation-review-card__author">
+    <div class="reputation-review-card__avatar">
+      <Picture
+        src={avatar}
+        alt={authorName}
+        width={40}
+        height={40}
+        formats={["avif", "webp"]}
+        densities={[1, 2]}
+        loading="lazy"
+      />
+    </div>
+
+    <div class="reputation-review-card__author-meta">
+      <strong class="reputation-review-card__author-name">{authorName}</strong>
+      <span class="reputation-review-card__author-role">{authorRole}</span>
+    </div>
+  </div>
+</article>
+
+<style is:global>
+  .reputation-review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+
+    min-height: 100%;
+    padding: 28px 34px 34px;
+
+    color: var(--text-white);
+  }
+
+  .reputation-review-card--featured {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .reputation-review-card__text {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .reputation-review-card__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reputation-review-card__avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+  }
+
+  .reputation-review-card__avatar img,
+  .reputation-review-card__avatar picture {
+    width: 100%;
+    height: 100%;
+  }
+
+  .reputation-review-card__avatar img {
+    object-fit: cover;
+  }
+
+  .reputation-review-card__author-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .reputation-review-card__author-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .reputation-review-card__author-role {
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+
+    color: rgba(245, 245, 245, 0.55);
+  }
+
+  .reputation-review-card__author-role::before {
+    content: "";
+
+    display: inline-block;
+    width: 1px;
+    height: 18px;
+    margin-right: 12px;
+    vertical-align: middle;
+
+    background-color: rgba(245, 245, 245, 0.28);
+  }
+</style>

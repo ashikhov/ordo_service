@@ -1,16 +1,360 @@
 ---
 import Container from "./Container.astro";
+import ReputationReviewCard from "./ReputationReviewCard.astro";
 import SupTitle from "./SupTitle.astro";
+
+import andreyRubtsov from "../assets/images/user-avatars/andrey-rubtsov.png";
+import andreyRubtsov2 from "../assets/images/user-avatars/andrey-rubtsov-2.png";
+import angelinaRubtsova from "../assets/images/user-avatars/angelina-rubtsova.png";
+import evgenyPetrov from "../assets/images/user-avatars/evgeny-petrov.png";
+import irinaZubtsova from "../assets/images/user-avatars/irina-zubtsova.png";
+import maratYusupov from "../assets/images/user-avatars/marat-yusupov.png";
+import sergeyKishlov from "../assets/images/user-avatars/sergey-kishlov.png";
+import stanislavKhodchinko from "../assets/images/user-avatars/stanislav-khodchinko.png";
+import vasilyKuznetsov from "../assets/images/user-avatars/vasily-kuznetsov.png";
+
+const reviews = {
+  left: [
+    {
+      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
+      authorName: "Андрей Рубцов",
+      authorRole: "CEO МагнитТех",
+      avatar: andreyRubtsov,
+    },
+    {
+      text: "Благодаря разработанному ИИ-решению, мы добились ключевых результатов за 2 месяца после внедрения",
+      authorName: "Сергей Кишлов",
+      authorRole: "PO ПИ Unipage",
+      avatar: sergeyKishlov,
+    },
+    {
+      text: "Увеличили продажи в 5 раз благодаря экспертности Ordo AI",
+      authorName: "Ангелина Рубцова",
+      authorRole: "PO Буквоед",
+      avatar: angelinaRubtsova,
+    },
+    {
+      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
+      authorName: "Марат Юсупов",
+      authorRole: "Руководитель Schola.School",
+      avatar: maratYusupov,
+    },
+  ],
+  center: {
+    text: "Мы получили не просто программное обеспечение, а стратегическое конкурентное преимущество, полностью настроенное под наши цели. Рекомендуем название вашей компании как надежного и высококвалифицированного партнера в сфере кастомной разработки ИИ.",
+    authorName: "Василий Кузнецов",
+    authorRole: "PR Менеджер МК",
+    avatar: vasilyKuznetsov,
+  },
+  right: [
+    {
+      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
+      authorName: "Андрей Рубцов",
+      authorRole: "PO Буквоед",
+      avatar: andreyRubtsov2,
+    },
+    {
+      text: "Одно из лучших решений для нашего развития, которое дало краткосрочный результат.",
+      authorName: "Евгений Петров",
+      authorRole: "CEO ЮгТех",
+      avatar: evgenyPetrov,
+    },
+    {
+      text: "Создали стратегическое преимущество, а не просто продукт",
+      authorName: "Ирина Зубцова",
+      authorRole: "PO Буквоед",
+      avatar: irinaZubtsova,
+    },
+    {
+      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
+      authorName: "Станислав Ходчинко",
+      authorRole: "PO Буквоед",
+      avatar: stanislavKhodchinko,
+    },
+  ],
+};
 ---
 
 <section class="reputation section">
   <Container class="reputation__container">
     <SupTitle class="reputation__sup-title" level={2} variant="center">Репутация</SupTitle>
+
+    <div class="reputation__grid">
+      {
+        reviews.left.map(review => (
+          <div class:list={["reputation__cell", "reputation__cell--side", "reputation__cell--left"]}>
+            <ReputationReviewCard {...review} />
+          </div>
+        ))
+      }
+
+      <div class="reputation__cell reputation__cell--center-top">
+        <ReputationReviewCard {...reviews.center} variant="featured" />
+      </div>
+
+      <div class="reputation__cell reputation__cell--stat">
+        <div class="reputation__glow" aria-hidden="true"></div>
+
+        <article class="reputation__metric-card">
+          <div class="reputation__metric-value">80%</div>
+          <p class="reputation__metric-text">Клиентов приходят за повторной услугой</p>
+          <a class="reputation__metric-link" href="/">
+            Больше отзывов о нас
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+
+      {
+        reviews.right.map(review => (
+          <div class:list={["reputation__cell", "reputation__cell--side", "reputation__cell--right"]}>
+            <ReputationReviewCard {...review} />
+          </div>
+        ))
+      }
+    </div>
   </Container>
 </section>
 
 <style is:global>
+  .reputation {
+    overflow: hidden;
+  }
+
+  .reputation__container {
+    position: relative;
+  }
+
   .reputation__sup-title {
     margin-bottom: 48px;
+  }
+
+  .reputation__grid {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 450px minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(108px, auto));
+  }
+
+  .reputation__cell {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .reputation__cell--side:nth-child(-n + 4) {
+    grid-column: 1;
+  }
+
+  .reputation__cell--side:nth-last-child(-n + 4) {
+    grid-column: 3;
+  }
+
+  .reputation__cell--left:nth-child(1) {
+    grid-row: 1;
+  }
+
+  .reputation__cell--left:nth-child(2) {
+    grid-row: 2;
+  }
+
+  .reputation__cell--left:nth-child(3) {
+    grid-row: 3;
+  }
+
+  .reputation__cell--left:nth-child(4) {
+    grid-row: 4;
+  }
+
+  .reputation__cell--center-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .reputation__cell--stat {
+    grid-column: 2;
+    grid-row: 2 / 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 34px 12px 0;
+  }
+
+  .reputation__cell--right:nth-last-child(4) {
+    grid-row: 1;
+  }
+
+  .reputation__cell--right:nth-last-child(3) {
+    grid-row: 2;
+  }
+
+  .reputation__cell--right:nth-last-child(2) {
+    grid-row: 3;
+  }
+
+  .reputation__cell--right:nth-last-child(1) {
+    grid-row: 4;
+  }
+
+  .reputation__cell--left,
+  .reputation__cell--center-top,
+  .reputation__cell--right {
+    border-top: 1px solid rgba(245, 245, 245, 0.36);
+  }
+
+  .reputation__cell--left,
+  .reputation__cell--center-top {
+    border-right: 1px solid rgba(245, 245, 245, 0.36);
+  }
+
+  .reputation__glow {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    z-index: -1;
+
+    width: 760px;
+    height: 610px;
+
+    border-radius: 46% 54% 51% 49% / 41% 43% 57% 59%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+
+    background:
+      radial-gradient(
+        circle at 50% 47%,
+        rgba(255, 210, 131, 0.62) 0 21%,
+        rgba(255, 179, 92, 0.36) 22%,
+        rgba(255, 122, 67, 0.28) 46%,
+        rgba(255, 122, 67, 0.12) 64%,
+        rgba(255, 122, 67, 0) 78%
+      ),
+      radial-gradient(
+        circle at 48% 52%,
+        rgba(255, 179, 92, 0.34) 0 30%,
+        rgba(255, 101, 57, 0.18) 52%,
+        rgba(255, 101, 57, 0) 74%
+      );
+    filter: blur(22px);
+    opacity: 0.98;
+  }
+
+  .reputation__glow::before,
+  .reputation__glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .reputation__glow::before {
+    inset: -28px;
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 160, 84, 0) 52%,
+        rgba(255, 126, 58, 0.52) 67%,
+        rgba(255, 214, 103, 0.7) 76%,
+        rgba(255, 126, 58, 0) 86%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 114, 59, 0) 58%,
+        rgba(255, 114, 59, 0.2) 75%,
+        rgba(255, 114, 59, 0) 90%
+      );
+    filter: blur(8px);
+    opacity: 0.95;
+  }
+
+  .reputation__glow::after {
+    inset: 40px 56px;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 221, 151, 0.5), rgba(255, 221, 151, 0) 60%);
+    filter: blur(24px);
+  }
+
+  .reputation__metric-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 420px;
+    min-height: 300px;
+    padding: 68px 32px 38px;
+
+    border: 1px solid rgba(255, 208, 150, 0.16);
+    border-radius: 8px;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(255, 195, 126, 0.34), rgba(255, 195, 126, 0) 40%),
+      linear-gradient(180deg, rgba(193, 117, 63, 0.88) 0%, rgba(110, 61, 39, 0.92) 100%);
+    box-shadow:
+      0 24px 48px rgba(32, 16, 12, 0.34),
+      inset 0 1px 0 rgba(255, 244, 229, 0.1);
+
+    text-align: center;
+  }
+
+  .reputation__metric-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -36px;
+
+    width: 264px;
+    height: 144px;
+
+    border-radius: 50%;
+    transform: translateX(-50%);
+
+    background: radial-gradient(circle at 50% 50%, rgba(255, 186, 111, 0.34), rgba(255, 186, 111, 0) 72%);
+    filter: blur(4px);
+    opacity: 0.75;
+  }
+
+  .reputation__metric-value {
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+
+    color: #fff2e8;
+  }
+
+  .reputation__metric-text {
+    max-width: 254px;
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+
+    color: #fff2e8;
+  }
+
+  .reputation__metric-link {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+
+    color: rgba(255, 233, 220, 0.7);
+  }
+
+  .reputation__metric-link:hover {
+    color: #fff2e8;
   }
 </style>
