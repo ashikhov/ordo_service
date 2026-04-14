@@ -1,7 +1,7 @@
 ---
-const { class: className, level = 2, id, ...props } = Astro.props;
+const { class: className, level = 2, variant = "default", id, ...props } = Astro.props;
 const normalizedLevel = Math.min(6, Math.max(1, Number(level) || 2));
-const supTitleClasses = ["sup-title", className];
+const supTitleClasses = ["sup-title", variant && `sup-title--${variant}`, className];
 ---
 
 {
@@ -50,5 +50,10 @@ const supTitleClasses = ["sup-title", className];
     .text-accent {
       color: var(--accent-primery);
     }
+  }
+
+  .sup-title--center {
+    margin-left: auto;
+    margin-right: auto;
   }
 </style>

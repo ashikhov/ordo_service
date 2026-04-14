@@ -1,0 +1,16 @@
+---
+import Container from "./Container.astro";
+import SupTitle from "./SupTitle.astro";
+---
+
+<section class="reputation section">
+  <Container class="reputation__container">
+    <SupTitle class="reputation__sup-title" level={2} variant="center">Репутация</SupTitle>
+  </Container>
+</section>
+
+<style is:global>
+  .reputation__sup-title {
+    margin-bottom: 48px;
+  }
+</style>
