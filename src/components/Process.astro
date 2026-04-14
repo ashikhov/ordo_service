@@ -18,18 +18,18 @@ const cards = [
   {
     title: "Строим системное ядро",
     description:
-      "Разрабатываем основу, которая даст первые результаты. Закладываем план на дальнейшие масштабированием системы",
+      "Разрабатываем основу, которая даст первые результаты. Закладываем план на дальнейшее масштабирование системы",
     theme: "dark",
   },
   {
     title: "Получаем результат",
-    description: "Получаем результат через прикладные инструменты, связанные через построенное ядро с вашим бизнесом  ",
+    description: "Получаем результат через прикладные инструменты, связанные через построенное ядро с вашим бизнесом",
     theme: "dark",
   },
 ];
 ---
 
-<section class="process section">
+<section class="process section stack-section stack-section--process">
   <Container class="process__container">
     <Title level={2} class="process__title" variant="center">Берем весь процесс на себя</Title>
     <div class="process__grid">
@@ -44,21 +44,31 @@ const cards = [
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const grid = document.querySelector(".process__grid");
-  if (grid) {
+  const stack = document.querySelector<HTMLElement>(".stack-sections");
+  const processSection = document.querySelector<HTMLElement>(".stack-section--process");
+  const practicalSection = document.querySelector<HTMLElement>(".stack-section--practical");
+  const grid = processSection?.querySelector<HTMLElement>(".process__grid");
+
+  if (stack && processSection && practicalSection && grid) {
+    stack.classList.add("stack-sections--ready");
+
     const allCards = gsap.utils.toArray<HTMLElement>(".process-card");
     const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
     const darkCards = gsap.utils.toArray<HTMLElement>(".process-card--dark");
 
-    // Фиксируем высоту сетки до анимации, чтобы не было дёргания
-    const gridEl = grid as HTMLElement;
-    gridEl.style.minHeight = `${gridEl.getBoundingClientRect().height}px`;
+    grid.style.minHeight = `${grid.getBoundingClientRect().height}px`;
 
-    // Начальные состояния через clipPath (карточки занимают место, но не видны)
-    gsap.set(lightCards, { clipPath: "inset(100% 0 0% 0)" }); // белые: скрыты снизу
-    gsap.set(darkCards, { clipPath: "inset(0% 0 100% 0)" }); // коричневые: скрыты сверху
+    gsap.set(practicalSection, {
+      transformOrigin: "50% 50%",
+      willChange: "transform, opacity",
+    });
+    gsap.set(processSection, {
+      yPercent: 100,
+      willChange: "transform",
+    });
+    gsap.set(lightCards, { clipPath: "inset(100% 0 0% 0)" });
+    gsap.set(darkCards, { clipPath: "inset(0% 0 100% 0)" });
 
-    // Скрываем текст внутри карточек
     allCards.forEach(card => {
       gsap.set(card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description"), {
         autoAlpha: 0,
@@ -67,61 +77,109 @@ const cards = [
     });
 
     const tl = gsap.timeline({
+      defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: ".process__grid",
-        start: "top 75%",
-        once: true,
+        trigger: stack,
+        start: "top top",
+        end: "+=220%",
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       },
     });
 
-    // Белые вырастают снизу вверх
-    tl.to(lightCards, {
-      clipPath: "inset(0% 0 0% 0)",
-      duration: 0.7,
-      ease: "power3.out",
-    });
+    tl.to(
+      practicalSection,
+      {
+        scale: 0.96,
+        opacity: 0.8,
+        duration: 0.85,
+      },
+      0
+    );
 
-    // Коричневые вырастают сверху вниз — одновременно с белыми
+    tl.to(
+      processSection,
+      {
+        yPercent: 0,
+        duration: 0.95,
+      },
+      0
+    );
+
+    tl.to(
+      lightCards,
+      {
+        clipPath: "inset(0% 0 0% 0)",
+        duration: 0.45,
+      },
+      1.02
+    );
+
     tl.to(
       darkCards,
       {
         clipPath: "inset(0% 0 0% 0)",
-        duration: 0.7,
-        ease: "power3.out",
+        duration: 0.45,
       },
-      "<"
+      1.02
     );
 
-    // Текст появляется внутри карточек по порядку
-    allCards.forEach((card, i) => {
-      const delay = i * 0.1 + 0.4;
-      const elems = card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description");
+    allCards.forEach((card, index) => {
+      const elements = card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description");
+
       tl.to(
-        elems,
+        elements,
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
+          duration: 0.22,
+          stagger: 0.05,
         },
-        delay
+        1.1 + index * 0.12
       );
     });
+
+    tl.to({}, { duration: 0.9 });
   }
 </script>
 
 <style is:global>
+  .stack-sections {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .stack-sections--ready {
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+  }
+
+  .stack-sections--ready .stack-section {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .stack-sections--ready .stack-section--process {
+    will-change: transform;
+  }
+
   .process {
-    position: sticky;
-    top: 0;
     z-index: 2;
     background-color: var(--bg-black);
-
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .process__container {
+    width: 100%;
   }
 
   .process__title {

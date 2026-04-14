@@ -7,7 +7,7 @@ import Button from "./Button.astro";
 import cards from "../data/practicalSolutions";
 ---
 
-<section class="practical-solutions section">
+<section class="practical-solutions section stack-section stack-section--practical">
   <Container class="practical-solutions__container practical-solutions__container--top">
     <SupTitle level={2}>
       Почему <span class="text-accent">выбирают нас</span>?
@@ -47,26 +47,26 @@ import cards from "../data/practicalSolutions";
   .practical-solutions {
     --slide-width: 760px;
 
-    position: sticky;
-    top: 0;
     z-index: 1;
-
     height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
   }
+
   .practical-solutions__container {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+
   .practical-solutions__container--top {
     gap: 20px;
-
     margin-bottom: 48px;
   }
+
   .practical-solutions__container--bottom {
     margin-top: 20px;
   }
@@ -104,7 +104,6 @@ import cards from "../data/practicalSolutions";
 
   .practical-solutions__button {
     font-size: 20px;
-
     max-width: var(--slide-width);
     width: 100%;
   }
