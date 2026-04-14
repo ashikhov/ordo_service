@@ -10,9 +10,7 @@ import Title from "./Title.astro";
       Чем <span class="text-accent">индивидуальный ИИ</span> лучше?
     </SupTitle>
     <Title class="custom-ai__title" level={3}>
-      <span class="text-accent">Собственная ИИ система</span> - не помощник, а <span class="text-accent"
-        >полноценный отдел</span
-      >, выполняющий работу ваших сотрудников вместо них
+      Собственная ИИ система - не помощник, а полноценный отдел, выполняющий работу ваших сотрудников вместо них
     </Title>
   </Container>
 </section>
@@ -29,5 +27,16 @@ import Title from "./Title.astro";
     max-width: 1326px;
 
     text-align: center;
+
+    color: var(--text-grey);
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { initScrollText } from "../utils/scrollText";
+
+  gsap.registerPlugin(ScrollTrigger);
+  initScrollText(".custom-ai__title");
+</script>
