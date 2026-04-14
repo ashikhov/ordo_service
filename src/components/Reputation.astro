@@ -75,7 +75,7 @@ const reviews = {
 };
 ---
 
-<section class="reputation section">
+<section class="reputation">
   <Container class="reputation__container">
     <SupTitle class="reputation__sup-title" level={2} variant="center">Репутация</SupTitle>
 
@@ -122,6 +122,8 @@ const reviews = {
 <style is:global>
   .reputation {
     overflow: hidden;
+
+    padding-bottom: 180px;
   }
 
   .reputation__container {
@@ -245,10 +247,11 @@ const reviews = {
 
     border-radius: 8px;
     background: var(--bg-bridge);
+    backdrop-filter: blur(20px);
     box-shadow:
       0 calc(-4px * var(--metric-shadow-strength, 0)) calc(30px * var(--metric-shadow-strength, 0)) 0
         rgba(255, 212, 119, calc(0.2 * var(--metric-shadow-strength, 0))),
-      0 calc(4px * var(--metric-shadow-strength, 0)) calc(250px * var(--metric-shadow-strength, 0)) 0
+      0 calc(4px * var(--metric-shadow-strength, 0)) calc(170px * var(--metric-shadow-strength, 0)) 0
         rgba(255, 115, 54, calc(0.3 * var(--metric-shadow-strength, 0)));
 
     text-align: center;
@@ -350,13 +353,13 @@ const reviews = {
         if (played.has(cell)) return;
         played.add(cell);
 
-        gsap.to(cell, { opacity: 1, duration: 0.42, ease: "power2.out" });
+        gsap.to(cell, { opacity: 1, duration: 1.21, ease: "power2.out" });
 
         if (cell.classList.contains("reputation__cell--stat")) {
-          gsap.to(metricBg, { opacity: 1, duration: 0.32, ease: "power2.out" });
+          gsap.to(metricBg, { opacity: 1, duration: 0.922, ease: "power2.out" });
           gsap.to(metricCard, {
             "--metric-shadow-strength": 1,
-            duration: 0.45,
+            duration: 1.296,
             ease: "power2.out",
           });
         }
