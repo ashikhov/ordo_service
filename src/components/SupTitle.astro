@@ -1,13 +1,41 @@
 ---
-const { class: className, ...props } = Astro.props;
+const { class: className, level = 2, id, ...props } = Astro.props;
+const normalizedLevel = Math.min(6, Math.max(1, Number(level) || 2));
+const supTitleClasses = ["sup-title", className];
 ---
 
-<div class:list={["sup-title", className]} {...props}>
-  <slot />
-</div>
+{
+  normalizedLevel === 1 ? (
+    <h1 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h1>
+  ) : normalizedLevel === 2 ? (
+    <h2 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h2>
+  ) : normalizedLevel === 3 ? (
+    <h3 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h3>
+  ) : normalizedLevel === 4 ? (
+    <h4 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h4>
+  ) : normalizedLevel === 5 ? (
+    <h5 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h5>
+  ) : (
+    <h6 id={id} class:list={supTitleClasses} {...props}>
+      <slot />
+    </h6>
+  )
+}
 
 <style is:global>
   .sup-title {
+    margin: 0;
+
     font-size: 24px;
     font-style: normal;
     font-weight: 500;
