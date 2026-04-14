@@ -201,15 +201,20 @@ const reviews = {
     grid-row: 4;
   }
 
-  .reputation__cell--left,
-  .reputation__cell--center-top,
+  .reputation__cell--left {
+    border-right: 2px solid red;
+  }
+
   .reputation__cell--right {
+    border-left: 2px solid red;
+  }
+
+  .reputation__cell--left:nth-child(n + 2) {
     border-top: 2px solid red;
   }
 
-  .reputation__cell--left,
-  .reputation__cell--center-top {
-    border-right: 2px solid red;
+  .reputation__cell--right:nth-last-child(-n + 3) {
+    border-top: 2px solid red;
   }
 
   .reputation__metric-card {
