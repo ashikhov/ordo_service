@@ -1,5 +1,4 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 function resolveColors() {
   const s = getComputedStyle(document.documentElement);
@@ -19,7 +18,7 @@ function wrapChars(el: HTMLElement, charClass: string): void {
     textNodes.push(node as Text);
   }
 
-  textNodes.forEach((textNode) => {
+  textNodes.forEach(textNode => {
     const text = textNode.nodeValue ?? "";
     const fragment = document.createDocumentFragment();
     for (const ch of text) {
@@ -37,7 +36,11 @@ function wrapChars(el: HTMLElement, charClass: string): void {
 }
 
 // Wrap words in spans with optional inner HTML builder, skipping .text-accent
-function wrapWords(el: HTMLElement, wordClass: string, inner?: (token: string) => string): void {
+function wrapWords(
+  el: HTMLElement,
+  wordClass: string,
+  inner?: (token: string) => string
+): void {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const textNodes: Text[] = [];
   let node: Node | null;
@@ -46,10 +49,10 @@ function wrapWords(el: HTMLElement, wordClass: string, inner?: (token: string) =
     textNodes.push(node as Text);
   }
 
-  textNodes.forEach((textNode) => {
+  textNodes.forEach(textNode => {
     const tokens = (textNode.nodeValue ?? "").split(/(\s+)/);
     const fragment = document.createDocumentFragment();
-    tokens.forEach((token) => {
+    tokens.forEach(token => {
       if (/^\s+$/.test(token) || token === "") {
         fragment.appendChild(document.createTextNode(token));
       } else {
@@ -86,7 +89,7 @@ export function initScrollText(
 
   injectScrollTextStyles();
 
-  document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+  document.querySelectorAll<HTMLElement>(selector).forEach(el => {
     wrapChars(el, "scroll-char");
 
     gsap.fromTo(
@@ -137,21 +140,32 @@ export function initScrollSpotlight(
 
   injectSpotlightStyles();
 
-  document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
-    wrapWords(el, "scroll-word--spotlight", (token) => `${token}<span class="scroll-word__line"></span>`);
+  document.querySelectorAll<HTMLElement>(selector).forEach(el => {
+    wrapWords(
+      el,
+      "scroll-word--spotlight",
+      token => `${token}<span class="scroll-word__line"></span>`
+    );
 
-    const words = Array.from(el.querySelectorAll<HTMLElement>(".scroll-word--spotlight"));
+    const words = Array.from(
+      el.querySelectorAll<HTMLElement>(".scroll-word--spotlight")
+    );
     gsap.set(words, { color: grey });
 
     const tl = gsap.timeline({
       scrollTrigger: { trigger: el, start, end, scrub },
     });
 
-    words.forEach((word) => {
+    words.forEach(word => {
       const line = word.querySelector<HTMLElement>(".scroll-word__line")!;
 
       tl.set(word, { color: white })
-        .fromTo(line, { width: "0%" }, { width: "100%", ease: "none", duration: 1 }, "<")
+        .fromTo(
+          line,
+          { width: "0%" },
+          { width: "100%", ease: "none", duration: 1 },
+          "<"
+        )
         .set(word, { color: grey })
         .set(line, { width: "0%" });
     });
