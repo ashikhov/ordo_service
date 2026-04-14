@@ -50,30 +50,19 @@ const cards = [
     const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
     const darkCards  = gsap.utils.toArray<HTMLElement>(".process-card--dark");
 
-    // Начальные состояния — до создания таймлайна
-    gsap.set(lightCards, {
-      autoAlpha: 0,
-      y: 60,
-      scale: 0.88,
-      rotateX: 16,
-      transformPerspective: 1400,
-      transformOrigin: "center bottom",
-    });
+    // Фиксируем высоту сетки до анимации, чтобы не было дёргания
+    const gridEl = grid as HTMLElement;
+    gridEl.style.minHeight = `${gridEl.getBoundingClientRect().height}px`;
 
-    gsap.set(darkCards, {
-      autoAlpha: 0,
-      y: -55,
-      scale: 0.88,
-      rotateX: -16,
-      transformPerspective: 1400,
-      transformOrigin: "center top",
-    });
+    // Начальные состояния через clipPath (карточки занимают место, но не видны)
+    gsap.set(lightCards, { clipPath: "inset(100% 0 0% 0)" }); // белые: скрыты снизу
+    gsap.set(darkCards,  { clipPath: "inset(0% 0 100% 0)" }); // коричневые: скрыты сверху
 
     // Скрываем текст внутри карточек
     allCards.forEach((card) => {
       gsap.set(card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description"), {
         autoAlpha: 0,
-        y: 16,
+        y: 12,
       });
     });
 
@@ -85,37 +74,29 @@ const cards = [
       },
     });
 
-    // 1. Белые кубики — снизу с лёгким 3D-наклоном
+    // Белые вырастают снизу вверх
     tl.to(lightCards, {
-      autoAlpha: 1,
-      y: 0,
-      scale: 1,
-      rotateX: 0,
-      duration: 0.9,
-      stagger: 0.15,
+      clipPath: "inset(0% 0 0% 0)",
+      duration: 0.7,
       ease: "power3.out",
     });
 
-    // 2. Коричневые кубики — сверху, стартуют когда первый белый уже на месте
+    // Коричневые вырастают сверху вниз — одновременно с белыми
     tl.to(darkCards, {
-      autoAlpha: 1,
-      y: 0,
-      scale: 1,
-      rotateX: 0,
-      duration: 0.9,
-      stagger: 0.15,
+      clipPath: "inset(0% 0 0% 0)",
+      duration: 0.7,
       ease: "power3.out",
-    }, 0.2);
+    }, "<");
 
-    // 3. Текст — fade up внутри каждой карточки по порядку
+    // Текст появляется внутри карточек по порядку
     allCards.forEach((card, i) => {
-      const delay = i * 0.15 + 0.55;
+      const delay = i * 0.1 + 0.4;
       const elems = card.querySelectorAll(".process-card__number, .process-card__title, .process-card__description");
       tl.to(elems, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.45,
-        stagger: 0.1,
+        duration: 0.4,
+        stagger: 0.08,
         ease: "power2.out",
       }, delay);
     });
