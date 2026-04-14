@@ -1,0 +1,96 @@
+---
+import Container from "./Container.astro";
+import SupTitle from "./SupTitle.astro";
+import Title from "./Title.astro";
+import Button from "./Button.astro";
+import { Image } from "astro:assets";
+import abilityPreview from "../assets/images/ability-preview.svg";
+---
+
+<section class="ability section">
+  <Container class="ability__container">
+    <SupTitle class="ability__sup-title">
+      <span class="text-accent">Что умеет</span> ИИ?
+    </SupTitle>
+    <div class="ability__row">
+      <div class="ability__content">
+        <Title class="ability__title" level={2}
+          >Управление финансами, документооборот, производственное планирование продаж, общение, оптимизация, мониторинг
+          и ...</Title
+        >
+        <div class="ability__block">
+          <p class="ability__block-text">
+            Более 100 процессов, которые ИИ может качественно выполнять для вашего бизнеса
+          </p>
+          <Button class="ability__block-button">Подобрать ИИ под задачу бизнеса</Button>
+        </div>
+      </div>
+      <div class="ability__preview">
+        <Image class="ability__preview-image" src={abilityPreview} alt="" width={920} height={741} loading="lazy" />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .ability__sup-title {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+  }
+
+  .ability__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .ability__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ability__title {
+    font-size: 55px;
+
+    color: var(--text-grey);
+  }
+
+  .ability__block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    padding: 20px;
+    max-width: 559px;
+
+    border-radius: 8px;
+    background: rgba(255, 115, 54, 0.4);
+    box-shadow:
+      0 2px 4px 0 rgba(255, 115, 54, 0.2),
+      0 2px 50px 0 rgba(255, 115, 54, 0.1);
+  }
+
+  .ability__block-text {
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    text-align: center;
+  }
+
+  .ability__block-button {
+    font-size: 20px;
+
+    width: 100%;
+
+    border-radius: 20px;
+    box-shadow: 0 0 2px 0 rgba(23, 103, 103, 0.15);
+  }
+
+  .ability__preview-image {
+    border-radius: 8px;
+  }
+</style>
