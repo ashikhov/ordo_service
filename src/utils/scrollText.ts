@@ -116,7 +116,6 @@ function injectSpotlightStyles() {
     .scroll-word--spotlight {
       position: relative;
       display: inline-block;
-      transition: color var(--transition-base);
     }
     .scroll-word__line {
       position: absolute;
