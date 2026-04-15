@@ -39,6 +39,101 @@ const menu = [
   </Container>
 </header>
 
+<script>
+  import { gsap } from "gsap";
+
+  const header = document.querySelector<HTMLElement>(".header");
+  const hero = document.querySelector<HTMLElement>("#hero") ?? document.querySelector<HTMLElement>(".hero");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (header && hero) {
+    let isPastHero = false;
+    let isHeaderVisible = false;
+    let lastScrollY = window.scrollY;
+
+    const showHeader = () => {
+      if (!isPastHero || isHeaderVisible) return;
+
+      header.classList.add("header--fixed");
+      header.classList.remove("header--hidden");
+      gsap.killTweensOf(header);
+
+      if (prefersReducedMotion) {
+        gsap.set(header, { y: 0, autoAlpha: 1 });
+      } else {
+        gsap.fromTo(header, { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" });
+      }
+
+      isHeaderVisible = true;
+    };
+
+    const hideHeader = () => {
+      if (!isPastHero || !isHeaderVisible) return;
+
+      gsap.killTweensOf(header);
+
+      const onComplete = () => {
+        header.classList.add("header--hidden");
+      };
+
+      if (prefersReducedMotion) {
+        gsap.set(header, { y: -16, autoAlpha: 0 });
+        onComplete();
+      } else {
+        gsap.to(header, {
+          y: -24,
+          autoAlpha: 0,
+          duration: 0.3,
+          ease: "power2.in",
+          onComplete,
+        });
+      }
+
+      isHeaderVisible = false;
+    };
+
+    const resetHeader = () => {
+      isPastHero = false;
+      isHeaderVisible = false;
+      gsap.killTweensOf(header);
+      header.classList.remove("header--fixed", "header--hidden");
+      gsap.set(header, { clearProps: "opacity,transform,visibility" });
+    };
+
+    const updateHeaderState = () => {
+      const currentScrollY = window.scrollY;
+      const isScrollingDown = currentScrollY > lastScrollY;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      const passedHero = heroBottom <= 24;
+
+      if (!passedHero) {
+        resetHeader();
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      if (!isPastHero) {
+        isPastHero = true;
+        showHeader();
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      if (isScrollingDown) {
+        showHeader();
+      } else if (currentScrollY < lastScrollY) {
+        hideHeader();
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    window.addEventListener("resize", updateHeaderState);
+  }
+</script>
+
 <style>
   .header {
     position: absolute;
@@ -46,12 +141,29 @@ const menu = [
     left: 0;
     right: 0;
     z-index: 9;
+    will-change: transform, opacity;
   }
 
   .header__container {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
+    transition:
+      padding var(--transition-base),
+      border-color var(--transition-base),
+      background-color var(--transition-base),
+      box-shadow var(--transition-base),
+      backdrop-filter var(--transition-base);
+  }
+
+  .header.header--fixed {
+    position: fixed;
+    top: 16px;
+  }
+
+  .header--hidden {
+    pointer-events: none;
   }
 
   .header__logo {
