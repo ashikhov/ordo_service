@@ -29,7 +29,7 @@ const cards = [
 ];
 ---
 
-<section class="process section stack-section stack-section--process">
+<section class="process section">
   <Container class="process__container">
     <Title level={2} class="process__title" variant="center">Берем весь процесс на себя</Title>
     <div class="process__grid">
@@ -44,28 +44,30 @@ const cards = [
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const stack = document.querySelector<HTMLElement>(".stack-sections");
-  const processSection = document.querySelector<HTMLElement>(".stack-section--process");
-  const practicalSection = document.querySelector<HTMLElement>(".stack-section--practical");
-  const grid = processSection?.querySelector<HTMLElement>(".process__grid");
+  const processSection = document.querySelector<HTMLElement>(".process");
+  const practicalSection = document.querySelector<HTMLElement>(".practical-solutions");
 
-  if (stack && processSection && practicalSection && grid) {
-    stack.classList.add("stack-sections--ready");
+  if (processSection && practicalSection) {
+    const supTitle = practicalSection.querySelector(".sup-title");
+
+    const getTopOffset = () => {
+      if (supTitle) {
+        const practicalRect = practicalSection.getBoundingClientRect();
+        const supTitleRect = supTitle.getBoundingClientRect();
+        return supTitleRect.bottom - practicalRect.top + 20;
+      }
+      return 80;
+    };
 
     const allCards = gsap.utils.toArray<HTMLElement>(".process-card");
     const lightCards = gsap.utils.toArray<HTMLElement>(".process-card:not(.process-card--dark)");
     const darkCards = gsap.utils.toArray<HTMLElement>(".process-card--dark");
 
-    grid.style.minHeight = `${grid.getBoundingClientRect().height}px`;
-
     gsap.set(practicalSection, {
       transformOrigin: "50% 50%",
       willChange: "transform, opacity",
     });
-    gsap.set(processSection, {
-      yPercent: 100,
-      willChange: "transform",
-    });
+
     gsap.set(lightCards, { clipPath: "inset(100% 0 0% 0)" });
     gsap.set(darkCards, { clipPath: "inset(0% 0 100% 0)" });
 
@@ -79,10 +81,11 @@ const cards = [
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: stack,
+        trigger: practicalSection,
         start: "bottom bottom",
-        end: () => `+=${window.innerHeight * 2.2}`,
+        end: () => `+=${window.innerHeight - getTopOffset()}`,
         pin: true,
+        pinSpacing: false,
         scrub: 1,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -99,31 +102,25 @@ const cards = [
       0
     );
 
-    tl.to(
-      processSection,
-      {
-        yPercent: 0,
-        duration: 0.95,
-      },
-      0
-    );
+    const processCardClipStart = 0.62;
+    const processCardContentStart = 0.78;
 
     tl.to(
       lightCards,
       {
         clipPath: "inset(0% 0 0% 0)",
-        duration: 0.45,
+        duration: 0.35,
       },
-      1.02
+      processCardClipStart
     );
 
     tl.to(
       darkCards,
       {
         clipPath: "inset(0% 0 0% 0)",
-        duration: 0.45,
+        duration: 0.35,
       },
-      1.02
+      processCardClipStart
     );
 
     allCards.forEach((card, index) => {
@@ -137,44 +134,18 @@ const cards = [
           duration: 0.22,
           stagger: 0.05,
         },
-        1.1 + index * 0.12
+        processCardContentStart + index * 0.1
       );
     });
-
-    tl.to({}, { duration: 0.9 });
   }
 </script>
 
 <style is:global>
-  .stack-sections {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-
-  .stack-sections--ready {
-    overflow: clip;
-  }
-
-  .stack-sections--ready .stack-section--process {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 100vh;
-    height: 100dvh;
-    width: 100%;
-    margin-bottom: 0;
-    will-change: transform;
-  }
-
   .process {
+    position: relative;
     z-index: 2;
     background-color: var(--bg-black);
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding-top: 20px;
   }
 
   .process__container {

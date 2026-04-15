@@ -10,19 +10,29 @@ import HowThisWork from "../components/HowThisWork.astro";
 import Reputation from "../components/Reputation.astro";
 import SvgSprite from "../components/SvgSprite.astro";
 import Warranty from "../components/Warranty.astro";
+import TellUs from "../components/TellUs.astro";
 ---
 
 <Layout>
   <Header />
   <Hero />
   <CustomAI />
-  <div class="stack-sections">
-    <PracticalSolutions />
+  <PracticalSolutions />
+  <div class="content-above-practical">
     <Process />
+    <Ability />
+    <HowThisWork />
+    <Reputation />
+    <Warranty />
+    <TellUs />
   </div>
-  <Ability />
-  <HowThisWork />
-  <Reputation />
-  <Warranty />
   <SvgSprite />
 </Layout>
+
+<style is:global>
+  .content-above-practical {
+    position: relative;
+    z-index: 2;
+    background-color: var(--bg-black);
+  }
+</style>
