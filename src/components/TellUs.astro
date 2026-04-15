@@ -255,6 +255,8 @@ import Title from "./Title.astro";
     &::before {
       position: absolute;
       z-index: -1;
+      bottom: -73px;
+      left: -71px;
 
       display: block;
 
@@ -264,10 +266,7 @@ import Title from "./Title.astro";
       content: "";
       transform: rotate(-86.365deg);
 
-      border-radius: 50%;
-      opacity: 0.6;
-      background: linear-gradient(90deg, #ff7336 0%, #ffd477 86.54%, #ff5e5e 100%);
-      filter: blur(50px);
+      background: url("../assets/images/orange-blur-sphere.png") no-repeat center center / cover;
     }
   }
 
