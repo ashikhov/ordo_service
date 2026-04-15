@@ -29,7 +29,7 @@ interface Props {
 
 <style>
   .nav {
-    padding: 17px 45px;
+    padding: 17px;
 
     border-radius: 12px;
     background: var(--Bg-bridge, #242424);
@@ -59,6 +59,12 @@ interface Props {
   @media (hover: hover) and (pointer: fine) {
     .nav__link:hover {
       color: var(--text-white);
+    }
+  }
+
+  @media (max-width: 1919px) {
+    .nav__list {
+      gap: 40px;
     }
   }
 </style>
