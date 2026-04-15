@@ -98,7 +98,7 @@ const abilitySlides = [
   }
 
   .ability__title {
-    font-size: 55px;
+    font-size: 55px !important;
     color: var(--text-grey);
   }
 
@@ -187,9 +187,8 @@ const abilitySlides = [
   }
 
   .ability__block-button {
-    font-size: 20px;
-
     width: 100%;
+    height: 54px;
 
     border-radius: 20px;
     box-shadow: 0 0 2px 0 rgba(23, 103, 103, 0.15);
@@ -225,6 +224,39 @@ const abilitySlides = [
 
     .ability__row {
       grid-template-columns: 559px 1fr;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .ability__row {
+      grid-template-columns: 100%;
+      gap: 24px;
+    }
+
+    .ability__title {
+      font-size: 32px !important;
+
+      margin-bottom: 20px;
+    }
+
+    .ability__block {
+      gap: 16px;
+
+      max-width: 100%;
+    }
+
+    .ability__block-text {
+      font-size: 20px;
+
+      max-width: 519px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ability__block-button {
+      max-width: 517px;
+      margin-left: auto;
+      margin-right: auto;
     }
   }
 </style>

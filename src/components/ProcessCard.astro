@@ -116,4 +116,28 @@ const { title, description, theme, number, class: className, ...props } = Astro.
       height: 369px;
     }
   }
+
+  @media (max-width: 1199px) {
+    .process-card {
+      padding: 40px;
+      height: 382px;
+
+      &::before,
+      &::after {
+      }
+    }
+
+    .process-card:nth-child(2),
+    .process-card:nth-child(3) {
+      height: 328px;
+    }
+
+    .process-card__title {
+      font-size: 20px;
+    }
+
+    .process-card__description {
+      font-size: 16px;
+    }
+  }
 </style>

@@ -60,19 +60,19 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
             ))
           }
         </ul>
-
-        <div class="practical-solution-card__metrics" aria-label="Результаты проекта">
-          {
-            metrics.map(({ value, description }) => (
-              <div class="practical-solution-card__metric">
-                <div class="practical-solution-card__metric-value" set:html={value} />
-                <p class="practical-solution-card__metric-description" set:html={description} />
-              </div>
-            ))
-          }
-        </div>
       </div>
     </div>
+  </div>
+
+  <div class="practical-solution-card__metrics" aria-label="Результаты проекта">
+    {
+      metrics.map(({ value, description }) => (
+        <div class="practical-solution-card__metric">
+          <div class="practical-solution-card__metric-value" set:html={value} />
+          <p class="practical-solution-card__metric-description" set:html={description} />
+        </div>
+      ))
+    }
   </div>
 
   <div class="practical-solution-card__testimonial">
@@ -101,9 +101,11 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
 <style is:global>
   .practical-solution-card {
+    --practical-solution-card-first-column-width: 141px;
+    --practical-solution-card-columns-gap: 41px;
+
     display: flex;
     flex-direction: column;
-    gap: 76px;
 
     padding: 50px;
 
@@ -121,9 +123,11 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
   .practical-solution-card__header {
     display: grid;
-    grid-template-columns: 141px minmax(0, 1fr);
-    gap: 41px;
+    grid-template-columns: var(--practical-solution-card-first-column-width) minmax(0, 1fr);
+    gap: var(--practical-solution-card-columns-gap);
     align-items: start;
+
+    margin-bottom: 52px;
   }
 
   .practical-solution-card__logo-box {
@@ -133,6 +137,8 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
     height: 138px;
     width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
 
     border-radius: 8px;
     background: var(--bg-grey2);
@@ -160,8 +166,6 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
   .practical-solution-card__stack {
     display: flex;
     gap: 10px;
-
-    margin-bottom: 52px;
   }
 
   .practical-solution-card__stack-item {
@@ -187,6 +191,10 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     display: flex;
     flex-direction: column;
     gap: 24px;
+
+    padding-left: calc(var(--practical-solution-card-first-column-width) + var(--practical-solution-card-columns-gap));
+
+    margin-bottom: 48px;
   }
 
   .practical-solution-card__metric {
@@ -237,6 +245,10 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     grid-template-columns: 144px minmax(0, 1fr);
     gap: 36px;
     align-items: center;
+
+    padding-top: 28px;
+
+    border-top: 1px solid rgba(168, 159, 152, 0.2);
   }
 
   .practical-solution-card__author {
@@ -278,7 +290,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     font-weight: 400;
     line-height: 110%;
 
-    color: var(--text-grey);
+    color: rgba(168, 159, 152, 0.5);
   }
 
   .practical-solution-card__quote {
@@ -287,6 +299,38 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     font-weight: 400;
     line-height: 130%;
 
+    text-wrap: pretty;
+
     color: var(--text-grey);
+  }
+
+  @media (max-width: 1199px) {
+    .practical-solution-card {
+      --practical-solution-card-columns-gap: 32px;
+
+      padding: 16px;
+    }
+
+    .practical-solution-card__title {
+      font-size: 24px;
+    }
+
+    .practical-solution-card__stack-item {
+      font-size: 14px;
+
+      gap: 8px;
+    }
+
+    .practical-solution-card__metric-value {
+      font-size: 60px;
+    }
+
+    .practical-solution-card__metric-description {
+      font-size: 18px;
+    }
+
+    .practical-solution-card__quote {
+      font-size: 16px;
+    }
   }
 </style>
