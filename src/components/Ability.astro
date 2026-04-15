@@ -5,19 +5,48 @@ import Title from "./Title.astro";
 import Button from "./Button.astro";
 import { Image } from "astro:assets";
 import abilityPreview from "../assets/images/ability-preview.svg";
+
+/** Один слайд = чанк заголовка (до запятой) + картинка превью */
+const abilitySlides = [
+  { chunk: "Управление финансами", image: abilityPreview },
+  { chunk: "документооборот", image: abilityPreview },
+  { chunk: "производственное планирование продаж", image: abilityPreview },
+  { chunk: "общение", image: abilityPreview },
+  { chunk: "оптимизация", image: abilityPreview },
+  { chunk: "мониторинг и ...", image: abilityPreview },
+] as const;
 ---
 
-<section class="ability section">
+<section class="ability section" data-ability-section>
   <Container class="ability__container">
     <SupTitle class="ability__sup-title" level={2}>
       <span class="text-accent">Что умеет</span> ИИ?
     </SupTitle>
     <div class="ability__row">
       <div class="ability__content">
-        <Title class="ability__title" level={3}
-          >Управление финансами, документооборот, производственное планирование продаж, общение, оптимизация, мониторинг
-          и ...</Title
-        >
+        <Title class="ability__title" level={3}>
+          <span class="ability__title-chunks" aria-live="polite">
+            {
+              abilitySlides.map((slide, index) => (
+                <>
+                  <span class="ability__chunk-group">
+                    <button
+                      type="button"
+                      class:list={["ability__chunk", { "ability__chunk--active": index === 0 }]}
+                      data-chunk-index={index}
+                      aria-current={index === 0 ? "true" : undefined}
+                      aria-label={`Показать: ${slide.chunk}`}
+                    >
+                      <span class="ability__chunk-text">{slide.chunk}</span>
+                      <span class="ability__chunk-progress" aria-hidden="true" />
+                    </button>
+                  </span>
+                  {index < abilitySlides.length - 1 ? <span class="ability__chunk-sep">, </span> : null}
+                </>
+              ))
+            }
+          </span>
+        </Title>
         <div class="ability__block">
           <p class="ability__block-text">
             Более 100 процессов, которые ИИ может качественно выполнять для вашего бизнеса
@@ -26,13 +55,30 @@ import abilityPreview from "../assets/images/ability-preview.svg";
         </div>
       </div>
       <div class="ability__preview">
-        <Image class="ability__preview-image" src={abilityPreview} alt="" width={920} height={741} loading="lazy" />
+        <div class="ability__preview-slider swiper">
+          <div class="swiper-wrapper">
+            {
+              abilitySlides.map(slide => (
+                <div class="swiper-slide">
+                  <Image
+                    class="ability__preview-image"
+                    src={slide.image}
+                    alt=""
+                    width={920}
+                    height={741}
+                    loading="lazy"
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </Container>
 </section>
 
-<style>
+<style is:global>
   .ability__sup-title {
     margin-left: auto;
     margin-right: auto;
@@ -53,8 +99,67 @@ import abilityPreview from "../assets/images/ability-preview.svg";
 
   .ability__title {
     font-size: 55px;
-
     color: var(--text-grey);
+  }
+
+  .ability__title-chunks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    text-align: left;
+  }
+
+  .ability__chunk-group {
+    display: inline;
+  }
+
+  .ability__chunk-sep {
+    color: var(--text-grey);
+    white-space: pre;
+  }
+
+  .ability__chunk {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: var(--text-grey);
+    cursor: pointer;
+    text-align: left;
+    transition: color var(--transition-base);
+  }
+
+  .ability__chunk-text {
+    display: inline;
+  }
+
+  .ability__chunk-progress {
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background-color: var(--accent-primery);
+    pointer-events: none;
+  }
+
+  .ability__chunk--active {
+    color: var(--text-white);
+  }
+
+  .ability__chunk:focus-visible {
+    outline: 2px solid var(--accent-primery);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   .ability__block {
@@ -90,16 +195,109 @@ import abilityPreview from "../assets/images/ability-preview.svg";
     box-shadow: 0 0 2px 0 rgba(23, 103, 103, 0.15);
   }
 
+  .ability__preview {
+    min-width: 0;
+  }
+
+  .ability__preview-slider {
+    width: 100%;
+    aspect-ratio: 920 / 741;
+    border-radius: 8px;
+  }
+
+  .ability__preview-slider .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .ability__preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 8px;
   }
 </style>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import { initScrollSpotlight } from "../utils/scrollText";
+  import Swiper from "swiper";
+  import type { Swiper as SwiperType } from "swiper/types";
+  import { Autoplay, EffectFade } from "swiper/modules";
+  import "swiper/css/effect-fade";
 
-  gsap.registerPlugin(ScrollTrigger);
-  initScrollSpotlight(".ability__title");
+  const AUTOPLAY_DELAY_MS = 5000;
+
+  function syncChunkUi(root: HTMLElement, swiper: SwiperType) {
+    const index = swiper.activeIndex;
+    const buttons = root.querySelectorAll<HTMLButtonElement>(".ability__chunk");
+
+    buttons.forEach((btn, i) => {
+      const active = i === index;
+      btn.classList.toggle("ability__chunk--active", active);
+      if (active) {
+        btn.setAttribute("aria-current", "true");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+      const line = btn.querySelector<HTMLElement>(".ability__chunk-progress");
+      if (line && !active) {
+        line.style.transform = "scaleX(0)";
+      }
+    });
+  }
+
+  function setActiveProgress(root: HTMLElement, fill: number) {
+    const line = root.querySelector<HTMLElement>(".ability__chunk--active .ability__chunk-progress");
+    if (line) {
+      line.style.transform = `scaleX(${Math.min(1, Math.max(0, fill))})`;
+    }
+  }
+
+  function initAbilitySlider() {
+    const root = document.querySelector<HTMLElement>("[data-ability-section]");
+    const el = root?.querySelector<HTMLElement>(".ability__preview-slider");
+    if (!root || !el) return;
+
+    const swiper = new Swiper(el, {
+      modules: [Autoplay, EffectFade],
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      speed: 500,
+      rewind: true,
+      allowTouchMove: false,
+      autoplay: {
+        delay: AUTOPLAY_DELAY_MS,
+        disableOnInteraction: false,
+        waitForTransition: true,
+      },
+      on: {
+        init(s) {
+          syncChunkUi(root, s);
+        },
+        slideChange(s) {
+          syncChunkUi(root, s);
+          setActiveProgress(root, 0);
+        },
+        autoplayTimeLeft(_s, timeLeft, ratioRemaining) {
+          const fill = 1 - ratioRemaining;
+          setActiveProgress(root, fill);
+        },
+      },
+    });
+
+    root.querySelectorAll<HTMLButtonElement>(".ability__chunk").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const raw = btn.dataset.chunkIndex;
+        const idx = raw === undefined ? NaN : Number(raw);
+        if (Number.isNaN(idx)) return;
+        swiper.slideTo(idx);
+        if (swiper.autoplay.running) {
+          swiper.autoplay.stop();
+          swiper.autoplay.start();
+        }
+      });
+    });
+  }
+
+  initAbilitySlider();
 </script>
