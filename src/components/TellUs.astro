@@ -15,9 +15,12 @@ import Title from "./Title.astro";
           <div class="tell-us__sphere-wrapper">
             <p class="tell-us__sphere-title">ИИ в вашей<br /> инфраструктуре</p>
           </div>
-          <!-- <p class="tell-us__sphere-text">+ Оцифрованный план потоков бизнеса</p>
+          <p class="tell-us__sphere-text tell-us__sphere-text--1">
+            <span class="tell-us__sphere-text-circle"></span>
+            + Оцифрованный план потоков бизнеса
+          </p>
           <p class="tell-us__sphere-text">+ Цифровая диагностика бизнеса</p>
-          <p class="tell-us__sphere-text">+ База для расширения ИИ</p> -->
+          <p class="tell-us__sphere-text">+ База для расширения ИИ</p>
         </div>
       </div>
       <div class="tell-us__col"></div>
@@ -169,10 +172,40 @@ import Title from "./Title.astro";
   }
 
   .tell-us__sphere-wrapper {
+    position: relative;
+
     padding: 12px 20px;
 
     border-radius: 12px 0;
     background: var(--accent-four3);
+
+    &::before,
+    &::after {
+      position: absolute;
+
+      display: block;
+
+      width: 24px;
+      height: 24px;
+
+      content: "";
+    }
+
+    &::before {
+      left: -2px;
+      bottom: -2px;
+
+      border-left: 4px solid var(--bg-darkorange);
+      border-bottom: 4px solid var(--bg-darkorange);
+    }
+
+    &::after {
+      right: -2px;
+      top: -2px;
+
+      border-right: 4px solid var(--bg-darkorange);
+      border-top: 4px solid var(--bg-darkorange);
+    }
   }
 
   .tell-us__sphere-title {
@@ -187,5 +220,36 @@ import Title from "./Title.astro";
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+
+  .tell-us__sphere-text {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%;
+
+    position: absolute;
+
+    padding: 10px;
+
+    white-space: nowrap;
+
+    border-radius: 12px;
+    background: var(--accent-four);
+    color: var(--accent-primery);
+  }
+
+  .tell-us__sphere-text-circle {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+
+    width: 11px;
+    height: 11px;
+
+    transform: translateX(-50%);
+
+    background: var(--accent-primery);
+    border-radius: 50%;
   }
 </style>
