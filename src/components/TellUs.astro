@@ -11,19 +11,19 @@ import Title from "./Title.astro";
           Расскажите о своем бизнесе, и мы расскажем как улучшим его с помощью ИИ</Title
         >
         <p class="tell-us__description">В результате работы получите:</p>
-        <div class="tell-us__sphere">
+        <div class="tell-us__sphere" data-tell-us-sphere>
           <div class="tell-us__sphere-wrapper">
             <p class="tell-us__sphere-title">ИИ в вашей<br /> инфраструктуре</p>
           </div>
-          <p class="tell-us__sphere-text tell-us__sphere-text--1">
+          <p class="tell-us__sphere-text" data-anchor-x="286" data-anchor-y="72">
             <span class="tell-us__sphere-text-circle"></span>
             + Оцифрованный план потоков бизнеса
           </p>
-          <p class="tell-us__sphere-text">
+          <p class="tell-us__sphere-text tell-us__sphere-text--circle-top" data-anchor-x="286" data-anchor-y="288">
             <span class="tell-us__sphere-text-circle"></span>
             + Цифровая диагностика бизнеса
           </p>
-          <p class="tell-us__sphere-text">
+          <p class="tell-us__sphere-text tell-us__sphere-text--circle-top" data-anchor-x="112" data-anchor-y="220">
             <span class="tell-us__sphere-text-circle"></span>
             + База для расширения ИИ
           </p>
@@ -33,6 +33,82 @@ import Title from "./Title.astro";
     </div>
   </Container>
 </section>
+
+<script>
+  function projectPointToSphereEdge(root: HTMLElement, x: number, y: number) {
+    const radius = root.clientWidth / 2;
+    const centerX = radius;
+    const centerY = root.clientHeight / 2;
+    const deltaX = x - centerX;
+    const deltaY = y - centerY;
+    const distance = Math.hypot(deltaX, deltaY);
+
+    if (distance === 0) {
+      return { x: centerX, y: 0 };
+    }
+
+    const scale = radius / distance;
+
+    return {
+      x: centerX + deltaX * scale,
+      y: centerY + deltaY * scale,
+    };
+  }
+
+  function positionTellUsLabels(root: HTMLElement) {
+    const labels = root.querySelectorAll<HTMLElement>(".tell-us__sphere-text");
+
+    labels.forEach(label => {
+      const circle = label.querySelector<HTMLElement>(".tell-us__sphere-text-circle");
+      const anchorX = Number(label.dataset.anchorX);
+      const anchorY = Number(label.dataset.anchorY);
+
+      if (!circle || Number.isNaN(anchorX) || Number.isNaN(anchorY)) return;
+
+      const projectedAnchor = projectPointToSphereEdge(root, anchorX, anchorY);
+
+      label.style.left = "0";
+      label.style.top = "0";
+
+      const labelRect = label.getBoundingClientRect();
+      const circleRect = circle.getBoundingClientRect();
+      const circleOffsetX = circleRect.left - labelRect.left + circleRect.width / 2;
+      const circleOffsetY = circleRect.top - labelRect.top + circleRect.height / 2;
+
+      label.style.left = `${projectedAnchor.x - circleOffsetX}px`;
+      label.style.top = `${projectedAnchor.y - circleOffsetY}px`;
+    });
+  }
+
+  function initTellUsSphere() {
+    const spheres = document.querySelectorAll<HTMLElement>("[data-tell-us-sphere]");
+
+    spheres.forEach(sphere => {
+      if (sphere.dataset.tellUsReady === "true") return;
+      sphere.dataset.tellUsReady = "true";
+
+      const update = () => positionTellUsLabels(sphere);
+      const labels = sphere.querySelectorAll<HTMLElement>(".tell-us__sphere-text");
+
+      update();
+      window.addEventListener("resize", update);
+
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(update);
+        observer.observe(sphere);
+        labels.forEach(label => observer.observe(label));
+      }
+
+      document.fonts?.ready.then(update);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTellUsSphere, { once: true });
+  } else {
+    initTellUsSphere();
+  }
+</script>
 
 <style>
   .tell-us__row {
@@ -148,13 +224,19 @@ import Title from "./Title.astro";
   }
 
   .tell-us__sphere-text {
+    --circle-size: 11px;
+
     font-size: 20px;
     font-style: normal;
     font-weight: 500;
     line-height: 130%;
 
     position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
 
+    margin: 0;
     padding: 10px;
 
     white-space: nowrap;
@@ -166,15 +248,20 @@ import Title from "./Title.astro";
 
   .tell-us__sphere-text-circle {
     position: absolute;
-    bottom: -5px;
+    bottom: calc(var(--circle-size) / -2);
     left: 50%;
 
-    width: 11px;
-    height: 11px;
+    width: var(--circle-size);
+    height: var(--circle-size);
 
     transform: translateX(-50%);
 
     background: var(--accent-primery);
     border-radius: 50%;
+  }
+
+  .tell-us__sphere-text--circle-top .tell-us__sphere-text-circle {
+    top: calc(var(--circle-size) / -2);
+    bottom: auto;
   }
 </style>
