@@ -50,8 +50,10 @@ import Title from "./Title.astro";
 <script>
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { initScrollText } from "../utils/scrollText";
 
   gsap.registerPlugin(ScrollTrigger);
+  initScrollText(".tell-us__title");
 
   type TellUsLabelModel = {
     circle: HTMLElement;
