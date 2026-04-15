@@ -15,15 +15,25 @@ import Title from "./Title.astro";
           <div class="tell-us__sphere-wrapper">
             <p class="tell-us__sphere-title">ИИ в вашей<br /> инфраструктуре</p>
           </div>
-          <p class="tell-us__sphere-text" data-anchor-x="286" data-anchor-y="72">
+          <p class="tell-us__sphere-text" data-anchor-x="286" data-anchor-y="72" data-scroll-angle="8">
             <span class="tell-us__sphere-text-circle"></span>
             + Оцифрованный план потоков бизнеса
           </p>
-          <p class="tell-us__sphere-text tell-us__sphere-text--circle-top" data-anchor-x="286" data-anchor-y="288">
+          <p
+            class="tell-us__sphere-text tell-us__sphere-text--circle-top"
+            data-anchor-x="286"
+            data-anchor-y="288"
+            data-scroll-angle="10"
+          >
             <span class="tell-us__sphere-text-circle"></span>
             + Цифровая диагностика бизнеса
           </p>
-          <p class="tell-us__sphere-text tell-us__sphere-text--circle-top" data-anchor-x="112" data-anchor-y="220">
+          <p
+            class="tell-us__sphere-text tell-us__sphere-text--circle-top"
+            data-anchor-x="112"
+            data-anchor-y="220"
+            data-scroll-angle="7"
+          >
             <span class="tell-us__sphere-text-circle"></span>
             + База для расширения ИИ
           </p>
@@ -35,6 +45,21 @@ import Title from "./Title.astro";
 </section>
 
 <script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  type TellUsLabelModel = {
+    circle: HTMLElement;
+    element: HTMLElement;
+    baseAngle: number;
+    scrollAngle: number;
+    state: {
+      angleOffset: number;
+    };
+  };
+
   function projectPointToSphereEdge(root: HTMLElement, x: number, y: number) {
     const radius = root.clientWidth / 2;
     const centerX = radius;
@@ -55,17 +80,58 @@ import Title from "./Title.astro";
     };
   }
 
-  function positionTellUsLabels(root: HTMLElement) {
+  function getPointAngle(root: HTMLElement, x: number, y: number) {
+    const centerX = root.clientWidth / 2;
+    const centerY = root.clientHeight / 2;
+
+    return Math.atan2(y - centerY, x - centerX);
+  }
+
+  function getPointOnSphereEdge(root: HTMLElement, angle: number) {
+    const radius = root.clientWidth / 2;
+    const centerX = radius;
+    const centerY = root.clientHeight / 2;
+
+    return {
+      x: centerX + Math.cos(angle) * radius,
+      y: centerY + Math.sin(angle) * radius,
+    };
+  }
+
+  function buildTellUsLabelModels(root: HTMLElement) {
     const labels = root.querySelectorAll<HTMLElement>(".tell-us__sphere-text");
+    const models: TellUsLabelModel[] = [];
 
     labels.forEach(label => {
       const circle = label.querySelector<HTMLElement>(".tell-us__sphere-text-circle");
       const anchorX = Number(label.dataset.anchorX);
       const anchorY = Number(label.dataset.anchorY);
+      const scrollAngleDeg = Number(label.dataset.scrollAngle ?? 0);
 
       if (!circle || Number.isNaN(anchorX) || Number.isNaN(anchorY)) return;
 
       const projectedAnchor = projectPointToSphereEdge(root, anchorX, anchorY);
+      const scrollAngle = (scrollAngleDeg * Math.PI) / 180;
+
+      models.push({
+        circle,
+        element: label,
+        baseAngle: getPointAngle(root, projectedAnchor.x, projectedAnchor.y),
+        scrollAngle,
+        state: {
+          angleOffset: -scrollAngle / 2,
+        },
+      });
+    });
+
+    return models;
+  }
+
+  function positionTellUsLabels(root: HTMLElement, models: TellUsLabelModel[]) {
+    models.forEach(model => {
+      const projectedAnchor = getPointOnSphereEdge(root, model.baseAngle + model.state.angleOffset);
+      const label = model.element;
+      const circle = model.circle;
 
       label.style.left = "0";
       label.style.top = "0";
@@ -87,8 +153,10 @@ import Title from "./Title.astro";
       if (sphere.dataset.tellUsReady === "true") return;
       sphere.dataset.tellUsReady = "true";
 
-      const update = () => positionTellUsLabels(sphere);
       const labels = sphere.querySelectorAll<HTMLElement>(".tell-us__sphere-text");
+      const models = buildTellUsLabelModels(sphere);
+      const section = sphere.closest<HTMLElement>(".tell-us");
+      const update = () => positionTellUsLabels(sphere, models);
 
       update();
       window.addEventListener("resize", update);
@@ -100,6 +168,31 @@ import Title from "./Title.astro";
       }
 
       document.fonts?.ready.then(update);
+
+      if (section) {
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onRefresh: update,
+          },
+        });
+
+        models.forEach(model => {
+          timeline.to(
+            model.state,
+            {
+              angleOffset: model.scrollAngle / 2,
+              onUpdate: update,
+            },
+            0
+          );
+        });
+      }
     });
   }
 
@@ -244,6 +337,7 @@ import Title from "./Title.astro";
     border-radius: 12px;
     background: var(--accent-four);
     color: var(--accent-primery);
+    will-change: left, top;
   }
 
   .tell-us__sphere-text-circle {
