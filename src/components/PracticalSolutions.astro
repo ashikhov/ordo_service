@@ -40,6 +40,17 @@ import cards from "../data/practicalSolutions";
     centeredSlides: true,
     loop: true,
     spaceBetween: 40,
+    breakpoints: {
+      0: {
+        spaceBetween: 4,
+      },
+      768: {
+        spaceBetween: 16,
+      },
+      1200: {
+        spaceBetween: 40,
+      },
+    },
   });
 </script>
 
@@ -107,5 +118,25 @@ import cards from "../data/practicalSolutions";
     font-size: 20px;
     max-width: var(--slide-width);
     width: 100%;
+  }
+
+  @media (max-width: 1199px) {
+    .practical-solutions {
+      --slide-width: 652px;
+    }
+
+    .practical-solutions__slider:not(.swiper-initialized) .swiper-wrapper {
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .practical-solutions {
+      --slide-width: 330px;
+    }
+
+    .practical-solutions__slider:not(.swiper-initialized) .swiper-wrapper {
+      gap: 4px;
+    }
   }
 </style>

@@ -37,3 +37,13 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+@media (max-width: 1199px) {
+  .section {
+    margin-bottom: 100px;
+  }
+
+  .no-md {
+    display: none;
+  }
+}

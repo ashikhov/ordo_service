@@ -31,6 +31,7 @@ const menu = [
 
 <header class="header">
   <Container class="header__container">
+    <button class="header__burger" aria-label="Открыть меню"></button>
     <a href="/" class="header__logo">
       <Image class="header__logo-image" src={logo} alt="OrdoAI" width={150} height={40} />
     </a>
@@ -186,8 +187,34 @@ const menu = [
     flex: 0 0 317px;
   }
 
-  @media (max-width: 1919px) {
+  .header__burger {
+    padding: 9px 10px;
+
+    min-height: 60px;
+    width: 56px;
+
+    border: none;
+    border-radius: 12px;
+    background: var(--bg-bridge) url("../assets/icons/burger.svg") no-repeat center center;
+    backdrop-filter: blur(4px);
+  }
+
+  @media (max-width: 1199px) {
+    .header {
+      top: 24px;
+    }
+
     .header__container {
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .header__nav {
+      display: none;
+    }
+
+    .header__button {
+      margin-left: auto;
     }
   }
 </style>

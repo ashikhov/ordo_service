@@ -18,7 +18,9 @@ import Button from "./Button.astro";
         </li>
       </ul>
       <Title level={1} class="hero__title">
-        Внедряем инновации<br /> с <span class="text-gradient">окупаемостью менее 12 месяцев</span><br /> для вашего бизнеса
+        Внедряем инновации<br class="no-md" /> с <span class="text-gradient">окупаемостью менее 12 месяцев</span><br
+          class="no-md"
+        /> для вашего бизнеса
       </Title>
       <div class="hero__block">
         <div class="hero__block-text">Как ИИ может оптимизировать бизнес ?</div>
@@ -87,7 +89,7 @@ import Button from "./Button.astro";
     flex-direction: column;
     gap: 32px;
 
-    margin-top: 361px;
+    margin-top: auto;
     max-width: 475px;
     padding: 12px;
 
@@ -110,6 +112,39 @@ import Button from "./Button.astro";
   @media (max-width: 1919px) {
     .hero {
       padding-top: 144px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .hero {
+      padding-bottom: 0;
+    }
+
+    .hero__content {
+      min-height: 702px;
+      max-width: 570px;
+    }
+
+    .hero__item-value {
+      font-size: 18px;
+    }
+
+    .hero__item-text {
+      font-size: 18px;
+    }
+
+    .hero__block {
+      gap: 12px;
+
+      max-width: 404px;
+    }
+
+    .hero__block-text {
+      font-size: 24px;
+    }
+
+    .hero__block-button {
+      height: 60px;
     }
   }
 </style>
