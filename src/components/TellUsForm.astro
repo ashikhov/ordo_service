@@ -245,10 +245,16 @@ import Button from "./Button.astro";
   .tell-us-form__fields {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 40px;
   }
 
   .tell-us-form__submit {
     height: 64px;
+  }
+
+  @media (max-width: 1199px) {
+    .tell-us-form__fields {
+      gap: 48px;
+    }
   }
 </style>

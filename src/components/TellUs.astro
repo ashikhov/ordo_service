@@ -222,7 +222,6 @@ import Title from "./Title.astro";
   .tell-us__col {
     display: flex;
     flex-direction: column;
-    gap: 20px;
   }
 
   .tell-us__title {
@@ -390,6 +389,32 @@ import Title from "./Title.astro";
 
     .tell-us__sphere {
       margin-left: 105px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .tell-us__row {
+      grid-template-columns: 100%;
+      gap: 191px;
+    }
+
+    .tell-us__title {
+      font-size: 36px;
+
+      max-width: 552px;
+      margin-bottom: 60px;
+    }
+
+    .tell-us__sphere {
+      margin-left: 115px;
+    }
+
+    .tell-us__sphere-text {
+      font-size: 18px;
+    }
+
+    .tell-us__sphere-title {
+      font-size: 22px;
     }
   }
 </style>

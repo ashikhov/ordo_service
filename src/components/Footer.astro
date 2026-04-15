@@ -47,7 +47,7 @@ import Container from "./Container.astro";
 
 <style>
   .footer {
-    padding-top: 234px;
+    padding-top: 160px;
     padding-bottom: 105px;
   }
 
@@ -145,11 +145,40 @@ import Container from "./Container.astro";
   @media (max-width: 1919px) {
     .footer {
       padding-top: 154px;
-      padding-bottom: 81px;
+      padding-bottom: 74px;
     }
 
     .footer__right {
       gap: 24px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .footer {
+      padding-top: 100px;
+      padding-bottom: 24px;
+    }
+
+    .footer__container {
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .footer__content {
+      gap: 48px;
+    }
+
+    .footer__line {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer__right {
+      gap: 100px;
+    }
+
+    .footer__contact-link {
     }
   }
 </style>
