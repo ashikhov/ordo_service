@@ -78,7 +78,7 @@ const isTextarea = as === "textarea";
 
     color: var(--text-white);
     border: none;
-    border-bottom: 1px solid rgba(71, 64, 59, 0.25);
+    border-bottom: 1px solid var(--text-white);
     outline: none;
     background: transparent;
     transition:
@@ -90,10 +90,6 @@ const isTextarea = as === "textarea";
   .form-field__control::placeholder {
     color: var(--text-grey);
     transition: color var(--transition-base);
-  }
-
-  .form-field__control:hover {
-    border-bottom-color: rgba(71, 64, 59, 0.45);
   }
 
   .form-field__control:focus-visible {

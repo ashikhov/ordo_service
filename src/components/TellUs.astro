@@ -373,4 +373,23 @@ import Title from "./Title.astro";
     top: calc(var(--circle-size) / -2);
     bottom: auto;
   }
+
+  @media (max-width: 1919px) {
+    .tell-us__row {
+      grid-template-columns: 711px 1fr;
+      gap: 1px;
+
+      padding: 0;
+    }
+
+    .tell-us__title {
+      font-size: 50px;
+
+      margin-bottom: 65px;
+    }
+
+    .tell-us__sphere {
+      margin-left: 105px;
+    }
+  }
 </style>

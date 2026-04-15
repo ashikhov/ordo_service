@@ -124,4 +124,23 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
 
     background-color: var(--text-grey);
   }
+
+  @media (max-width: 1919px) {
+    .reputation-review-card {
+      padding: 18px;
+      gap: 12px;
+    }
+
+    .reputation-review-card__text {
+      font-size: 16px;
+    }
+
+    .reputation-review-card__author-name {
+      font-size: 16px;
+    }
+
+    .reputation-review-card__author-role {
+      font-size: 16px;
+    }
+  }
 </style>

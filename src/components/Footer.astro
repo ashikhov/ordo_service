@@ -47,7 +47,7 @@ import Container from "./Container.astro";
 
 <style>
   .footer {
-    padding-top: 160px;
+    padding-top: 234px;
     padding-bottom: 105px;
   }
 
@@ -139,6 +139,17 @@ import Container from "./Container.astro";
 
     .footer__social:hover .footer__social-icon path {
       fill: var(--accent-primery);
+    }
+  }
+
+  @media (max-width: 1919px) {
+    .footer {
+      padding-top: 154px;
+      padding-bottom: 81px;
+    }
+
+    .footer__right {
+      gap: 24px;
     }
   }
 </style>
