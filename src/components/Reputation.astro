@@ -94,17 +94,61 @@ const reviews = {
 
       <div class="reputation__cell reputation__cell--stat">
         <article class="reputation__metric-card">
-          <div class="reputation__metric-card__bg" aria-hidden="true"></div>
-          <div class="reputation__metric-value-box">
-            <div class="reputation__metric-value">80<span class="reputation__metric-value-unit">%</span></div>
-            <p class="reputation__metric-text">Клиентов приходят за повторной услугой</p>
+          <div class="reputation__metric-card__content">
+            <div class="reputation__metric-card__bg" aria-hidden="true"></div>
+            <div class="reputation__metric-value-box">
+              <div class="reputation__metric-value">80<span class="reputation__metric-value-unit">%</span></div>
+              <p class="reputation__metric-text">Клиентов приходят за повторной услугой</p>
+            </div>
+            <a class="reputation__metric-link" href="/">
+              Больше отзывов о нас
+              <svg class="reputation__metric-link-icon" width="14" height="14" fill="none"
+                ><use href="#arrow-right-up"></use></svg
+              >
+            </a>
           </div>
-          <a class="reputation__metric-link" href="/">
-            Больше отзывов о нас
-            <svg class="reputation__metric-link-icon" width="14" height="14" fill="none"
-              ><use href="#arrow-right-up"></use></svg
-            >
-          </a>
+          <svg
+            class="reputation__metric-card__light"
+            xmlns="http://www.w3.org/2000/svg"
+            width="880"
+            height="512"
+            viewBox="0 0 880 512"
+            fill="none"
+          >
+            <g filter="url(#filter0_f_2622_600)">
+              <path
+                d="M200 200H680L478.565 512H440H402.184L200 200Z"
+                fill="url(#paint0_linear_2622_600)"
+                fill-opacity="0.4"></path>
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_2622_600"
+                x="0"
+                y="0"
+                width="880"
+                height="712"
+                filterUnits="userSpaceOnUse"
+                color-interpolation-filters="sRGB"
+              >
+                <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                <feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_2622_600"></feGaussianBlur>
+              </filter>
+              <linearGradient
+                id="paint0_linear_2622_600"
+                x1="440.374"
+                y1="200"
+                x2="440.374"
+                y2="512"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#FF7336"></stop>
+                <stop offset="0.489992" stop-color="#FFD477"></stop>
+                <stop offset="1" stop-color="#FF5E5E"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
         </article>
       </div>
 
@@ -232,8 +276,13 @@ const reviews = {
   }
 
   .reputation__metric-card {
-    --metric-shadow-strength: 0;
+    position: relative;
 
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .reputation__metric-card__content {
     position: relative;
 
     display: flex;
@@ -241,9 +290,7 @@ const reviews = {
     align-items: center;
     gap: 50px;
 
-    width: 100%;
     padding: 54px 32px 64px;
-    margin-top: auto;
 
     border-radius: 8px;
     background: var(--bg-bridge);
@@ -255,6 +302,15 @@ const reviews = {
         rgba(255, 115, 54, calc(0.3 * var(--metric-shadow-strength, 0)));
 
     text-align: center;
+  }
+
+  .reputation__metric-card__light {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: -1;
+
+    transform: translateX(-50%);
   }
 
   .reputation__metric-card__bg {
