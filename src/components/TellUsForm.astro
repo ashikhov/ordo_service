@@ -1,0 +1,254 @@
+---
+import ContactMethodTabs from "./ContactMethodTabs.astro";
+import FormInput from "./FormInput.astro";
+import Button from "./Button.astro";
+---
+
+<div class="tell-us-form">
+  <p class="tell-us-form__title">Подберем индивидуальное предложение для вас</p>
+
+  <form class="tell-us-form__form" data-contact-form novalidate>
+    <div class="tell-us-form__fields">
+      <FormInput id="tell-us-form-name" label="Имя*" name="name" autocomplete="name" required />
+      <FormInput
+        id="tell-us-form-phone"
+        label="Номер телефона*"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        required
+      />
+      <FormInput id="tell-us-form-comment" label="Комментарий" name="comment" autocomplete="off" />
+    </div>
+
+    <ContactMethodTabs name="contactMethod" label="Как с вами связаться:" defaultValue="telegram" />
+
+    <Button class="tell-us-form__submit" type="submit">Отправить заявку</Button>
+  </form>
+</div>
+
+<script>
+  import Inputmask from "inputmask";
+  import JustValidate from "just-validate";
+
+  type MaskedInput = HTMLInputElement & {
+    inputmask?: {
+      isComplete: () => boolean;
+      setValue: (value: string) => void;
+    };
+  };
+
+  function setMethodValue(root: HTMLElement, value: string) {
+    const input = root.querySelector<HTMLInputElement>(".contact-method-tabs__input");
+    const buttons = root.querySelectorAll<HTMLButtonElement>("[data-contact-method-button]");
+
+    if (!input) return;
+
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+
+    buttons.forEach(button => {
+      const isActive = button.dataset.value === value;
+      button.classList.toggle("contact-method-tabs__button--active", isActive);
+      button.setAttribute("aria-selected", isActive ? "true" : "false");
+      button.tabIndex = isActive ? 0 : -1;
+    });
+  }
+
+  function clearValidationUi(form: HTMLFormElement) {
+    form.querySelectorAll<HTMLElement>(".form-field__control--invalid").forEach(element => {
+      element.classList.remove("form-field__control--invalid");
+    });
+    form.querySelectorAll<HTMLElement>("[data-error-for]").forEach(element => {
+      element.innerHTML = "";
+    });
+  }
+
+  function setupMethodTabs(form: HTMLFormElement) {
+    const tabsRoot = form.querySelector<HTMLElement>("[data-contact-method-tabs]");
+    const buttons = tabsRoot?.querySelectorAll<HTMLButtonElement>("[data-contact-method-button]");
+    const input = tabsRoot?.querySelector<HTMLInputElement>(".contact-method-tabs__input");
+
+    if (!tabsRoot || !buttons?.length || !input) return null;
+
+    const activateByIndex = (index: number) => {
+      const target = buttons[index];
+      if (!target?.dataset.value) return;
+      setMethodValue(tabsRoot, target.dataset.value);
+      target.focus();
+    };
+
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (!button.dataset.value) return;
+        setMethodValue(tabsRoot, button.dataset.value);
+      });
+
+      button.addEventListener("keydown", event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+        event.preventDefault();
+
+        const nextIndex =
+          event.key === "ArrowRight" ? (index + 1) % buttons.length : (index - 1 + buttons.length) % buttons.length;
+
+        activateByIndex(nextIndex);
+      });
+    });
+
+    setMethodValue(tabsRoot, input.value);
+
+    return {
+      input,
+      reset() {
+        setMethodValue(tabsRoot, input.defaultValue);
+      },
+    };
+  }
+
+  function initContactForms() {
+    document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach(form => {
+      if (form.dataset.contactFormReady === "true") return;
+      form.dataset.contactFormReady = "true";
+
+      const nameInput = form.querySelector<HTMLInputElement>("#tell-us-form-name");
+      const phoneInput = form.querySelector<MaskedInput>("#tell-us-form-phone");
+      const commentInput = form.querySelector<HTMLTextAreaElement>("#tell-us-form-comment");
+      const methodTabs = setupMethodTabs(form);
+
+      if (!nameInput || !phoneInput || !commentInput || !methodTabs?.input) return;
+
+      const phoneMask = new Inputmask({
+        mask: "+7 (999) 999-99-99",
+        clearIncomplete: true,
+        showMaskOnHover: false,
+      });
+
+      phoneMask.mask(phoneInput);
+
+      const validator = new JustValidate(form, {
+        errorFieldCssClass: "form-field__control--invalid",
+        errorLabelCssClass: "form-field__error-label",
+        focusInvalidField: true,
+        validateBeforeSubmitting: true,
+      });
+
+      validator
+        .addField(
+          "#tell-us-form-name",
+          [
+            {
+              rule: "required",
+              errorMessage: "Укажите имя",
+            },
+            {
+              rule: "minLength",
+              value: 2,
+              errorMessage: "Минимум 2 символа",
+            },
+          ],
+          {
+            errorsContainer: "#tell-us-form-name-error",
+          }
+        )
+        .addField(
+          "#tell-us-form-phone",
+          [
+            {
+              rule: "required",
+              errorMessage: "Укажите номер телефона",
+            },
+            {
+              validator: () => Boolean(phoneInput.inputmask?.isComplete()),
+              errorMessage: "Введите номер полностью",
+            },
+          ],
+          {
+            errorsContainer: "#tell-us-form-phone-error",
+          }
+        )
+        .addField(
+          "#tell-us-form-comment",
+          [
+            {
+              rule: "maxLength",
+              value: 500,
+              errorMessage: "Максимум 500 символов",
+            },
+          ],
+          {
+            errorsContainer: "#tell-us-form-comment-error",
+          }
+        );
+
+      validator.onSuccess((event?: Event) => {
+        event?.preventDefault();
+
+        const formData = new FormData(form);
+        const payload = {
+          name: String(formData.get("name") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          comment: String(formData.get("comment") ?? ""),
+          contactMethod: String(formData.get("contactMethod") ?? ""),
+        };
+
+        console.log("TellUs form submitted", payload);
+
+        form.reset();
+        phoneInput.inputmask?.setValue("");
+        methodTabs.reset();
+        clearValidationUi(form);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContactForms, { once: true });
+  } else {
+    initContactForms();
+  }
+
+  document.addEventListener("astro:page-load", initContactForms);
+</script>
+
+<style>
+  .tell-us-form {
+    width: 100%;
+    padding: 68px 60px;
+
+    border-radius: 8px;
+    background: rgba(227, 227, 227, 0.05);
+  }
+
+  .tell-us-form__title {
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%;
+
+    max-width: 450px;
+    margin: 0 auto 80px;
+
+    text-align: center;
+
+    color: var(--text-white);
+  }
+
+  .tell-us-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .tell-us-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tell-us-form__submit {
+    height: 64px;
+  }
+</style>

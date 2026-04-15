@@ -1,0 +1,118 @@
+---
+const {
+  as = "input",
+  autocomplete,
+  id,
+  inputmode,
+  label,
+  name,
+  placeholder = label,
+  required = false,
+  rows = 4,
+  type = "text",
+} = Astro.props;
+
+const fieldId = id ?? `contact-form-${name}`;
+const errorId = `${fieldId}-error`;
+const isTextarea = as === "textarea";
+---
+
+<div class="form-field" data-form-field data-field-name={name}>
+  <label class="form-field__label" for={fieldId}>{label}</label>
+  {
+    isTextarea ? (
+      <textarea
+        class="form-field__control form-field__control--textarea"
+        id={fieldId}
+        name={name}
+        rows={rows}
+        placeholder={placeholder}
+        required={required}
+        autocomplete={autocomplete}
+        aria-describedby={errorId}
+      />
+    ) : (
+      <input
+        class="form-field__control"
+        id={fieldId}
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        required={required}
+        autocomplete={autocomplete}
+        inputmode={inputmode}
+        aria-describedby={errorId}
+      />
+    )
+  }
+  <div class="form-field__error" id={errorId} data-error-for={name} aria-live="polite"></div>
+</div>
+
+<style>
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-field__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .form-field__control {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 110%;
+
+    width: 100%;
+    padding: 0 0 8px;
+
+    color: var(--text-white);
+    border: none;
+    border-bottom: 1px solid rgba(71, 64, 59, 0.25);
+    outline: none;
+    background: transparent;
+    transition:
+      border-color var(--transition-base),
+      box-shadow var(--transition-base),
+      color var(--transition-base);
+  }
+
+  .form-field__control::placeholder {
+    color: var(--text-grey);
+    transition: color var(--transition-base);
+  }
+
+  .form-field__control:hover {
+    border-bottom-color: rgba(71, 64, 59, 0.45);
+  }
+
+  .form-field__control:focus-visible {
+    border-bottom-color: var(--accent-primery);
+  }
+
+  .form-field__control--textarea {
+    min-height: 102px;
+    resize: none;
+  }
+
+  .form-field__error :global(.form-field__error-label) {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 110%;
+
+    margin-top: 8px;
+
+    color: var(--error-red) !important;
+  }
+</style>
