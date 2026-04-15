@@ -1,11 +1,24 @@
 ---
 import Image from "astro/components/Image.astro";
 
-const { title, picture } = Astro.props;
+const { title, picture, pictureTablet } = Astro.props;
 ---
 
 <article class="warranty-card">
-  <Image class="warranty-card__picture" src={picture} alt={title} width={910} height={360} />
+  <Image
+    class="warranty-card__picture warranty-card__picture--desktop"
+    src={picture}
+    alt={title}
+    width={910}
+    height={360}
+  />
+  <Image
+    class="warranty-card__picture warranty-card__picture--tablet"
+    src={pictureTablet}
+    alt={title}
+    width={354}
+    height={360}
+  />
 
   <h3 class="warranty-card__title" set:html={title} />
 </article>
@@ -23,6 +36,10 @@ const { title, picture } = Astro.props;
     height: 360px;
 
     object-fit: cover;
+  }
+
+  .warranty-card__picture--tablet {
+    display: none;
   }
 
   .warranty-card__title {
@@ -47,6 +64,16 @@ const { title, picture } = Astro.props;
       br {
         display: none;
       }
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .warranty-card__picture--desktop {
+      display: none;
+    }
+
+    .warranty-card__picture--tablet {
+      display: block;
     }
   }
 </style>
