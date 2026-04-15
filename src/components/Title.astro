@@ -59,4 +59,15 @@ const titleClasses = ["title", variant && `title--${variant}`, className];
       font-size: 36px;
     }
   }
+
+  @media (max-width: 767px) {
+    h1.title {
+      font-size: 28px;
+    }
+
+    h2.title,
+    h3.title {
+      font-size: 22px;
+    }
+  }
 </style>

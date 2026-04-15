@@ -147,4 +147,38 @@ import Button from "./Button.astro";
       height: 60px;
     }
   }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding-top: 112px;
+    }
+
+    .hero__content {
+      min-height: 630px;
+    }
+
+    .hero__list {
+      gap: 8px;
+    }
+
+    .hero__item-value {
+      font-size: 14px;
+    }
+
+    .hero__item-text {
+      font-size: 14px;
+    }
+
+    .hero__block-text {
+      font-size: 16px;
+
+      max-width: 224px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero__block-button {
+      font-size: 16px;
+    }
+  }
 </style>
