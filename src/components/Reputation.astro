@@ -311,6 +311,14 @@ const reviews = {
     z-index: -1;
 
     transform: translateX(-50%);
+
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reputation__metric-card__light {
+      opacity: 1;
+    }
   }
 
   .reputation__metric-card__bg {
@@ -390,6 +398,7 @@ const reviews = {
   const cells = grid ? (Array.from(grid.children) as HTMLElement[]) : [];
   const metricCard = section?.querySelector<HTMLElement>(".reputation__metric-card");
   const metricBg = section?.querySelector<HTMLElement>(".reputation__metric-card__bg");
+  const metricLight = metricCard?.querySelector<SVGElement>(".reputation__metric-card__light");
 
   if (section && grid && cells.length > 0 && metricCard && metricBg) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -398,6 +407,7 @@ const reviews = {
       gsap.set(cells, { opacity: 1 });
       gsap.set(metricBg, { opacity: 1 });
       metricCard.style.setProperty("--metric-shadow-strength", "1");
+      if (metricLight) gsap.set(metricLight, { opacity: 1 });
     } else {
       gsap.set(cells, { opacity: 0.1 });
       gsap.set(metricBg, { opacity: 0 });
@@ -418,6 +428,13 @@ const reviews = {
             duration: 1.296,
             ease: "power2.out",
           });
+          if (metricLight) {
+            gsap.to(metricLight, {
+              opacity: 1,
+              duration: 1.296,
+              ease: "power2.out",
+            });
+          }
         }
       };
 
