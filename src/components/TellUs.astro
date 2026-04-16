@@ -30,7 +30,8 @@ import Title from "./Title.astro";
           </p>
           <p
             class="tell-us__sphere-text tell-us__sphere-text--circle-top"
-            data-anchor-angle="210"
+            data-anchor-angle="155"
+            data-anchor-angle-mobile="210"
             data-scroll-angle="7"
           >
             <span class="tell-us__sphere-text-circle"></span>
@@ -57,6 +58,7 @@ import Title from "./Title.astro";
     circle: HTMLElement;
     element: HTMLElement;
     baseAngle: number;
+    baseAngleMobile?: number;
     scrollAngle: number;
     state: {
       angleOffset: number;
@@ -124,12 +126,16 @@ import Title from "./Title.astro";
         baseAngle = getPointAngle(root, projectedAnchor.x, projectedAnchor.y);
       }
 
+      const mobileAngleDeg = label.dataset.anchorAngleMobile;
+      const baseAngleMobile = mobileAngleDeg !== undefined ? (Number(mobileAngleDeg) * Math.PI) / 180 : undefined;
+
       const scrollAngle = (scrollAngleDeg * Math.PI) / 180;
 
       models.push({
         circle,
         element: label,
         baseAngle,
+        baseAngleMobile,
         scrollAngle,
         state: {
           angleOffset: -scrollAngle / 2,
@@ -141,8 +147,10 @@ import Title from "./Title.astro";
   }
 
   function positionTellUsLabels(root: HTMLElement, models: TellUsLabelModel[]) {
+    const isMobile = window.innerWidth <= 767;
     models.forEach(model => {
-      const projectedAnchor = getPointOnSphereEdge(root, model.baseAngle + model.state.angleOffset);
+      const baseAngle = isMobile && model.baseAngleMobile !== undefined ? model.baseAngleMobile : model.baseAngle;
+      const projectedAnchor = getPointOnSphereEdge(root, baseAngle + model.state.angleOffset);
       const label = model.element;
       const circle = model.circle;
 
