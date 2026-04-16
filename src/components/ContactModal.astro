@@ -22,7 +22,12 @@ const modalContactMethodOptions = [
     <div class="contact-dialog__panel" role="document">
       <span class="contact-dialog__corner contact-dialog__corner--top-left"></span>
       <span class="contact-dialog__corner contact-dialog__corner--bottom-right"></span>
-      <button class="contact-dialog__close" type="button" data-a11y-dialog-hide="contact-dialog" aria-label="Закрыть окно">
+      <button
+        class="contact-dialog__close"
+        type="button"
+        data-a11y-dialog-hide="contact-dialog"
+        aria-label="Закрыть окно"
+      >
         <svg class="contact-dialog__close-icon" width="22" height="22" fill="none" aria-hidden="true">
           <use href="#close"></use>
         </svg>
@@ -64,7 +69,6 @@ const modalContactMethodOptions = [
     dialogElement.dataset.contactDialogReady = "true";
 
     const dialog = new A11yDialog(dialogElement);
-    dialog.show();
     let triggerElement: HTMLElement | null = null;
 
     const openDialog = (nextTrigger?: HTMLElement | null) => {
