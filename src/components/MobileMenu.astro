@@ -1,0 +1,324 @@
+---
+import Button from "./Button.astro";
+
+interface MenuItem {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  menu: MenuItem[];
+}
+
+const { menu } = Astro.props;
+---
+
+<div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Навигация">
+  <div class="mobile-menu__backdrop"></div>
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__header">
+      <button class="mobile-menu__close" aria-label="Закрыть меню">
+        <svg class="mobile-menu__close-icon" width="22" height="22" fill="none">
+          <use href="#close"></use>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav">
+      <ul class="mobile-menu__list">
+        {
+          menu.map(item => (
+            <li class="mobile-menu__item">
+              <a href={item.href} class="mobile-menu__link">
+                {item.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <Button class="mobile-menu__cta" variant="primary">Оставить заявку</Button>
+  </div>
+</div>
+
+<script>
+  import { gsap } from "gsap";
+
+  const menu = document.querySelector<HTMLElement>(".mobile-menu");
+  const backdrop = menu?.querySelector<HTMLElement>(".mobile-menu__backdrop");
+  const panel = menu?.querySelector<HTMLElement>(".mobile-menu__panel");
+  const closeBtn = menu?.querySelector<HTMLElement>(".mobile-menu__close");
+  const links = menu?.querySelectorAll<HTMLElement>(".mobile-menu__link");
+  const ctaBtn = menu?.querySelector<HTMLElement>(".mobile-menu__cta");
+  const menuTrigger = document.querySelector<HTMLElement>("[data-mobile-menu-open]");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let isOpen = false;
+  let triggerElement: HTMLElement | null = null;
+
+  function getFocusableElements(): HTMLElement[] {
+    if (!panel) return [];
+    return Array.from(
+      panel.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex=\"-1\"])")
+    );
+  }
+
+  function trapFocus(e: KeyboardEvent) {
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function open() {
+    if (!menu || !backdrop || !panel || isOpen) return;
+    isOpen = true;
+    triggerElement = document.activeElement as HTMLElement;
+
+    menu.classList.add("mobile-menu--open");
+    document.documentElement.classList.add("is-scroll-locked");
+    document.body.classList.add("is-scroll-locked");
+
+    gsap.killTweensOf([backdrop, panel]);
+
+    if (prefersReducedMotion) {
+      gsap.set(backdrop, { opacity: 1 });
+      gsap.set(panel, { x: "0%" });
+    } else {
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" });
+      gsap.fromTo(panel, { x: "100%" }, { x: "0%", duration: 0.4, ease: "power3.out" });
+    }
+
+    closeBtn?.focus();
+  }
+
+  function closeMenu(onCloseComplete?: () => void) {
+    if (!menu || !backdrop || !panel || !isOpen) return;
+    isOpen = false;
+
+    gsap.killTweensOf([backdrop, panel]);
+
+    const onComplete = () => {
+      menu.classList.remove("mobile-menu--open");
+      document.documentElement.classList.remove("is-scroll-locked");
+      document.body.classList.remove("is-scroll-locked");
+      triggerElement?.focus();
+      triggerElement = null;
+      onCloseComplete?.();
+    };
+
+    if (prefersReducedMotion) {
+      gsap.set(backdrop, { opacity: 0 });
+      gsap.set(panel, { x: "100%" });
+      onComplete();
+    } else {
+      gsap.to(panel, { x: "100%", duration: 0.3, ease: "power2.in" });
+      gsap.to(backdrop, {
+        opacity: 0,
+        duration: 0.25,
+        delay: 0.05,
+        onComplete,
+      });
+    }
+  }
+
+  // Event listeners
+  document.addEventListener("mobile-menu:open", open);
+  document.addEventListener("mobile-menu:close", () => {
+    closeMenu();
+  });
+
+  backdrop?.addEventListener("click", () => {
+    closeMenu();
+  });
+  closeBtn?.addEventListener("click", () => {
+    closeMenu();
+  });
+
+  links?.forEach(link => {
+    link.addEventListener("click", () => {
+      closeMenu();
+    });
+  });
+
+  ctaBtn?.addEventListener("click", () => {
+    closeMenu(() => {
+      document.dispatchEvent(
+        new CustomEvent("contact-dialog:open", {
+          detail: {
+            trigger: menuTrigger,
+          },
+        })
+      );
+    });
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!isOpen) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      trapFocus(e);
+    }
+  });
+</script>
+
+<style is:global>
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .mobile-menu--open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-menu__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 26, 26, 0.7);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+  }
+
+  .mobile-menu__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    padding: 40px;
+    background: var(--bg-black);
+    transform: translateX(100%);
+    overflow-y: auto;
+  }
+
+  .mobile-menu__header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 48px;
+  }
+
+  .mobile-menu__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--bg-bridge);
+    backdrop-filter: blur(4px);
+    color: var(--bg-grey2);
+    cursor: pointer;
+    transition: color var(--transition-base);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mobile-menu__close:hover {
+      color: var(--text-white);
+    }
+  }
+
+  .mobile-menu__nav {
+    flex: 1 1 auto;
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-menu__link {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 130%;
+    color: rgba(245, 245, 245, 0.8);
+    transition: color var(--transition-base);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mobile-menu__link:hover {
+      color: var(--text-white);
+    }
+  }
+
+  .mobile-menu__cta {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  /* Show only on tablet and below */
+  @media (min-width: 1200px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .mobile-menu__panel {
+      width: 100%;
+      padding: 24px;
+    }
+
+    .mobile-menu__header {
+      margin-bottom: 36px;
+    }
+
+    .mobile-menu__close {
+      width: 48px;
+      min-height: 48px;
+    }
+
+    .mobile-menu__close-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .mobile-menu__list {
+      gap: 24px;
+    }
+
+    .mobile-menu__link {
+      font-size: 22px;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .mobile-menu__panel {
+      padding: 20px;
+    }
+
+    .mobile-menu__link {
+      font-size: 20px;
+    }
+  }
+</style>

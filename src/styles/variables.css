@@ -1,5 +1,5 @@
 :root {
-  --header-height: 68px;
+  --header-height: 60px;
   --scroll-padding-top: calc(var(--header-height) + 20px);
 
   --font-family-base: "Manrope Variable", sans-serif;
@@ -30,4 +30,10 @@
   --gr-grey: #b0aba4;
   --gr-grey-10: rgba(176, 171, 164, 0.1);
   --error-red: #ff8686;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 48px;
+  }
 }

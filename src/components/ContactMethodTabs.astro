@@ -1,14 +1,28 @@
 ---
-const { defaultValue = "telegram", label = "Как с вами связаться:", name = "contactMethod" } = Astro.props;
+type ContactMethodOption = {
+  label: string;
+  value: string;
+};
 
-const options = [
+const defaultOptions: ContactMethodOption[] = [
   { label: "Telegram", value: "telegram" },
   { label: "Max", value: "max" },
   { label: "WhatsApp", value: "whatsapp" },
   { label: "По телефону", value: "phone" },
-] as const;
+];
 
-const inputId = `contact-form-${name}`;
+const {
+  defaultValue = "telegram",
+  id,
+  label = "Как с вами связаться:",
+  name = "contactMethod",
+  options = defaultOptions,
+} = Astro.props;
+
+const inputId = id ?? `contact-form-${name}`;
+const selectedValue = options.some((option: ContactMethodOption) => option.value === defaultValue)
+  ? defaultValue
+  : (options[0]?.value ?? "");
 ---
 
 <div class="contact-method-tabs" data-contact-method-tabs>
@@ -18,13 +32,13 @@ const inputId = `contact-form-${name}`;
     id={inputId}
     name={name}
     type="hidden"
-    value={defaultValue}
+    value={selectedValue}
     aria-labelledby={`${inputId}-label`}
   />
   <div class="contact-method-tabs__list" role="tablist" aria-labelledby={`${inputId}-label`}>
     {
-      options.map(option => {
-        const isActive = option.value === defaultValue;
+      options.map((option: ContactMethodOption) => {
+        const isActive = option.value === selectedValue;
 
         return (
           <button

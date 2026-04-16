@@ -4,6 +4,7 @@ import logo from "../assets/images/logo.svg";
 import { Image } from "astro:assets";
 import Nav from "./Nav.astro";
 import Button from "./Button.astro";
+import MobileMenu from "./MobileMenu.astro";
 
 const menu = [
   {
@@ -31,7 +32,7 @@ const menu = [
 
 <header class="header">
   <Container class="header__container">
-    <button class="header__burger" aria-label="Открыть меню">
+    <button class="header__burger" aria-label="Открыть меню" data-mobile-menu-open>
       <svg class="header__burger-icon" width="36" height="24" fill="none">
         <use href="#burger"></use>
       </svg>
@@ -40,9 +41,11 @@ const menu = [
       <Image class="header__logo-image" src={logo} alt="OrdoAI" width={150} height={40} />
     </a>
     <Nav menu={menu} class="header__nav" />
-    <Button class="header__button" variant="outline">Оставить заявку</Button>
+    <Button class="header__button" variant="outline" data-contact-dialog-trigger>Оставить заявку</Button>
   </Container>
 </header>
+
+<MobileMenu menu={menu} />
 
 <script>
   import { gsap } from "gsap";
@@ -50,6 +53,12 @@ const menu = [
   const header = document.querySelector<HTMLElement>(".header");
   const hero = document.querySelector<HTMLElement>("#hero") ?? document.querySelector<HTMLElement>(".hero");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Burger menu trigger
+  const burgerBtn = document.querySelector<HTMLElement>("[data-mobile-menu-open]");
+  burgerBtn?.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("mobile-menu:open"));
+  });
 
   if (header && hero) {
     let isPastHero = false;
@@ -147,6 +156,7 @@ const menu = [
     right: 0;
     z-index: 9;
     will-change: transform, opacity;
+    height: var(--header-height);
   }
 
   .header__container {

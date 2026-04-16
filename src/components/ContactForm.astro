@@ -2,16 +2,50 @@
 import ContactMethodTabs from "./ContactMethodTabs.astro";
 import FormInput from "./FormInput.astro";
 import Button from "./Button.astro";
+
+type ContactMethodOption = {
+  label: string;
+  value: string;
+};
+
+interface Props {
+  class?: string;
+  contactMethodOptions?: ContactMethodOption[];
+  defaultContactMethod?: string;
+  idPrefix?: string;
+  showTitle?: boolean;
+  submitLabel?: string;
+  successEventName?: string;
+  surface?: "card" | "plain";
+  title?: string;
+}
+
+const {
+  class: className,
+  contactMethodOptions,
+  defaultContactMethod = "telegram",
+  idPrefix = `contact-form-${crypto.randomUUID()}`,
+  showTitle = true,
+  submitLabel = "Отправить заявку",
+  successEventName,
+  surface = "card",
+  title = "Подберем индивидуальное предложение для вас",
+} = Astro.props as Props;
+
+const nameId = `${idPrefix}-name`;
+const phoneId = `${idPrefix}-phone`;
+const commentId = `${idPrefix}-comment`;
+const contactMethodId = `${idPrefix}-contact-method`;
 ---
 
-<div class="contact-form">
-  <p class="contact-form__title">Подберем индивидуальное предложение для вас</p>
+<div class:list={["contact-form", `contact-form--${surface}`, className]}>
+  {showTitle && <p class="contact-form__title">{title}</p>}
 
-  <form class="contact-form__form" data-contact-form novalidate>
+  <form class="contact-form__form" data-contact-form data-success-event={successEventName} novalidate>
     <div class="contact-form__fields">
-      <FormInput id="contact-form-name" label="Имя*" name="name" autocomplete="name" required />
+      <FormInput id={nameId} label="Имя*" name="name" autocomplete="name" required />
       <FormInput
-        id="contact-form-phone"
+        id={phoneId}
         label="Номер телефона*"
         name="phone"
         type="tel"
@@ -19,12 +53,18 @@ import Button from "./Button.astro";
         autocomplete="tel"
         required
       />
-      <FormInput id="contact-form-comment" label="Комментарий" name="comment" autocomplete="off" />
+      <FormInput id={commentId} label="Комментарий" name="comment" autocomplete="off" />
     </div>
 
-    <ContactMethodTabs name="contactMethod" label="Как с вами связаться:" defaultValue="telegram" />
+    <ContactMethodTabs
+      id={contactMethodId}
+      name="contactMethod"
+      label="Как с вами связаться:"
+      defaultValue={defaultContactMethod}
+      options={contactMethodOptions}
+    />
 
-    <Button class="contact-form__submit" type="submit">Отправить заявку</Button>
+    <Button class="contact-form__submit" type="submit">{submitLabel}</Button>
   </form>
 </div>
 
@@ -113,12 +153,20 @@ import Button from "./Button.astro";
       if (form.dataset.contactFormReady === "true") return;
       form.dataset.contactFormReady = "true";
 
-      const nameInput = form.querySelector<HTMLInputElement>("#contact-form-name");
-      const phoneInput = form.querySelector<MaskedInput>("#contact-form-phone");
-      const commentInput = form.querySelector<HTMLTextAreaElement>("#contact-form-comment");
+      const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+      const phoneInput = form.querySelector<MaskedInput>('input[name="phone"]');
+      const commentInput = form.querySelector<HTMLTextAreaElement>('textarea[name="comment"]');
       const methodTabs = setupMethodTabs(form);
+      const successEventName = form.dataset.successEvent?.trim();
 
       if (!nameInput || !phoneInput || !commentInput || !methodTabs?.input) return;
+
+      const nameSelector = `#${nameInput.id}`;
+      const phoneSelector = `#${phoneInput.id}`;
+      const commentSelector = `#${commentInput.id}`;
+      const nameErrorSelector = `#${nameInput.id}-error`;
+      const phoneErrorSelector = `#${phoneInput.id}-error`;
+      const commentErrorSelector = `#${commentInput.id}-error`;
 
       const phoneMask = new Inputmask({
         mask: "+7 (999) 999-99-99",
@@ -137,7 +185,7 @@ import Button from "./Button.astro";
 
       validator
         .addField(
-          "#contact-form-name",
+          nameSelector,
           [
             {
               rule: "required",
@@ -150,11 +198,11 @@ import Button from "./Button.astro";
             },
           ],
           {
-            errorsContainer: "#contact-form-name-error",
+            errorsContainer: nameErrorSelector,
           }
         )
         .addField(
-          "#contact-form-phone",
+          phoneSelector,
           [
             {
               rule: "required",
@@ -166,11 +214,11 @@ import Button from "./Button.astro";
             },
           ],
           {
-            errorsContainer: "#contact-form-phone-error",
+            errorsContainer: phoneErrorSelector,
           }
         )
         .addField(
-          "#contact-form-comment",
+          commentSelector,
           [
             {
               rule: "maxLength",
@@ -179,7 +227,7 @@ import Button from "./Button.astro";
             },
           ],
           {
-            errorsContainer: "#contact-form-comment-error",
+            errorsContainer: commentErrorSelector,
           }
         );
 
@@ -200,6 +248,10 @@ import Button from "./Button.astro";
         phoneInput.inputmask?.setValue("");
         methodTabs.reset();
         clearValidationUi(form);
+
+        if (successEventName) {
+          document.dispatchEvent(new CustomEvent(successEventName, { detail: payload }));
+        }
       });
     });
   }
@@ -216,10 +268,19 @@ import Button from "./Button.astro";
 <style>
   .contact-form {
     width: 100%;
+  }
+
+  .contact-form--card {
+    width: 100%;
     padding: 68px 60px;
 
     border-radius: 8px;
     background: rgba(227, 227, 227, 0.05);
+  }
+
+  .contact-form--plain {
+    padding: 0;
+    background: transparent;
   }
 
   .contact-form__title {
@@ -250,6 +311,7 @@ import Button from "./Button.astro";
 
   .contact-form__submit {
     height: 64px;
+    width: 100%;
   }
 
   @media (max-width: 1199px) {
@@ -259,7 +321,7 @@ import Button from "./Button.astro";
   }
 
   @media (max-width: 767px) {
-    .contact-form {
+    .contact-form--card {
       padding: 20px;
     }
 

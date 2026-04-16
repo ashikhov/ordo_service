@@ -23,7 +23,13 @@
   clip-path: none;
 }
 
-.no-scroll {
+.is-scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.page.is-scroll-locked,
+.page__body.is-scroll-locked {
   overflow: hidden;
 }
 

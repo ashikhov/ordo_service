@@ -7,7 +7,7 @@ import Button from "./Button.astro";
 import cards from "../data/practicalSolutions";
 ---
 
-<section class="practical-solutions">
+<section id="cases" class="practical-solutions">
   <Container class="practical-solutions__container practical-solutions__container--top">
     <SupTitle level={2}>
       Почему <span class="text-accent">выбирают нас</span>?
@@ -26,7 +26,7 @@ import cards from "../data/practicalSolutions";
     </div>
   </div>
   <Container class="practical-solutions__container practical-solutions__container--bottom">
-    <Button class="practical-solutions__button">Оставить заявку</Button>
+    <Button class="practical-solutions__button" data-contact-dialog-trigger>Оставить заявку</Button>
   </Container>
 </section>
 
