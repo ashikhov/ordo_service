@@ -140,4 +140,47 @@ const { title, description, theme, number, class: className, ...props } = Astro.
       font-size: 16px;
     }
   }
+
+  @media (max-width: 767px) {
+    .process-card {
+      --position-figure: 11px;
+
+      padding: 16px;
+      height: 233px;
+
+      &::before,
+      &::after {
+        width: 14px;
+        height: 14px;
+
+        border-width: 2px;
+      }
+
+      &:nth-child(1),
+      &:nth-child(4) {
+        width: 228px;
+      }
+
+      &:nth-child(2),
+      &:nth-child(3) {
+        height: 247px;
+      }
+    }
+
+    .process-card__number {
+      font-size: 24px;
+
+      margin-bottom: 20px;
+    }
+
+    .process-card__title {
+      font-size: 16px;
+
+      margin-bottom: 12px;
+    }
+
+    .process-card__description {
+      font-size: 14px;
+    }
+  }
 </style>

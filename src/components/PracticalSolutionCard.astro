@@ -53,7 +53,12 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
         <ul class="practical-solution-card__stack" aria-label="Использованный стек">
           {
             stack.map(({ title: stackTitle, icon, imageWidth, imageHeight }) => (
-              <li class="practical-solution-card__stack-item">
+              <li
+                class:list={[
+                  "practical-solution-card__stack-item",
+                  `practical-solution-card__stack-item--${stackTitle.toLowerCase()}`,
+                ]}
+              >
                 <Image src={icon} alt="" width={imageWidth} height={imageHeight} aria-hidden="true" />
                 <span>{stackTitle}</span>
               </li>
@@ -165,6 +170,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
   .practical-solution-card__stack {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
   }
 
@@ -173,8 +179,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     align-items: center;
     gap: 10px;
 
-    padding: 10px 16px;
-    height: 45px;
+    padding: 10px 15px;
 
     border-radius: 20px;
     background: var(--bg-grey2);
@@ -331,6 +336,113 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
     .practical-solution-card__quote {
       font-size: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .practical-solution-card {
+      --practical-solution-card-first-column-width: 80px;
+      --practical-solution-card-columns-gap: 12px;
+
+      padding: 20px;
+    }
+
+    .practical-solution-card__logo-box {
+      padding-left: 12px;
+      padding-right: 12px;
+      height: 79px;
+    }
+
+    .practical-solution-card__header {
+      margin-bottom: 20px;
+    }
+
+    .practical-solution-card__title {
+      font-size: 16px;
+    }
+
+    .practical-solution-card__stack {
+      gap: 8px;
+    }
+
+    .practical-solution-card__stack-item {
+      font-size: 12px;
+
+      gap: 4px;
+
+      padding: 8px;
+    }
+
+    .practical-solution-card__stack-item--langchain {
+      img {
+        width: 32px;
+      }
+    }
+
+    .practical-solution-card__stack-item--llamaindex {
+      img {
+        width: 13px;
+      }
+    }
+
+    .practical-solution-card__stack-item--autogen {
+      img {
+        width: 18px;
+      }
+    }
+
+    .practical-solution-card__metrics {
+      gap: 16px;
+
+      padding-left: 0;
+      margin-bottom: 24px;
+    }
+
+    .practical-solution-card__metric {
+      gap: 12px;
+    }
+
+    .practical-solution-card__metric-value {
+      font-size: 40px;
+    }
+
+    .practical-solution-card__metric-description {
+      font-size: 14px;
+    }
+
+    .practical-solution-card__testimonial {
+      grid-template-columns: 100%;
+      gap: 16px;
+
+      padding-top: 16px;
+    }
+
+    .practical-solution-card__quote {
+      font-size: 13px;
+
+      order: 1;
+    }
+
+    .practical-solution-card__author {
+      order: 2;
+      flex-direction: row;
+    }
+
+    .practical-solution-card__avatar {
+      width: 48px;
+      height: 48px;
+    }
+
+    .practical-solution-card__author-text {
+      text-align: left;
+
+      strong {
+        font-size: 14px;
+      }
+
+      span {
+        font-size: 12px;
+      }
     }
   }
 </style>
