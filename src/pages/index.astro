@@ -16,19 +16,21 @@ import Footer from "../components/Footer.astro";
 
 <Layout>
   <Header />
-  <Hero />
-  <CustomAI />
-  <div id="cases" class="section-anchor" aria-hidden="true"></div>
-  <PracticalSolutions />
-  <div class="content-above-practical">
-    <Process />
-    <Ability />
-    <HowThisWork />
-    <Reputation />
-    <Warranty />
-    <TellUs />
-    <Footer />
-  </div>
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <CustomAI />
+    <div id="cases" class="section-anchor" aria-hidden="true"></div>
+    <PracticalSolutions />
+    <div class="content-above-practical">
+      <Process />
+      <Ability />
+      <HowThisWork />
+      <Reputation />
+      <Warranty />
+      <TellUs />
+    </div>
+  </main>
+  <Footer />
   <SvgSprite />
 </Layout>
 
