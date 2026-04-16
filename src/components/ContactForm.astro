@@ -155,7 +155,7 @@ const contactMethodId = `${idPrefix}-contact-method`;
 
       const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
       const phoneInput = form.querySelector<MaskedInput>('input[name="phone"]');
-      const commentInput = form.querySelector<HTMLTextAreaElement>('textarea[name="comment"]');
+      const commentInput = form.querySelector<HTMLInputElement>('input[name="comment"]');
       const methodTabs = setupMethodTabs(form);
       const successEventName = form.dataset.successEvent?.trim();
 
