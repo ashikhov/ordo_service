@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import schema from "../assets/images/schema.svg";
 import schemaTablet from "../assets/images/schema-tablet.svg";
+import schemaMobile from "../assets/images/schema-mobile.svg";
 ---
 
 <div class="shema">
@@ -19,6 +20,15 @@ import schemaTablet from "../assets/images/schema-tablet.svg";
     alt="Schema"
     width={768}
     height={795}
+    loading="lazy"
+  />
+
+  <Image
+    class="shema__image shema__image--mobile"
+    src={schemaMobile}
+    alt="Schema"
+    width={336}
+    height={885}
     loading="lazy"
   />
 </div>
@@ -58,6 +68,10 @@ import schemaTablet from "../assets/images/schema-tablet.svg";
     display: none;
   }
 
+  .shema__image--mobile {
+    display: none;
+  }
+
   @media (max-width: 1199px) {
     .shema {
       padding-top: 68px;
@@ -68,6 +82,21 @@ import schemaTablet from "../assets/images/schema-tablet.svg";
     }
 
     .shema__image--tablet {
+      display: block;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .shema {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .shema__image--tablet {
+      display: none;
+    }
+
+    .shema__image--mobile {
       display: block;
     }
   }

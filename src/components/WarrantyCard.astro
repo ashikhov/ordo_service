@@ -1,7 +1,7 @@
 ---
 import Image from "astro/components/Image.astro";
 
-const { title, picture, pictureTablet } = Astro.props;
+const { title, picture, pictureTablet, pictureMobile } = Astro.props;
 ---
 
 <article class="warranty-card">
@@ -20,6 +20,14 @@ const { title, picture, pictureTablet } = Astro.props;
     height={360}
   />
 
+  <Image
+    class="warranty-card__picture warranty-card__picture--mobile"
+    src={pictureMobile}
+    alt={title}
+    width={335}
+    height={239}
+  />
+
   <h3 class="warranty-card__title" set:html={title} />
 </article>
 
@@ -27,7 +35,7 @@ const { title, picture, pictureTablet } = Astro.props;
   .warranty-card {
     overflow: hidden;
 
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg-bridge);
   }
 
@@ -39,6 +47,10 @@ const { title, picture, pictureTablet } = Astro.props;
   }
 
   .warranty-card__picture--tablet {
+    display: none;
+  }
+
+  .warranty-card__picture--mobile {
     display: none;
   }
 
@@ -59,7 +71,7 @@ const { title, picture, pictureTablet } = Astro.props;
     .warranty-card__title {
       font-size: 20px;
 
-      padding: 12px 16px;
+      padding: 12px 16px 16px;
 
       br {
         display: none;
@@ -74,6 +86,24 @@ const { title, picture, pictureTablet } = Astro.props;
 
     .warranty-card__picture--tablet {
       display: block;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .warranty-card__picture {
+      height: 239px;
+    }
+
+    .warranty-card__picture--tablet {
+      display: none;
+    }
+
+    .warranty-card__picture--mobile {
+      display: block;
+    }
+
+    .warranty-card__title {
+      font-size: 16px;
     }
   }
 </style>

@@ -417,4 +417,66 @@ import Title from "./Title.astro";
       font-size: 22px;
     }
   }
+
+  @media (max-width: 767px) {
+    .tell-us__title {
+      font-size: 22px;
+    }
+
+    .tell-us__description {
+      font-size: 14px;
+
+      margin-bottom: 48px;
+    }
+
+    .tell-us__sphere {
+      margin-left: auto;
+      margin-right: auto;
+      width: 206px;
+      height: 206px;
+
+      &::before {
+        width: 365.917px;
+        height: 365.917px;
+      }
+    }
+
+    .tell-us__sphere-wrapper {
+      padding: 6px 10px;
+
+      border-radius: 6px 0;
+
+      &::before,
+      &::after {
+        width: 13px;
+        height: 13px;
+
+        border-width: 2px;
+      }
+
+      &::before {
+        left: -1px;
+        bottom: -1px;
+      }
+
+      &::after {
+        right: -1px;
+        top: -1px;
+      }
+    }
+
+    .tell-us__sphere-title {
+      font-size: 12px;
+    }
+
+    .tell-us__sphere-text {
+      --circle-size: 6px;
+
+      font-size: 12px;
+
+      padding: 5px;
+
+      border-radius: 6px;
+    }
+  }
 </style>

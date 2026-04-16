@@ -9,6 +9,10 @@ import pictureTablet1 from "../assets/images/warranty/1--tablet.svg";
 import pictureTablet2 from "../assets/images/warranty/2--tablet.svg";
 import pictureTablet3 from "../assets/images/warranty/3--tablet.svg";
 import pictureTablet4 from "../assets/images/warranty/4--tablet.svg";
+import pictureMobile1 from "../assets/images/warranty/1--mobile.svg";
+import pictureMobile2 from "../assets/images/warranty/2--mobile.svg";
+import pictureMobile3 from "../assets/images/warranty/3--mobile.svg";
+import pictureMobile4 from "../assets/images/warranty/4--mobile.svg";
 import WarrantyCard from "./WarrantyCard.astro";
 
 const items = [
@@ -16,21 +20,25 @@ const items = [
     title: "Получаем корпоративные скидки,<br/> для снижения ваших затрат",
     picture: picture1,
     pictureTablet: pictureTablet1,
+    pictureMobile: pictureMobile1,
   },
   {
     title: "100% исключительных прав на код<br/> и обученную ИИ-модель приходят вам",
     picture: picture2,
     pictureTablet: pictureTablet2,
+    pictureMobile: pictureMobile2,
   },
   {
     title: "Создаем защищенные<br/> изолированные системы",
     picture: picture3,
     pictureTablet: pictureTablet3,
+    pictureMobile: pictureMobile3,
   },
   {
     title: "3 месяца поддержки после<br/> внедрения",
     picture: picture4,
     pictureTablet: pictureTablet4,
+    pictureMobile: pictureMobile4,
   },
 ];
 ---
@@ -58,6 +66,16 @@ const items = [
   @media (max-width: 1199px) {
     .warranty__list {
       gap: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .warranty__sup-title {
+      margin-bottom: 20px;
+    }
+
+    .warranty__list {
+      grid-template-columns: 100%;
     }
   }
 </style>
