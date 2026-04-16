@@ -16,23 +16,21 @@ import Title from "./Title.astro";
           <div class="tell-us__sphere-wrapper">
             <p class="tell-us__sphere-title">ИИ в вашей<br /> инфраструктуре</p>
           </div>
-          <p class="tell-us__sphere-text" data-anchor-x="286" data-anchor-y="72" data-scroll-angle="8">
+          <p class="tell-us__sphere-text" data-anchor-angle="-50" data-scroll-angle="8">
             <span class="tell-us__sphere-text-circle"></span>
             + Оцифрованный план потоков бизнеса
           </p>
           <p
             class="tell-us__sphere-text tell-us__sphere-text--circle-top"
-            data-anchor-x="286"
-            data-anchor-y="288"
+            data-anchor-angle="40"
             data-scroll-angle="10"
           >
             <span class="tell-us__sphere-text-circle"></span>
             + Цифровая диагностика бизнеса
           </p>
           <p
-            class="tell-us__sphere-text tell-us__sphere-text--circle-top"
-            data-anchor-x="112"
-            data-anchor-y="220"
+            class="tell-us__sphere-text"
+            data-anchor-angle="180"
             data-scroll-angle="7"
           >
             <span class="tell-us__sphere-text-circle"></span>
@@ -109,19 +107,29 @@ import Title from "./Title.astro";
 
     labels.forEach(label => {
       const circle = label.querySelector<HTMLElement>(".tell-us__sphere-text-circle");
-      const anchorX = Number(label.dataset.anchorX);
-      const anchorY = Number(label.dataset.anchorY);
       const scrollAngleDeg = Number(label.dataset.scrollAngle ?? 0);
 
-      if (!circle || Number.isNaN(anchorX) || Number.isNaN(anchorY)) return;
+      if (!circle) return;
 
-      const projectedAnchor = projectPointToSphereEdge(root, anchorX, anchorY);
+      let baseAngle: number;
+      const anchorAngleDeg = label.dataset.anchorAngle;
+
+      if (anchorAngleDeg !== undefined) {
+        baseAngle = (Number(anchorAngleDeg) * Math.PI) / 180;
+      } else {
+        const anchorX = Number(label.dataset.anchorX);
+        const anchorY = Number(label.dataset.anchorY);
+        if (Number.isNaN(anchorX) || Number.isNaN(anchorY)) return;
+        const projectedAnchor = projectPointToSphereEdge(root, anchorX, anchorY);
+        baseAngle = getPointAngle(root, projectedAnchor.x, projectedAnchor.y);
+      }
+
       const scrollAngle = (scrollAngleDeg * Math.PI) / 180;
 
       models.push({
         circle,
         element: label,
-        baseAngle: getPointAngle(root, projectedAnchor.x, projectedAnchor.y),
+        baseAngle,
         scrollAngle,
         state: {
           angleOffset: -scrollAngle / 2,

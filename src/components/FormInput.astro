@@ -52,7 +52,6 @@ const isTextarea = as === "textarea";
   .form-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
   }
 
   .form-field__label {
@@ -110,5 +109,11 @@ const isTextarea = as === "textarea";
     margin-top: 8px;
 
     color: var(--error-red) !important;
+  }
+
+  @media (max-width: 767px) {
+    .form-field__control {
+      font-size: 20px;
+    }
   }
 </style>
