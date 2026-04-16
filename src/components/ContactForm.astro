@@ -92,7 +92,7 @@ const contactMethodId = `${idPrefix}-contact-method`;
     buttons.forEach(button => {
       const isActive = button.dataset.value === value;
       button.classList.toggle("contact-method-tabs__button--active", isActive);
-      button.setAttribute("aria-selected", isActive ? "true" : "false");
+      button.setAttribute("aria-checked", isActive ? "true" : "false");
       button.tabIndex = isActive ? 0 : -1;
     });
   }

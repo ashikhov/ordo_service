@@ -41,7 +41,6 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
         width={logoWidth}
         height={logoHeight}
         formats={["avif", "webp"]}
-        densities={[1, 2]}
         loading="lazy"
       />
     </div>
@@ -69,7 +68,7 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     </div>
   </div>
 
-  <div class="practical-solution-card__metrics" aria-label="Результаты проекта">
+  <div class="practical-solution-card__metrics" role="group" aria-label="Результаты проекта">
     {
       metrics.map(({ value, description }) => (
         <div class="practical-solution-card__metric">
@@ -90,7 +89,6 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
           width={65}
           height={65}
           formats={["avif", "webp"]}
-          densities={[1, 2]}
           loading="lazy"
         />
       </div>

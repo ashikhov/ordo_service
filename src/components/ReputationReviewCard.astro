@@ -30,7 +30,7 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
     </div>
 
     <div class="reputation-review-card__author-meta">
-      <strong class="reputation-review-card__author-name">{authorName}</strong>
+      <h3 class="reputation-review-card__author-name">{authorName}</h3>
       <span class="reputation-review-card__author-role">{authorRole}</span>
     </div>
   </div>
@@ -98,6 +98,8 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
   }
 
   .reputation-review-card__author-name {
+    margin: 0;
+
     font-size: 18px;
     font-style: normal;
     font-weight: 600;

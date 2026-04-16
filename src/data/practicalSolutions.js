@@ -255,7 +255,7 @@ const cards = [
       {
         value:
           "2<span class='practical-solution-card__metric-unit practical-solution-card__metric-unit--small'>мин.</span>",
-        description: "Вместо <strong>2,5 ч</strong> время<br /> онлайн ответа",
+        description: "Вместо <strong>2,5 ч</strong> время<br> онлайн ответа",
       },
       {
         value: "+46<span class='practical-solution-card__metric-unit'>%</span>",

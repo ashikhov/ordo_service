@@ -14,7 +14,7 @@ import Title from "./Title.astro";
         <p class="tell-us__description">В результате работы получите:</p>
         <div class="tell-us__sphere" data-tell-us-sphere>
           <div class="tell-us__sphere-wrapper">
-            <p class="tell-us__sphere-title">ИИ в вашей<br /> инфраструктуре</p>
+            <p class="tell-us__sphere-title">ИИ в вашей<br> инфраструктуре</p>
           </div>
           <p class="tell-us__sphere-text" data-anchor-angle="-50" data-scroll-angle="8">
             <span class="tell-us__sphere-text-circle"></span>
@@ -284,7 +284,14 @@ import Title from "./Title.astro";
       content: "";
       transform: rotate(-86.365deg);
 
-      background: url("../assets/images/orange-blur-sphere.png") no-repeat center center / cover;
+      background-image: url("../assets/images/orange-blur-sphere.png");
+      background-image: image-set(
+        url("../assets/images/orange-blur-sphere.webp") type("image/webp") 1x,
+        url("../assets/images/orange-blur-sphere.png") type("image/png") 1x
+      );
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
     }
   }
 
