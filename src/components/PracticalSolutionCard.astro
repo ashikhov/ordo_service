@@ -453,4 +453,46 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
       }
     }
   }
+
+  @media (max-width: 374px) {
+    .practical-solution-card {
+      --practical-solution-card-first-column-width: 68px;
+      --practical-solution-card-columns-gap: 10px;
+
+      padding: 14px;
+    }
+
+    .practical-solution-card__logo-box {
+      height: 68px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .practical-solution-card__title {
+      font-size: 14px;
+    }
+
+    .practical-solution-card__stack-item {
+      font-size: 11px;
+      padding: 6px;
+    }
+
+    .practical-solution-card__metric-value {
+      font-size: 32px;
+    }
+
+    .practical-solution-card__metric-unit--small {
+      font-size: 16px;
+    }
+
+    .practical-solution-card__metric-description {
+      font-size: 12px;
+    }
+
+    .practical-solution-card__quote {
+      font-size: 12px;
+    }
+  }
+
+
 </style>

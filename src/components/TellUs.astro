@@ -499,4 +499,32 @@ import Title from "./Title.astro";
       border-radius: 6px;
     }
   }
+
+  @media (max-width: 374px) {
+    .tell-us__sphere {
+      width: 160px;
+      height: 160px;
+
+      &::before {
+        width: 283px;
+        height: 283px;
+      }
+    }
+
+    .tell-us__sphere-wrapper {
+      padding: 4px 6px;
+    }
+
+    .tell-us__sphere-title {
+      font-size: 10px;
+    }
+
+    .tell-us__sphere-text {
+      --circle-size: 5px;
+
+      font-size: 9px;
+      padding: 3px 5px;
+      border-radius: 5px;
+    }
+  }
 </style>
