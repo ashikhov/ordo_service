@@ -395,6 +395,168 @@ const reviews = {
       margin-bottom: auto;
       margin-top: 0;
     }
+
+    .reputation__metric-card__content {
+      gap: 32px;
+
+      padding: 40px 24px 48px;
+    }
+
+    .reputation__metric-value {
+      font-size: 64px;
+    }
+
+    .reputation__metric-text {
+      font-size: 18px;
+    }
+
+    .reputation__metric-link {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .reputation {
+      padding-bottom: 100px;
+    }
+
+    .reputation__sup-title {
+      margin-bottom: 32px;
+    }
+
+    .reputation__grid {
+      grid-template-columns: 100%;
+      grid-template-rows: auto;
+    }
+
+    .reputation__cell--side,
+    .reputation__cell--side:nth-child(-n + 4),
+    .reputation__cell--side:nth-last-child(-n + 4) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .reputation__cell--left:nth-child(1),
+    .reputation__cell--left:nth-child(2),
+    .reputation__cell--left:nth-child(3),
+    .reputation__cell--left:nth-child(4) {
+      grid-row: auto;
+    }
+
+    .reputation__cell--center-top {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .reputation__cell--stat {
+      grid-column: 1;
+      grid-row: auto;
+
+      padding: 24px 0;
+    }
+
+    .reputation__cell--right:nth-last-child(4),
+    .reputation__cell--right:nth-last-child(3),
+    .reputation__cell--right:nth-last-child(2),
+    .reputation__cell--right:nth-last-child(1) {
+      grid-row: auto;
+    }
+
+    .reputation__cell--left {
+      border-right: none;
+    }
+
+    .reputation__cell--right {
+      border-left: none;
+    }
+
+    .reputation__cell--left .reputation-review-card,
+    .reputation__cell--right .reputation-review-card {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .reputation__cell--left:nth-child(n + 2),
+    .reputation__cell--right:nth-last-child(-n + 3) {
+      border-top: none;
+    }
+
+    .reputation__cell--side {
+      border-bottom: 2px solid var(--gr-grey-10);
+    }
+
+    .reputation__cell--stat {
+      border-top: none;
+      border-bottom: 2px solid var(--gr-grey-10);
+    }
+
+    .reputation__metric-card__content {
+      gap: 28px;
+
+      padding: 36px 24px 40px;
+
+      box-shadow:
+        0 calc(-3px * var(--metric-shadow-strength, 0)) calc(20px * var(--metric-shadow-strength, 0)) 0
+          rgba(255, 212, 119, calc(0.15 * var(--metric-shadow-strength, 0))),
+        0 calc(3px * var(--metric-shadow-strength, 0)) calc(100px * var(--metric-shadow-strength, 0)) 0
+          rgba(255, 115, 54, calc(0.25 * var(--metric-shadow-strength, 0)));
+    }
+
+    .reputation__metric-card__light {
+      width: 600px;
+      height: 350px;
+    }
+
+    .reputation__metric-value {
+      font-size: 56px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .reputation {
+      padding-bottom: 60px;
+    }
+
+    .reputation__sup-title {
+      margin-bottom: 20px;
+    }
+
+    .reputation__metric-card__content {
+      gap: 24px;
+
+      padding: 32px 20px 36px;
+
+      box-shadow:
+        0 calc(-2px * var(--metric-shadow-strength, 0)) calc(14px * var(--metric-shadow-strength, 0)) 0
+          rgba(255, 212, 119, calc(0.12 * var(--metric-shadow-strength, 0))),
+        0 calc(2px * var(--metric-shadow-strength, 0)) calc(60px * var(--metric-shadow-strength, 0)) 0
+          rgba(255, 115, 54, calc(0.2 * var(--metric-shadow-strength, 0)));
+    }
+
+    .reputation__metric-card__light {
+      width: 360px;
+      height: 210px;
+    }
+
+    .reputation__metric-value {
+      font-size: 48px;
+    }
+
+    .reputation__metric-text {
+      max-width: none;
+
+      font-size: 16px;
+    }
+
+    .reputation__metric-link {
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .reputation__metric-link-icon {
+      width: 12px;
+      height: 12px;
+    }
   }
 </style>
 

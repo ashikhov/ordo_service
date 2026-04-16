@@ -31,7 +31,11 @@ const menu = [
 
 <header class="header">
   <Container class="header__container">
-    <button class="header__burger" aria-label="Открыть меню"></button>
+    <button class="header__burger" aria-label="Открыть меню">
+      <svg class="header__burger-icon" width="36" height="24" fill="none">
+        <use href="#burger"></use>
+      </svg>
+    </button>
     <a href="/" class="header__logo">
       <Image class="header__logo-image" src={logo} alt="OrdoAI" width={150} height={40} />
     </a>
@@ -197,8 +201,9 @@ const menu = [
 
     border: none;
     border-radius: 12px;
-    background: var(--bg-bridge) url("../assets/icons/burger.svg") no-repeat center center;
+    background-color: var(--bg-bridge);
     backdrop-filter: blur(4px);
+    color: var(--bg-grey2);
   }
 
   @media (max-width: 1199px) {
@@ -224,8 +229,11 @@ const menu = [
     .header__burger {
       width: 48px;
       min-height: 48px;
+    }
 
-      background-size: 29px 20px;
+    .header__burger-icon {
+      width: 29px;
+      height: 20px;
     }
 
     .header__logo-image {
