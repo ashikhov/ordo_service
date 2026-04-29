@@ -1,7 +1,7 @@
 #!/bin/sh
-set -e
+set -eu
 
-# При монтировании пустого тома на /app/public/uploads теряются файлы из образа — восстанавливаем seed из снимка.
+# Том на /app/public/uploads при первом запуске пустой — копируем файлы из снимка образа (иначе пропадут upload'ы из сборки).
 if [ ! -d /app/public/uploads/seed ]; then
   mkdir -p /app/public/uploads
   if [ -d /opt/ordo-seed/public-uploads ]; then
