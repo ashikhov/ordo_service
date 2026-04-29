@@ -2,77 +2,11 @@
 import Container from "./Container.astro";
 import ReputationReviewCard from "./ReputationReviewCard.astro";
 import SupTitle from "./SupTitle.astro";
+import type { ReputationLayout } from "../lib/content";
 
-import andreyRubtsov from "../assets/images/user-avatars/andrey-rubtsov.png";
-import andreyRubtsov2 from "../assets/images/user-avatars/andrey-rubtsov-2.png";
-import angelinaRubtsova from "../assets/images/user-avatars/angelina-rubtsova.png";
-import evgenyPetrov from "../assets/images/user-avatars/evgeny-petrov.png";
-import irinaZubtsova from "../assets/images/user-avatars/irina-zubtsova.png";
-import maratYusupov from "../assets/images/user-avatars/marat-yusupov.png";
-import sergeyKishlov from "../assets/images/user-avatars/sergey-kishlov.png";
-import stanislavKhodchinko from "../assets/images/user-avatars/stanislav-khodchinko.png";
-import vasilyKuznetsov from "../assets/images/user-avatars/vasily-kuznetsov.png";
+interface Props extends ReputationLayout {}
 
-const reviews = {
-  left: [
-    {
-      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
-      authorName: "Андрей Рубцов",
-      authorRole: "CEO МагнитТех",
-      avatar: andreyRubtsov,
-    },
-    {
-      text: "Благодаря разработанному ИИ-решению, мы добились ключевых результатов за 2 месяца после внедрения",
-      authorName: "Сергей Кишлов",
-      authorRole: "PO ПИ Unipage",
-      avatar: sergeyKishlov,
-    },
-    {
-      text: "Увеличили продажи в 5 раз благодаря экспертности Ordo AI",
-      authorName: "Ангелина Рубцова",
-      authorRole: "PO Буквоед",
-      avatar: angelinaRubtsova,
-    },
-    {
-      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
-      authorName: "Марат Юсупов",
-      authorRole: "Руководитель Schola.School",
-      avatar: maratYusupov,
-    },
-  ],
-  center: {
-    text: "Мы получили не просто программное обеспечение, а стратегическое конкурентное преимущество, полностью настроенное под наши цели. Рекомендуем название вашей компании как надежного и высококвалифицированного партнера в сфере кастомной разработки ИИ.",
-    authorName: "Василий Кузнецов",
-    authorRole: "PR Менеджер МК",
-    avatar: vasilyKuznetsov,
-  },
-  right: [
-    {
-      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
-      authorName: "Андрей Рубцов",
-      authorRole: "PO Буквоед",
-      avatar: andreyRubtsov2,
-    },
-    {
-      text: "Одно из лучших решений для нашего развития, которое дало краткосрочный результат.",
-      authorName: "Евгений Петров",
-      authorRole: "CEO ЮгТех",
-      avatar: evgenyPetrov,
-    },
-    {
-      text: "Создали стратегическое преимущество, а не просто продукт",
-      authorName: "Ирина Зубцова",
-      authorRole: "PO Буквоед",
-      avatar: irinaZubtsova,
-    },
-    {
-      text: "Мы обратились в Ordo AI с задачей создать ИИ с нуля. Это было стратегическое решение, и оно полностью себя оправдало. Точность и измеримый результат",
-      authorName: "Станислав Ходчинко",
-      authorRole: "PO Буквоед",
-      avatar: stanislavKhodchinko,
-    },
-  ],
-};
+const { left, center, right } = Astro.props;
 ---
 
 <section id="reviews" class="reputation">
@@ -81,7 +15,7 @@ const reviews = {
 
     <div class="reputation__grid">
       {
-        reviews.left.map(review => (
+        left.map(review => (
           <div class:list={["reputation__cell", "reputation__cell--side", "reputation__cell--left"]}>
             <ReputationReviewCard {...review} />
           </div>
@@ -89,7 +23,7 @@ const reviews = {
       }
 
       <div class="reputation__cell reputation__cell--center-top">
-        <ReputationReviewCard {...reviews.center} variant="featured" />
+        <ReputationReviewCard {...center} variant="featured" />
       </div>
 
       <div class="reputation__cell reputation__cell--stat">
@@ -154,7 +88,7 @@ const reviews = {
       </div>
 
       {
-        reviews.right.map(review => (
+        right.map(review => (
           <div class:list={["reputation__cell", "reputation__cell--side", "reputation__cell--right"]}>
             <ReputationReviewCard {...review} />
           </div>
@@ -184,7 +118,8 @@ const reviews = {
     isolation: isolate;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 576px minmax(0, 1fr);
+    /* Три равные колонки: центральная карточка по ширине как слева/справа (раньше центр был фикс. 576px) */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(4, minmax(108px, auto));
   }
 

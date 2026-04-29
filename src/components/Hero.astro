@@ -43,7 +43,7 @@ const heroPoster = await getImage({ src: heroPosterSrc, format: "webp" });
       </Title>
       <div class="hero__block">
         <div class="hero__block-text">Как ИИ может оптимизировать бизнес ?</div>
-        <Button class="hero__block-button">Получить консультацию</Button>
+        <Button class="hero__block-button" data-contact-dialog-trigger>Получить консультацию</Button>
       </div>
     </div>
   </Container>
@@ -90,6 +90,7 @@ const heroPoster = await getImage({ src: heroPosterSrc, format: "webp" });
     height: 100%;
     object-fit: cover;
     object-position: center;
+    pointer-events: none;
   }
 
   .hero__overlay {

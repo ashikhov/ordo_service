@@ -1,0 +1,80 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { loadSiteSettings } from "../../lib/content";
+
+const s = loadSiteSettings();
+---
+
+<AdminLayout>
+  <h1 class="admin-page-title">Контакты</h1>
+  <p id="contacts-msg" class="msg" hidden></p>
+  <form id="contacts-form" class="admin-form">
+    <div class="admin-field">
+      <label for="phone">Телефон</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="+7 (999) 123-45-67"
+        value={s.phoneDisplay}
+        required
+      />
+    </div>
+    <div class="admin-field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" value={s.email} required />
+    </div>
+    <div class="admin-field">
+      <label for="telegramUrl">Telegram (полная ссылка)</label>
+      <input id="telegramUrl" name="telegramUrl" type="text" value={s.telegramUrl} required />
+    </div>
+    <div class="admin-field">
+      <label for="whatsappUrl">WhatsApp (ссылка wa.me)</label>
+      <input id="whatsappUrl" name="whatsappUrl" type="text" value={s.whatsappUrl} required />
+    </div>
+    <div class="admin-actions">
+      <button type="submit" class="btn btn--primary">Сохранить</button>
+    </div>
+  </form>
+  <script>
+    function inputVal(id: string): string {
+      const el = document.getElementById(id);
+      return el instanceof HTMLInputElement ? el.value.trim() : "";
+    }
+
+    const form = document.getElementById("contacts-form");
+    const msg = document.getElementById("contacts-msg");
+    form?.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!msg) return;
+      msg.hidden = true;
+      const body = {
+        phone: inputVal("phone"),
+        email: inputVal("email"),
+        telegramUrl: inputVal("telegramUrl"),
+        whatsappUrl: inputVal("whatsappUrl"),
+      };
+      const r = await fetch("/api/admin/site-settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(body),
+      });
+      const data = await r.json().catch(() => ({}));
+      msg.hidden = false;
+      msg.className = "msg " + (r.ok ? "ok" : "err");
+      if (r.ok) {
+        const phoneEl = document.getElementById("phone");
+        if (phoneEl instanceof HTMLInputElement && typeof data.phoneDisplay === "string") {
+          phoneEl.value = data.phoneDisplay;
+        }
+        msg.textContent = "Сохранено";
+      } else {
+        msg.textContent = typeof data.error === "string" ? data.error : "Ошибка сохранения";
+      }
+    });
+  </script>
+</AdminLayout>

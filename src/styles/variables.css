@@ -27,6 +27,10 @@
   --accent-four2: #99784e;
   --accent-four3: #763e26;
 
+  /** Текст с градиентом (герой, модалка и т.д.): конец — тёплый оранж/янтарь, без ухода в красный */
+  --text-accent-gradient: linear-gradient(90deg, #ff7336 0%, #ffd477 58%, #ffa04d 100%);
+  --text-accent-gradient-diagonal: linear-gradient(85deg, #ff7336 0%, #ffd477 58%, #ffa04d 100%);
+
   --gr-grey: #b0aba4;
   --gr-grey-10: rgba(176, 171, 164, 0.1);
   --error-red: #ff8686;

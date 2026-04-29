@@ -1,0 +1,54 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout>
+  <h1 class="admin-page-title">Обзор</h1>
+  <p class="admin-lead">Выберите раздел или перейдите по пунктам меню вверху страницы.</p>
+
+  <ul class="admin-tiles">
+    <li class="admin-tile">
+      <a href="/admin/contacts">
+        <span class="admin-tile__title">Контакты</span>
+        <span class="admin-tile__desc">Телефон, email, Telegram и WhatsApp.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+    <li class="admin-tile">
+      <a href="/admin/leads">
+        <span class="admin-tile__title">Заявки</span>
+        <span class="admin-tile__desc">Заявки с форм на главной и из модального окна.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+    <li class="admin-tile">
+      <a href="/admin/process">
+        <span class="admin-tile__title">Блок «Процесс»</span>
+        <span class="admin-tile__desc">Четыре карточки этапов: заголовок, текст, оформление.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+    <li class="admin-tile">
+      <a href="/admin/technologies">
+        <span class="admin-tile__title">Технологии</span>
+        <span class="admin-tile__desc">Логотипы и названия для блока стека на карточках кейсов.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+    <li class="admin-tile">
+      <a href="/admin/cases">
+        <span class="admin-tile__title">Кейсы</span>
+        <span class="admin-tile__desc">Карусель решений на главной странице.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+    <li class="admin-tile">
+      <a href="/admin/reviews">
+        <span class="admin-tile__title">Отзывы</span>
+        <span class="admin-tile__desc">Сетка отзывов и центральная карточка.</span>
+        <span class="admin-tile__arrow">Открыть →</span>
+      </a>
+    </li>
+  </ul>
+</AdminLayout>

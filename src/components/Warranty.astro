@@ -52,6 +52,33 @@ const items = [
   </Container>
 </section>
 
+<script>
+  function initWarrantyReveal(): void {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const nodes = document.querySelectorAll<HTMLElement>("[data-warranty-reveal]");
+    if (!nodes.length) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -5% 0px" }
+    );
+
+    nodes.forEach(el => observer.observe(el));
+  }
+
+  initWarrantyReveal();
+  document.addEventListener("astro:page-load", initWarrantyReveal);
+</script>
+
 <style>
   .warranty__sup-title {
     margin-bottom: 60px;

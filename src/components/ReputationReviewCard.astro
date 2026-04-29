@@ -6,11 +6,12 @@ interface Props {
   text: string;
   authorName: string;
   authorRole: string;
-  avatar: ImageMetadata;
+  avatar: ImageMetadata | string;
   variant?: "default" | "featured";
 }
 
 const { text, authorName, authorRole, avatar, variant = "default" } = Astro.props;
+const avatarRemote = typeof avatar === "string";
 ---
 
 <article class:list={["reputation-review-card", `reputation-review-card--${variant}`]}>
@@ -18,15 +19,28 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
 
   <div class="reputation-review-card__author">
     <div class="reputation-review-card__avatar">
-      <Picture
-        src={avatar}
-        alt={authorName}
-        width={30}
-        height={30}
-        formats={["avif", "webp"]}
-        densities={[1, 2]}
-        loading="lazy"
-      />
+      {
+        avatarRemote ? (
+          <img
+            src={avatar}
+            alt={authorName}
+            width={30}
+            height={30}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Picture
+            src={avatar}
+            alt={authorName}
+            width={30}
+            height={30}
+            formats={["avif", "webp"]}
+            densities={[1, 2]}
+            loading="lazy"
+          />
+        )
+      }
     </div>
 
     <div class="reputation-review-card__author-meta">
@@ -46,11 +60,6 @@ const { text, authorName, authorRole, avatar, variant = "default" } = Astro.prop
     padding: 20px;
 
     color: var(--text-white);
-  }
-
-  .reputation-review-card--featured {
-    padding-left: 46px;
-    padding-right: 46px;
   }
 
   .reputation-review-card__text {

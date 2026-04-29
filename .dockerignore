@@ -1,0 +1,12 @@
+.git
+.github
+.cursor
+.idea
+dist
+node_modules
+.astro
+*.log
+.env
+.env.*
+screens
+README.md

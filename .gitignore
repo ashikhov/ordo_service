@@ -17,6 +17,11 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local database
+data/
+public/uploads/*
+!public/uploads/.gitkeep
+
 # macOS-specific files
 .DS_Store
 

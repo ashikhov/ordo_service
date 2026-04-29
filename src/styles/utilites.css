@@ -38,7 +38,7 @@
 }
 
 .text-gradient {
-  background: var(--, linear-gradient(90deg, #ff7336 0%, #ffd477 86.54%, #ff5e5e 100%));
+  background: var(--text-accent-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

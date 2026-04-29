@@ -1,0 +1,29 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { getTechnologiesForEditor } from "../../lib/content";
+
+const technologies = getTechnologiesForEditor();
+const technologiesJson = JSON.stringify(technologies).replace(/</g, "\\u003c");
+---
+
+<AdminLayout>
+  <h1 class="admin-page-title">Технологии</h1>
+  <p class="admin-lead">
+    Логотипы и подписи для блока «стек» на карточках кейсов. В разделе <a href="/admin/cases">Кейсы</a> для каждого кейса отметьте нужные технологии в блоке «Стек на карточке» (можно несколько).
+  </p>
+
+  <p id="technologies-msg" class="msg" hidden></p>
+
+  <div id="technologies-root" class="admin-technologies-root" aria-live="polite"></div>
+
+  <div class="admin-actions">
+    <button type="button" class="btn btn--secondary" id="technologies-add">Добавить технологию</button>
+    <button type="button" class="btn btn--primary" id="technologies-save">Сохранить</button>
+  </div>
+
+  <script type="application/json" id="admin-technologies-state" set:html={technologiesJson} />
+  <script type="module">
+    import "/src/pages/admin/technologies-editor.ts";
+  </script>
+</AdminLayout>

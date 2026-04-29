@@ -1,0 +1,33 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { getCasesForEditor, getTechnologiesForEditor } from "../../lib/content";
+
+const editorCases = getCasesForEditor();
+const technologies = getTechnologiesForEditor();
+const casesStateJson = JSON.stringify({ cases: editorCases, technologies }).replace(/</g, "\\u003c");
+---
+
+<AdminLayout>
+  <div class="admin-cases-page">
+  <h1 class="admin-page-title">Кейсы</h1>
+  <p class="admin-lead">
+    Карусель решений на главной: логотип, цитата, автор, метрики и стек технологий. Список технологий и логотипы задаются во вкладке
+    <a href="/admin/technologies">Технологии</a>.
+  </p>
+
+  <p id="cases-msg" class="msg" hidden></p>
+
+  <div id="cases-root" class="admin-case-cards" aria-live="polite"></div>
+
+  <div class="admin-actions">
+    <button type="button" class="btn btn--secondary" id="cases-add">Добавить кейс</button>
+    <button type="button" class="btn btn--primary" id="cases-save">Сохранить</button>
+  </div>
+
+  <script type="application/json" id="admin-cases-state" set:html={casesStateJson} />
+  <script type="module">
+    import "/src/pages/admin/cases-editor.ts";
+  </script>
+  </div>
+</AdminLayout>

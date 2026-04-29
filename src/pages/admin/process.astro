@@ -1,0 +1,171 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { getProcessCardsForEditor } from "../../lib/content";
+
+const editorCards = getProcessCardsForEditor();
+---
+
+<AdminLayout>
+  <h1 class="admin-page-title">Блок «Процесс»</h1>
+  <p class="admin-lead">
+    Четыре карточки этапов на главной: заголовок, текст и оформление (светлая или тёмная плашка). Порядок сверху вниз — как на сайте. Заголовок секции задан в коде и не редактируется.
+  </p>
+  <p id="process-msg" class="msg" hidden></p>
+  <div id="process-cards-root" class="admin-process-cards" aria-live="polite"></div>
+  <div class="admin-actions">
+    <button type="button" class="btn btn--primary" id="process-save">Сохранить</button>
+  </div>
+
+  <script define:vars={{ initialCards: editorCards }}>
+    const root = document.getElementById("process-cards-root");
+    const msg = document.getElementById("process-msg");
+    const FIXED = 4;
+
+    function emptyCard() {
+      return { title: "", description: "", theme: "light" };
+    }
+
+    function normalizeCards(arr) {
+      const mapped = Array.isArray(arr)
+        ? arr.map(c => ({
+            title: String(c.title ?? ""),
+            description: String(c.description ?? ""),
+            theme: c.theme === "dark" ? "dark" : "light",
+          }))
+        : [];
+      while (mapped.length < FIXED) mapped.push(emptyCard());
+      return mapped.slice(0, FIXED);
+    }
+
+    let cards = normalizeCards(initialCards);
+
+    function syncFromDom() {
+      const articles = root?.querySelectorAll(".admin-process-card");
+      if (!articles) return;
+      articles.forEach((article, i) => {
+        if (!cards[i]) return;
+        const t = article.querySelector('[data-pc="title"]');
+        const d = article.querySelector('[data-pc="description"]');
+        const th = article.querySelector('[data-pc="theme"]');
+        if (t instanceof HTMLInputElement) cards[i].title = t.value;
+        if (d instanceof HTMLTextAreaElement) cards[i].description = d.value;
+        if (th instanceof HTMLSelectElement) cards[i].theme = th.value === "dark" ? "dark" : "light";
+      });
+    }
+
+    function render() {
+      if (!root) return;
+      root.replaceChildren();
+
+      cards.forEach((c, i) => {
+        const art = document.createElement("article");
+        art.className = "admin-process-card";
+        art.dataset.index = String(i);
+
+        const head = document.createElement("div");
+        head.className = "admin-process-card__head";
+
+        const heading = document.createElement("h2");
+        heading.className = "admin-process-card__title";
+        heading.textContent = `Карточка ${i + 1}`;
+
+        head.append(heading);
+
+        const fields = document.createElement("div");
+        fields.className = "admin-process-card__fields";
+
+        const f1 = document.createElement("div");
+        f1.className = "admin-field";
+        const l1 = document.createElement("label");
+        l1.htmlFor = `pc-title-${i}`;
+        l1.textContent = "Заголовок";
+        const titleIn = document.createElement("input");
+        titleIn.id = `pc-title-${i}`;
+        titleIn.type = "text";
+        titleIn.dataset.pc = "title";
+        titleIn.value = c.title;
+        titleIn.autocomplete = "off";
+        f1.append(l1, titleIn);
+
+        const f2 = document.createElement("div");
+        f2.className = "admin-field admin-field--wide";
+        const l2 = document.createElement("label");
+        l2.htmlFor = `pc-desc-${i}`;
+        l2.textContent = "Описание";
+        const descTa = document.createElement("textarea");
+        descTa.id = `pc-desc-${i}`;
+        descTa.className = "admin-textarea-prose";
+        descTa.dataset.pc = "description";
+        descTa.rows = 5;
+        descTa.value = c.description;
+        f2.append(l2, descTa);
+
+        const f3 = document.createElement("div");
+        f3.className = "admin-field";
+        const l3 = document.createElement("label");
+        l3.htmlFor = `pc-theme-${i}`;
+        l3.textContent = "Оформление";
+        const sel = document.createElement("select");
+        sel.id = `pc-theme-${i}`;
+        sel.dataset.pc = "theme";
+        for (const opt of [
+          { v: "light", t: "Светлая" },
+          { v: "dark", t: "Тёмная" },
+        ]) {
+          const o = document.createElement("option");
+          o.value = opt.v;
+          o.textContent = opt.t;
+          if (opt.v === c.theme) o.selected = true;
+          sel.appendChild(o);
+        }
+        f3.append(l3, sel);
+
+        fields.append(f1, f2, f3);
+        art.append(head, fields);
+        root.appendChild(art);
+      });
+    }
+
+    function collect() {
+      const articles = root?.querySelectorAll(".admin-process-card");
+      if (!articles?.length) return [];
+      return [...articles].map(article => {
+        const titleEl = article.querySelector('[data-pc="title"]');
+        const descEl = article.querySelector('[data-pc="description"]');
+        const themeEl = article.querySelector('[data-pc="theme"]');
+        const title = titleEl instanceof HTMLInputElement ? titleEl.value.trim() : "";
+        const description = descEl instanceof HTMLTextAreaElement ? descEl.value.trim() : "";
+        const themeRaw = themeEl instanceof HTMLSelectElement ? themeEl.value : "light";
+        const theme = themeRaw === "dark" ? "dark" : "light";
+        return { title, description, theme };
+      });
+    }
+
+    document.getElementById("process-save")?.addEventListener("click", async () => {
+      const payload = collect();
+      if (!msg || !root) return;
+      msg.hidden = true;
+      const r = await fetch("/api/admin/process", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ cards: payload }),
+      });
+      let errText = "Ошибка сохранения";
+      if (!r.ok) {
+        try {
+          const data = await r.json();
+          if (data && typeof data.error === "string") errText = data.error;
+        } catch {
+          /* ignore */
+        }
+      }
+      msg.hidden = false;
+      msg.className = "msg " + (r.ok ? "ok" : "err");
+      msg.textContent = r.ok ? "Сохранено" : errText;
+    });
+
+    render();
+  </script>
+</AdminLayout>

@@ -64,6 +64,8 @@ const contactMethodId = `${idPrefix}-contact-method`;
       options={contactMethodOptions}
     />
 
+    <p class="contact-form__msg" data-contact-form-msg hidden aria-live="polite" />
+
     <Button class="contact-form__submit" type="submit">{submitLabel}</Button>
   </form>
 </div>
@@ -231,7 +233,7 @@ const contactMethodId = `${idPrefix}-contact-method`;
           }
         );
 
-      validator.onSuccess((event?: Event) => {
+      validator.onSuccess(async (event?: Event) => {
         event?.preventDefault();
 
         const formData = new FormData(form);
@@ -242,7 +244,43 @@ const contactMethodId = `${idPrefix}-contact-method`;
           contactMethod: String(formData.get("contactMethod") ?? ""),
         };
 
-        console.log("Contact form submitted", payload);
+        const msgEl = form.querySelector<HTMLParagraphElement>("[data-contact-form-msg]");
+        const submitBtn = form.querySelector<HTMLButtonElement>(".contact-form__submit");
+        const submitDefaultLabel = submitBtn?.textContent?.trim() ?? "Отправить заявку";
+
+        if (msgEl) {
+          msgEl.hidden = true;
+          msgEl.textContent = "";
+          msgEl.classList.remove("contact-form__msg--err");
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const r = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = (await r.json().catch(() => ({}))) as { error?: string };
+          if (!r.ok) {
+            throw new Error(typeof data.error === "string" ? data.error : "Не удалось отправить заявку");
+          }
+        } catch (e) {
+          if (msgEl) {
+            msgEl.hidden = false;
+            msgEl.classList.add("contact-form__msg--err");
+            msgEl.textContent = e instanceof Error ? e.message : "Ошибка сети. Попробуйте позже.";
+          }
+          if (submitBtn) submitBtn.disabled = false;
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Заявка отправлена";
+          submitBtn.classList.add("contact-form__submit--success");
+        }
 
         form.reset();
         phoneInput.inputmask?.setValue("");
@@ -252,6 +290,14 @@ const contactMethodId = `${idPrefix}-contact-method`;
         if (successEventName) {
           document.dispatchEvent(new CustomEvent(successEventName, { detail: payload }));
         }
+
+        window.setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.textContent = submitDefaultLabel;
+            submitBtn.classList.remove("contact-form__submit--success");
+            submitBtn.disabled = false;
+          }
+        }, 2800);
       });
     });
   }
@@ -312,6 +358,41 @@ const contactMethodId = `${idPrefix}-contact-method`;
   .contact-form__submit {
     height: 64px;
     width: 100%;
+  }
+
+  .contact-form__submit.contact-form__submit--success {
+    color: var(--text-white);
+    background: linear-gradient(180deg, #38c98f 0%, #279e6c 100%);
+    box-shadow:
+      0 -1px 10px 0 rgba(56, 201, 143, 0.12) inset,
+      0 2px 14px -4px rgba(56, 201, 143, 0.45);
+    transition:
+      color var(--transition-base),
+      background-color var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  .contact-form__submit.contact-form__submit--success::before {
+    opacity: 0 !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .contact-form__submit.contact-form__submit--success:hover {
+      box-shadow:
+        0 -1px 10px 0 rgba(56, 201, 143, 0.18) inset,
+        0 2px 16px -4px rgba(56, 201, 143, 0.55);
+    }
+  }
+
+  .contact-form__msg {
+    margin: -32px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ffb4a8;
+  }
+
+  .contact-form__msg--err {
+    color: #ffb4a8;
   }
 
   @media (max-width: 1199px) {

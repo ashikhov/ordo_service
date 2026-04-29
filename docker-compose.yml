@@ -1,0 +1,69 @@
+# Стек для Portainer + отдельный nginx (без публикации порта на хост — нет конфликтов с другими проектами).
+#
+# 1) Один раз на хосте создайте общую сеть (имя должно совпасть с EXTERNAL_NETWORK_NAME):
+#    docker network create web
+#    Либо используйте уже существующую сеть: посмотрите `docker network ls` и задайте EXTERNAL_NETWORK_NAME в стеке.
+# 2) Подключите контейнер nginx к этой же сети (в compose nginx: networks: - web, или в Portainer → container → Join network).
+# 3) В nginx проксируйте на upstream ниже (имя хоста = container_name сервиса).
+#
+# Пример фрагмента nginx (подставьте свой server_name и путь к сертификатам):
+#   upstream ordo_backend {
+#     server ordo-ai:4321;
+#     keepalive 8;
+#   }
+#   server {
+#     listen 443 ssl;
+#     server_name example.com;
+#     location / {
+#       proxy_pass http://ordo_backend;
+#       proxy_http_version 1.1;
+#       proxy_set_header Host $host;
+#       proxy_set_header X-Real-IP $remote_addr;
+#       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#       proxy_set_header X-Forwarded-Proto $scheme;
+#       proxy_set_header Upgrade $http_upgrade;
+#       proxy_set_header Connection $connection_upgrade;
+#     }
+#   }
+#
+# Отладка без nginx: временно добавьте под сервисом ordo-ai строки:
+#   ports:
+#     - "127.0.0.1:4321:4321"
+#
+# Переменные стека: SESSION_SECRET, ADMIN_PASSWORD; опционально EXTERNAL_NETWORK_NAME (по умолчанию web).
+#
+# БД: первый раз выполните локально `npm run db:push`, затем положите data/site.sqlite в том `ordo-data`
+#     или скопируйте SQLite в каталог тома на сервере.
+# DATABASE_URL ниже — путь внутри контейнера (том ordo-data → /app/data).
+
+services:
+  ordo-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ordo-ai:latest
+    container_name: ordo-ai
+    restart: unless-stopped
+    expose:
+      - "4321"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4321
+      DATABASE_URL: file:/app/data/site.sqlite
+      SESSION_SECRET: ${SESSION_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - ordo-data:/app/data
+      - ordo-uploads:/app/public/uploads
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+    name: ${EXTERNAL_NETWORK_NAME:-web}
+
+volumes:
+  ordo-data:
+  ordo-uploads:

@@ -12,6 +12,19 @@ import SvgSprite from "../components/SvgSprite.astro";
 import Warranty from "../components/Warranty.astro";
 import TellUs from "../components/TellUs.astro";
 import Footer from "../components/Footer.astro";
+import {
+  loadPracticalCards,
+  loadProcessSection,
+  loadReputation,
+  loadSiteSettings,
+} from "../lib/content";
+
+export const prerender = false;
+
+const practicalCards = loadPracticalCards();
+const processSection = loadProcessSection();
+const reputation = loadReputation();
+const siteSettings = loadSiteSettings();
 ---
 
 <Layout>
@@ -28,17 +41,17 @@ import Footer from "../components/Footer.astro";
     <Hero />
     <CustomAI />
     <div id="cases" class="section-anchor" aria-hidden="true"></div>
-    <PracticalSolutions />
+    <PracticalSolutions cards={practicalCards} />
     <div class="content-above-practical">
-      <Process />
+      <Process cards={processSection.cards} />
       <Ability />
       <HowThisWork />
-      <Reputation />
+      <Reputation {...reputation} />
       <Warranty />
       <TellUs />
     </div>
   </main>
-  <Footer />
+  <Footer settings={siteSettings} />
   <SvgSprite />
 </Layout>
 
@@ -52,7 +65,7 @@ import Footer from "../components/Footer.astro";
 
   .content-above-practical {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     background-color: var(--bg-black);
   }
 </style>

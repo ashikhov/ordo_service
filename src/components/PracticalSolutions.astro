@@ -4,7 +4,13 @@ import SupTitle from "./SupTitle.astro";
 import Title from "./Title.astro";
 import PracticalSolutionCard from "./PracticalSolutionCard.astro";
 import Button from "./Button.astro";
-import cards from "../data/practicalSolutions";
+import type { PracticalCardVM } from "../lib/content";
+
+interface Props {
+  cards: PracticalCardVM[];
+}
+
+const { cards } = Astro.props;
 ---
 
 <section class="practical-solutions">
@@ -58,6 +64,7 @@ import cards from "../data/practicalSolutions";
   .practical-solutions {
     --slide-width: 760px;
 
+    position: relative;
     z-index: 1;
     min-height: 100vh;
     min-height: 100dvh;

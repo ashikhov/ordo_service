@@ -1,0 +1,29 @@
+---
+export const prerender = false;
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { getReviewsEditorState } from "../../lib/content";
+
+const editorState = getReviewsEditorState();
+/** Безопасная вставка JSON в страницу (не даём сломать разбор через `<` в текстах). */
+const reviewsStateJson = JSON.stringify(editorState).replace(/</g, "\\u003c");
+---
+
+<AdminLayout>
+  <div class="admin-reviews-page">
+    <h1 class="admin-page-title">Отзывы</h1>
+
+    <p id="reviews-msg" class="msg" hidden></p>
+
+    <div id="reviews-root" class="admin-reviews-root" aria-live="polite"></div>
+
+    <div class="admin-actions">
+      <button type="button" class="btn btn--primary" id="reviews-save">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- Абсолютный путь /src/... обрабатывает Vite; относительный ./ к странице /admin/reviews давал 404 на /admin/reviews-editor.ts -->
+  <script type="application/json" id="admin-reviews-state" set:html={reviewsStateJson} />
+  <script type="module">
+    import "/src/pages/admin/reviews-editor.ts";
+  </script>
+</AdminLayout>

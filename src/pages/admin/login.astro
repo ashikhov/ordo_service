@@ -1,0 +1,56 @@
+---
+export const prerender = false;
+import "../../styles/admin.css";
+import { Image } from "astro:assets";
+import logo from "../../assets/images/logo.svg";
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Вход — Ordo AI</title>
+  </head>
+  <body class="admin-login-page">
+    <div class="admin-login-card">
+      <div class="admin-login-brand">
+        <span class="admin-login-brand__logo">
+          <Image class="admin-login-brand__logo-img" src={logo} alt="Ordo AI" width={150} height={40} loading="eager" />
+        </span>
+        <div class="admin-login-brand__text">
+          <h1>Вход в панель</h1>
+          <p>Только для администраторов</p>
+        </div>
+      </div>
+      <form id="login-form" class="admin-login-form">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="btn btn--primary">Войти</button>
+        <p id="login-err" class="admin-login-err" hidden></p>
+      </form>
+    </div>
+    <script>
+      const form = document.getElementById("login-form");
+      const err = document.getElementById("login-err");
+      form?.addEventListener("submit", async e => {
+        e.preventDefault();
+        err.hidden = true;
+        const pwd = document.getElementById("password");
+        const password = pwd instanceof HTMLInputElement ? pwd.value : "";
+        const r = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ password }),
+        });
+        if (r.ok) {
+          window.location.href = "/admin";
+          return;
+        }
+        err.textContent = "Неверный пароль";
+        err.hidden = false;
+      });
+    </script>
+  </body>
+</html>

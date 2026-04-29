@@ -1,0 +1,43 @@
+---
+/**
+ * Зона загрузки изображения: drag-and-drop и кнопка «Выбрать файл» (нативный input скрыт).
+ */
+interface Props {
+  /** Короткая подсказка над зоной (по желанию). */
+  caption?: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<div class="admin-file-dropzone" data-admin-file-dropzone>
+  {caption && <p class="admin-file-dropzone__caption">{caption}</p>}
+  <input
+    type="file"
+    class="admin-file-dropzone__native"
+    accept="image/png,image/jpeg,image/webp,image/svg+xml"
+    tabindex="-1"
+    aria-hidden="true"
+  />
+  <div
+    class="admin-file-dropzone__surface"
+    aria-label="Перетащите изображение сюда или нажмите «Выбрать файл»"
+  >
+    <span class="admin-file-dropzone__line">
+      <strong>Перетащите изображение сюда</strong>
+    </span>
+    <span class="admin-file-dropzone__line admin-file-dropzone__line--muted">или</span>
+    <button type="button" class="btn btn--secondary admin-file-dropzone__choose">Выбрать файл</button>
+    <span class="admin-file-dropzone__formats">PNG · JPEG · WebP · SVG · до 8 МБ</span>
+  </div>
+  <p class="admin-file-dropzone__status" data-role="upload-status" hidden></p>
+</div>
+
+<script>
+  import { bindAdminImageDropzones } from "../lib/adminImageUpload.ts";
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => bindAdminImageDropzones());
+  } else {
+    bindAdminImageDropzones();
+  }
+</script>

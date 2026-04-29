@@ -1,0 +1,77 @@
+---
+export const prerender = false;
+
+import "../styles/admin.css";
+import { Image } from "astro:assets";
+import logo from "../assets/images/logo.svg";
+
+const raw = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const nav = [
+  { href: "/admin", short: "Обзор", title: "Главная админки" },
+  {
+    href: "/admin/contacts",
+    short: "Контакты",
+    title: "Телефон, email, Telegram, WhatsApp",
+  },
+  { href: "/admin/leads", short: "Заявки", title: "Заявки с форм на сайте" },
+  { href: "/admin/process", short: "Процесс", title: "Карточки блока «Берём весь процесс на себя»" },
+  { href: "/admin/technologies", short: "Технологии", title: "Логотипы стека для карточек кейсов" },
+  { href: "/admin/cases", short: "Кейсы", title: "Кейсы (карусель на главной)" },
+  { href: "/admin/reviews", short: "Отзывы", title: "Блок отзывов" },
+] as const;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Админка Ordo AI</title>
+  </head>
+  <body class="admin-body">
+    <a class="admin-skip" href="#admin-main">К содержимому</a>
+    <header class="admin-header">
+      <div class="admin-header__inner">
+        <a class="admin-brand" href="/admin" title="Ordo AI">
+          <span class="admin-brand__logo">
+            <Image class="admin-brand__logo-img" src={logo} alt="Ordo AI" width={150} height={40} loading="eager" />
+          </span>
+        </a>
+        <button type="button" class="admin-logout" id="admin-logout">Выйти</button>
+      </div>
+    </header>
+
+    <div class="admin-nav-wrap">
+      <nav class="admin-nav" aria-label="Разделы админки">
+        {
+          nav.map(({ href, short, title }) => (
+            <a
+              href={href}
+              class:list={["admin-nav__link", { "is-active": raw === href }]}
+              title={title}
+              aria-current={raw === href ? "page" : undefined}
+            >
+              {short}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <main class="admin-main" id="admin-main">
+      <div class="admin-shell">
+        <div class="admin-card">
+          <slot />
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById("admin-logout")?.addEventListener("click", async () => {
+        await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+        window.location.href = "/admin/login";
+      });
+    </script>
+  </body>
+</html>

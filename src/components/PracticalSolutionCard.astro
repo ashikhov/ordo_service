@@ -1,28 +1,31 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface StackItem {
   title: string;
-  icon: ImageMetadata;
-  imageWidth: number;
-  imageHeight: number;
+  iconSrc: string;
+  iconAlt: string;
+  iconWidth: number;
+  iconHeight: number;
 }
 
 interface Metric {
   value: string;
+  unit: string;
+  unitSmall?: boolean;
   description: string;
 }
 
 interface Props {
   title: string;
-  logo: ImageMetadata;
+  logo: ImageMetadata | string;
   logoAlt: string;
   logoWidth: number;
   logoHeight: number;
   stack: StackItem[];
   metrics: Metric[];
-  avatar: ImageMetadata;
+  avatar: ImageMetadata | string;
   authorName: string;
   authorRole: string;
   quote: string;
@@ -30,19 +33,36 @@ interface Props {
 
 const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, authorName, authorRole, quote } =
   Astro.props;
+
+const logoIsRemote = typeof logo === "string";
+const avatarIsRemote = typeof avatar === "string";
 ---
 
 <article class="practical-solution-card">
   <div class="practical-solution-card__header">
     <div class="practical-solution-card__logo-box">
-      <Picture
-        src={logo}
-        alt={logoAlt}
-        width={logoWidth}
-        height={logoHeight}
-        formats={["avif", "webp"]}
-        loading="lazy"
-      />
+      {
+        logoIsRemote ? (
+          <img
+            class="practical-solution-card__logo-img"
+            src={logo}
+            alt={logoAlt}
+            width={logoWidth}
+            height={logoHeight}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Picture
+            src={logo}
+            alt={logoAlt}
+            width={logoWidth}
+            height={logoHeight}
+            formats={["avif", "webp"]}
+            loading="lazy"
+          />
+        )
+      }
     </div>
 
     <div class="practical-solution-card__intro">
@@ -51,14 +71,17 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
       <div class="practical-solution-card__info">
         <ul class="practical-solution-card__stack" aria-label="Использованный стек">
           {
-            stack.map(({ title: stackTitle, icon, imageWidth, imageHeight }) => (
-              <li
-                class:list={[
-                  "practical-solution-card__stack-item",
-                  `practical-solution-card__stack-item--${stackTitle.toLowerCase()}`,
-                ]}
-              >
-                <Image src={icon} alt="" width={imageWidth} height={imageHeight} aria-hidden="true" />
+            stack.map(({ title: stackTitle, iconSrc, iconAlt, iconWidth, iconHeight }) => (
+              <li class="practical-solution-card__stack-item">
+                <img
+                  src={iconSrc}
+                  alt={iconAlt}
+                  width={iconWidth}
+                  height={iconHeight}
+                  loading="lazy"
+                  decoding="async"
+                  aria-hidden="true"
+                />
                 <span>{stackTitle}</span>
               </li>
             ))
@@ -70,9 +93,23 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
   <div class="practical-solution-card__metrics" role="group" aria-label="Результаты проекта">
     {
-      metrics.map(({ value, description }) => (
+      metrics.map(({ value, unit, unitSmall, description }) => (
         <div class="practical-solution-card__metric">
-          <div class="practical-solution-card__metric-value" set:html={value} />
+          <div class="practical-solution-card__metric-value">
+            <span class="practical-solution-card__metric-number">{value}</span>
+            {
+              unit.trim() ? (
+                <span
+                  class:list={[
+                    "practical-solution-card__metric-unit",
+                    unitSmall && "practical-solution-card__metric-unit--small",
+                  ]}
+                >
+                  {unit}
+                </span>
+              ) : null
+            }
+          </div>
           <p class="practical-solution-card__metric-description" set:html={description} />
         </div>
       ))
@@ -82,15 +119,29 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
   <div class="practical-solution-card__testimonial">
     <div class="practical-solution-card__author">
       <div class="practical-solution-card__avatar">
-        <Picture
-          class="practical-solution-card__avatar-image"
-          src={avatar}
-          alt={authorName}
-          width={65}
-          height={65}
-          formats={["avif", "webp"]}
-          loading="lazy"
-        />
+        {
+          avatarIsRemote ? (
+            <img
+              class:list={["practical-solution-card__avatar-image"]}
+              src={avatar}
+              alt={authorName}
+              width={65}
+              height={65}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <Picture
+              class="practical-solution-card__avatar-image"
+              src={avatar}
+              alt={authorName}
+              width={65}
+              height={65}
+              formats={["avif", "webp"]}
+              loading="lazy"
+            />
+          )
+        }
       </div>
       <div class="practical-solution-card__author-text">
         <strong>{authorName}</strong>
@@ -147,6 +198,17 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     background: var(--bg-grey2);
   }
 
+  .practical-solution-card__logo-box img,
+  .practical-solution-card__logo-box picture img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
   .practical-solution-card__intro {
     display: flex;
     flex-direction: column;
@@ -169,7 +231,13 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
   .practical-solution-card__stack {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
   }
 
   .practical-solution-card__stack-item {
@@ -207,12 +275,21 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
   }
 
   .practical-solution-card__metric-value {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.08em;
+
     font-size: 80px;
     font-style: normal;
     font-weight: 500;
     line-height: 1;
     flex-shrink: 0;
     color: #ff874a;
+  }
+
+  .practical-solution-card__metric-number {
+    flex-shrink: 0;
   }
 
   .practical-solution-card__metric-unit {
@@ -268,6 +345,15 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
     height: 65px;
 
     border-radius: 50%;
+  }
+
+  .practical-solution-card__avatar img,
+  .practical-solution-card__avatar picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   .practical-solution-card__author-text {
@@ -359,38 +445,42 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
       margin-bottom: 20px;
     }
 
+    .practical-solution-card__intro {
+      min-width: 0;
+
+      gap: 12px;
+    }
+
+    .practical-solution-card__info {
+      width: 100%;
+    }
+
     .practical-solution-card__title {
       font-size: 16px;
     }
 
     .practical-solution-card__stack {
-      gap: 8px;
+      gap: 8px 8px;
     }
 
     .practical-solution-card__stack-item {
+      flex: 0 1 auto;
+      max-width: 100%;
+
       font-size: 12px;
 
-      gap: 4px;
+      gap: 6px;
 
-      padding: 8px;
+      padding: 6px 10px;
     }
 
-    .practical-solution-card__stack-item--langchain {
-      img {
-        width: 32px;
-      }
-    }
+    .practical-solution-card__stack-item img {
+      flex-shrink: 0;
 
-    .practical-solution-card__stack-item--llamaindex {
-      img {
-        width: 13px;
-      }
-    }
-
-    .practical-solution-card__stack-item--autogen {
-      img {
-        width: 18px;
-      }
+      max-width: 18px;
+      max-height: 18px;
+      width: auto;
+      height: auto;
     }
 
     .practical-solution-card__metrics {
@@ -472,7 +562,13 @@ const { title, logo, logoAlt, logoWidth, logoHeight, stack, metrics, avatar, aut
 
     .practical-solution-card__stack-item {
       font-size: 11px;
-      padding: 6px;
+
+      padding: 5px 8px;
+    }
+
+    .practical-solution-card__stack-item img {
+      max-width: 16px;
+      max-height: 16px;
     }
 
     .practical-solution-card__metric-value {
