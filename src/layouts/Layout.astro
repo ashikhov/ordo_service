@@ -19,6 +19,7 @@ const isLocalEnv = import.meta.env.APP_ENV === "local";
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>OrdoAI</title>
+    <slot name="head" />
   </head>
   <body class="page__body">
     <slot />

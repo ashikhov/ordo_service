@@ -1,7 +1,11 @@
 ---
+import { getImage } from "astro:assets";
 import Container from "./Container.astro";
 import SupTitle from "./SupTitle.astro";
 import Title from "./Title.astro";
+import personalAiPosterSrc from "../assets/images/personal-ai.png";
+
+const personalAiPoster = await getImage({ src: personalAiPosterSrc, format: "webp" });
 ---
 
 <section class="custom-ai section">
@@ -12,6 +16,19 @@ import Title from "./Title.astro";
     <Title class="custom-ai__title" level={3}>
       Собственная ИИ система - не помощник, а полноценный отдел, выполняющий работу ваших сотрудников вместо них
     </Title>
+    <div class="custom-ai__video-wrap">
+      <video
+        class="custom-ai__video"
+        src="/personal-ai.webm"
+        poster={personalAiPoster.src}
+        width={personalAiPoster.attributes.width}
+        height={personalAiPoster.attributes.height}
+        preload="auto"
+        muted
+        loop
+        playsinline
+        autoplay></video>
+    </div>
   </Container>
 </section>
 
@@ -29,6 +46,17 @@ import Title from "./Title.astro";
     text-align: center;
 
     color: var(--text-grey);
+  }
+
+  .custom-ai__video-wrap {
+    width: 100%;
+    max-width: 1676px;
+  }
+
+  .custom-ai__video {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   @media (max-width: 767px) {

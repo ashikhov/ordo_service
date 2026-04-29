@@ -15,6 +15,14 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
+  <link
+    slot="head"
+    rel="preload"
+    href="/hero.webm"
+    as="video"
+    type="video/webm"
+    fetchpriority="high"
+  />
   <Header />
   <main id="main-content" tabindex="-1">
     <Hero />

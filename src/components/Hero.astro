@@ -1,10 +1,29 @@
 ---
+import { getImage } from "astro:assets";
 import Container from "./Container.astro";
 import Title from "./Title.astro";
 import Button from "./Button.astro";
+import heroPosterSrc from "../assets/images/hero.png";
+
+const heroPoster = await getImage({ src: heroPosterSrc, format: "webp" });
 ---
 
 <section id="hero" class="hero section">
+  <div class="hero__media" aria-hidden="true">
+    <video
+      class="hero__video"
+      src="/hero.webm"
+      poster={heroPoster.src}
+      width={heroPoster.attributes.width}
+      height={heroPoster.attributes.height}
+      preload="auto"
+      muted
+      loop
+      playsinline
+      autoplay></video>
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="hero__bottom-fade" aria-hidden="true"></div>
   <Container class="hero__container">
     <div class="hero__content">
       <ul class="hero__list">
@@ -30,10 +49,80 @@ import Button from "./Button.astro";
   </Container>
 </section>
 
+<script>
+  const video = document.querySelector<HTMLVideoElement>("#hero .hero__video");
+  if (video) {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const applyMotionPreference = () => {
+      if (mq.matches) {
+        video.pause();
+        video.removeAttribute("autoplay");
+      } else {
+        video.setAttribute("autoplay", "");
+        void video.play().catch(() => {});
+      }
+    };
+    applyMotionPreference();
+    mq.addEventListener("change", applyMotionPreference);
+  }
+</script>
+
 <style>
   .hero {
+    --hero-padding-bottom: 73px;
+
+    position: relative;
+    overflow: hidden;
+
     padding-top: 164px;
-    padding-bottom: 73px;
+    padding-bottom: var(--hero-padding-bottom);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(3, 5, 12, 0.78) 0%, rgba(3, 5, 12, 0.35) 42%, rgba(3, 5, 12, 0.12) 100%);
+  }
+
+  .hero__bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: var(--hero-padding-bottom);
+    pointer-events: none;
+
+    background: linear-gradient(
+      to top,
+      var(--bg-black) 0%,
+      rgb(26 26 26 / 92%) 10%,
+      rgb(26 26 26 / 48%) 32%,
+      rgb(26 26 26 / 18%) 56%,
+      rgb(26 26 26 / 5%) 76%,
+      rgb(26 26 26 / 0%) 88%
+    );
+  }
+
+  .hero__container {
+    position: relative;
+    z-index: 3;
   }
 
   .hero__content {
@@ -117,7 +206,7 @@ import Button from "./Button.astro";
 
   @media (max-width: 1199px) {
     .hero {
-      padding-bottom: 0;
+      --hero-padding-bottom: 48px;
     }
 
     .hero__content {
@@ -150,6 +239,8 @@ import Button from "./Button.astro";
 
   @media (max-width: 767px) {
     .hero {
+      --hero-padding-bottom: 32px;
+
       padding-top: 112px;
     }
 
