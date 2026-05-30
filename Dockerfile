@@ -22,7 +22,7 @@ ENV ASTRO_TELEMETRY_DISABLED=1
 ENV ASTRO_DOCKER=1
 ENV DOCKER_BUILD=1
 ENV DATABASE_URL=file:/tmp/ordo-docker-build.sqlite
-ENV NODE_OPTIONS=--max-old-space-size=8192
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 RUN mkdir -p /app/data /tmp \
   && sed -i 's/\r$//' /app/scripts/docker-astro-build.sh \
