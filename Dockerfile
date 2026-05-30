@@ -19,7 +19,15 @@ RUN npm ci
 COPY . .
 
 ENV ASTRO_TELEMETRY_DISABLED=1
-RUN NODE_ENV=production npm run build
+ENV ASTRO_DOCKER=1
+ENV DOCKER_BUILD=1
+ENV DATABASE_URL=file:/tmp/ordo-docker-build.sqlite
+ENV NODE_OPTIONS=--max-old-space-size=8192
+
+RUN mkdir -p /app/data /tmp \
+  && sed -i 's/\r$//' /app/scripts/docker-astro-build.sh \
+  && chmod +x /app/scripts/docker-astro-build.sh \
+  && /app/scripts/docker-astro-build.sh
 
 FROM node:${NODE_MAJOR}-bookworm-slim AS runner
 
