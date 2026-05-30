@@ -25,21 +25,24 @@ const abilitySlides = [
     <div class="ability__row">
       <div class="ability__content">
         <Title class="ability__title" level={3}>
-          <span class="ability__title-chunks" aria-live="polite" role="list">
+          <span class="ability__title-chunks" aria-live="polite">
             {
               abilitySlides.map((slide, index) => (
-                <span class="ability__chunk-group" role="listitem">
-                  <button
-                    type="button"
-                    class:list={["ability__chunk", { "ability__chunk--active": index === 0 }]}
-                    data-chunk-index={index}
-                    aria-current={index === 0 ? "true" : undefined}
-                    aria-label={`Показать: ${slide.chunk}`}
-                  >
-                    <span class="ability__chunk-text">{slide.chunk}</span>
-                    <span class="ability__chunk-progress" aria-hidden="true" />
-                  </button>
-                </span>
+                <>
+                  <span class="ability__chunk-group">
+                    <button
+                      type="button"
+                      class:list={["ability__chunk", { "ability__chunk--active": index === 0 }]}
+                      data-chunk-index={index}
+                      aria-current={index === 0 ? "true" : undefined}
+                      aria-label={`Показать: ${slide.chunk}`}
+                    >
+                      <span class="ability__chunk-text">{slide.chunk}</span>
+                      <span class="ability__chunk-progress" aria-hidden="true" />
+                    </button>
+                  </span>
+                  {index < abilitySlides.length - 1 ? <span class="ability__chunk-sep">, </span> : null}
+                </>
               ))
             }
           </span>
@@ -95,30 +98,32 @@ const abilitySlides = [
   }
 
   .ability__title {
-    font-size: clamp(32px, 2.85vw, 55px) !important;
+    font-size: 55px !important;
     color: var(--text-grey);
   }
 
   .ability__title-chunks {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     text-align: left;
   }
 
   .ability__chunk-group {
-    display: block;
-    min-width: 0;
+    display: inline;
+  }
+
+  .ability__chunk-sep {
+    color: var(--text-grey);
+    white-space: pre;
   }
 
   .ability__chunk {
     position: relative;
-    display: inline-flex;
-    width: auto;
+    display: inline-block;
     max-width: 100%;
     margin: 0;
-    padding: 0 0 6px;
+    padding: 0;
     border: none;
     background: none;
     font: inherit;
@@ -132,9 +137,7 @@ const abilitySlides = [
   }
 
   .ability__chunk-text {
-    display: block;
-    max-width: 12ch;
-    text-wrap: balance;
+    display: inline;
   }
 
   .ability__chunk-progress {
@@ -216,31 +219,11 @@ const abilitySlides = [
 
   @media (max-width: 1919px) {
     .ability__title {
-      font-size: clamp(28px, 2.75vw, 45px) !important;
+      font-size: 45px;
     }
 
     .ability__row {
-      grid-template-columns: minmax(360px, 520px) 1fr;
-    }
-  }
-
-  @media (max-width: 1439px) and (min-width: 1200px) {
-    .ability__title {
-      font-size: 34px !important;
-    }
-
-    .ability__title-chunks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 20px;
-    }
-
-    .ability__chunk-text {
-      max-width: none;
-    }
-
-    .ability__row {
-      grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
-      gap: 28px;
+      grid-template-columns: 559px 1fr;
     }
   }
 
@@ -254,15 +237,6 @@ const abilitySlides = [
       font-size: 32px !important;
 
       margin-bottom: 20px;
-    }
-
-    .ability__title-chunks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 18px;
-    }
-
-    .ability__chunk-text {
-      max-width: none;
     }
 
     .ability__block {
@@ -298,11 +272,6 @@ const abilitySlides = [
       font-size: 22px !important;
 
       margin-bottom: 12px;
-    }
-
-    .ability__title-chunks {
-      grid-template-columns: 1fr;
-      gap: 8px;
     }
 
     .ability__block {
