@@ -5,7 +5,7 @@ import { leads as leadsTable } from "../../db/schema";
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
-  let body: { name?: unknown; phone?: unknown; comment?: unknown; contactMethod?: unknown };
+  let body: { name?: unknown; phone?: unknown; comment?: unknown; contactMethod?: unknown; personalDataConsent?: unknown };
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -19,6 +19,7 @@ export const POST: APIRoute = async ({ request }) => {
   const phone = String(body.phone ?? "").trim().slice(0, 40);
   const comment = String(body.comment ?? "").trim().slice(0, 500);
   const contactMethodRaw = String(body.contactMethod ?? "").trim().toLowerCase();
+  const hasPersonalDataConsent = body.personalDataConsent === true;
 
   if (name.length < 2) {
     return new Response(JSON.stringify({ error: "Укажите имя" }), {
@@ -37,6 +38,13 @@ export const POST: APIRoute = async ({ request }) => {
   const contactMethod = contactMethodRaw;
   if (!/^[a-z0-9_-]{1,32}$/.test(contactMethod)) {
     return new Response(JSON.stringify({ error: "Выберите способ связи" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  if (!hasPersonalDataConsent) {
+    return new Response(JSON.stringify({ error: "Подтвердите согласие на обработку персональных данных" }), {
       status: 400,
       headers: { "Content-Type": "application/json" },
     });

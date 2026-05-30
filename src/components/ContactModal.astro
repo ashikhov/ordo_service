@@ -182,7 +182,7 @@ const modalContactMethodOptions = [
     width: min(720px, 100%);
     max-height: min(900px, calc(100vh - 40px));
     max-height: min(900px, calc(100dvh - 40px));
-    padding: 134px 132px 134px;
+    padding: 108px 132px 96px;
     overflow: hidden;
 
     background: var(--bg-bridge);
@@ -201,6 +201,28 @@ const modalContactMethodOptions = [
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+
+    scrollbar-color: rgba(255, 115, 54, 0.78) rgba(255, 255, 255, 0.06);
+    scrollbar-width: thin;
+  }
+
+  .contact-dialog__scroller::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .contact-dialog__scroller::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .contact-dialog__scroller::-webkit-scrollbar-thumb {
+    border: 2px solid rgba(36, 36, 36, 0.94);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff7336 0%, #ffcd90 100%);
+  }
+
+  .contact-dialog__scroller::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffa568 0%, #ffd477 100%);
   }
 
   .contact-dialog__corner {
@@ -282,7 +304,7 @@ const modalContactMethodOptions = [
     line-height: 110%;
     letter-spacing: -0.56px;
 
-    margin: 0 0 60px;
+    margin: 0 0 46px;
 
     text-align: center;
 
@@ -297,15 +319,15 @@ const modalContactMethodOptions = [
   }
 
   .contact-dialog__form .contact-form__form {
-    gap: 48px;
+    gap: 34px;
   }
 
   .contact-dialog__form .contact-form__fields {
-    gap: 40px;
+    gap: 30px;
   }
 
   .contact-dialog__form .contact-form__submit {
-    margin-top: 16px;
+    margin-top: 8px;
     height: 56px;
   }
 
@@ -314,7 +336,11 @@ const modalContactMethodOptions = [
   }
 
   .contact-dialog__form .contact-method-tabs__label {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+  }
+
+  .contact-dialog__form .contact-form__consent {
+    margin-top: -10px;
   }
 
   .contact-dialog:not([aria-hidden="true"]) .contact-dialog__overlay {
@@ -339,7 +365,13 @@ const modalContactMethodOptions = [
 
     .contact-dialog__panel {
       width: min(680px, 100%);
-      padding: 92px 64px 64px;
+      padding: 84px 64px 56px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .contact-dialog__scroller {
+      overflow-y: hidden;
     }
   }
 
@@ -372,6 +404,10 @@ const modalContactMethodOptions = [
       max-height: none;
       padding: 96px 20px 80px;
       border-radius: 0;
+    }
+
+    .contact-dialog__scroller {
+      overflow-y: auto;
     }
 
     .contact-dialog__close {
@@ -407,6 +443,10 @@ const modalContactMethodOptions = [
 
     .contact-dialog__form .contact-form__submit {
       margin-top: 40px;
+    }
+
+    .contact-dialog__form .contact-form__consent {
+      margin-top: 8px;
     }
   }
 

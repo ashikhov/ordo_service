@@ -12,57 +12,70 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
 
 <footer class="footer">
   <Container class="footer__container">
-    <div class="footer__col footer__content">
-      <div class="footer__line footer__line--white">
-        <div class="footer__item">ИП Шихов Александр Сергеевич</div>
-        <div class="footer__item">ИНН 772413501687</div>
+    <div class="footer__main">
+      <div class="footer__requisites">
+        <div class="footer__requisite">ИП Шихов Александр Сергеевич</div>
+        <div class="footer__requisite">ИНН 772413501687</div>
       </div>
-      <div class="footer__line footer__line--grey">
-        <a href="#" class="footer__item">Политика конфиденциальности</a>
-        <div class="footer__item">© 2026 «Orda AI»</div>
+
+      <div class="footer__right">
+        <ul class="footer__contacts">
+          <li class="footer__contact">
+            <a href={`tel:${phoneE164}`} class="footer__contact-link">{phoneDisplay}</a>
+          </li>
+          <li class="footer__contact">
+            <a href={`mailto:${email}`} class="footer__contact-link">{email}</a>
+          </li>
+        </ul>
+        <div class="footer__socials">
+          <a href={telegramUrl} class="footer__social" aria-label="Написать в Telegram" target="_blank" rel="noopener noreferrer">
+            <svg
+              class="footer__social-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="70"
+              height="70"
+              viewBox="0 0 70 70"
+              fill="none"
+              aria-hidden="true"
+              ><rect width="69.781" height="69.781" fill="#ff7336" rx="34.891"></rect><path
+                fill="#f5f5f5"
+                d="m48.847 21.985-5.243 27.372s-.734 1.898-2.749.988L28.758 40.74l-.056-.029c1.634-1.52 14.305-13.317 14.859-13.852.857-.828.325-1.321-.67-.695L24.173 38.472l-7.221-2.516s-1.137-.418-1.246-1.328c-.11-.912 1.283-1.405 1.283-1.405l29.438-11.959s2.419-1.1 2.419.721"
+              ></path></svg
+            >
+          </a>
+          <a href={whatsappUrl} class="footer__social" aria-label="Написать в WhatsApp" target="_blank" rel="noopener noreferrer">
+            <svg
+              class="footer__social-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="70"
+              height="70"
+              viewBox="0 0 70 70"
+              fill="none"
+              aria-hidden="true"
+              ><rect width="69.781" height="69.781" fill="#ff7336" rx="34.891"></rect><path
+                fill="#fafafa"
+                d="M48.72 21.044c-3.447-3.435-8.043-5.343-12.893-5.343-10.084 0-18.254 8.141-18.254 18.19 0 3.18.893 6.36 2.425 9.032l-2.553 9.413 9.702-2.544c2.68 1.4 5.616 2.163 8.68 2.163 10.084 0 18.254-8.141 18.254-18.19-.128-4.707-1.915-9.287-5.362-12.721m-4.085 19.335c-.383 1.018-2.17 2.035-3.064 2.163a7.2 7.2 0 0 1-2.808-.128c-.639-.254-1.532-.508-2.553-1.017-4.596-1.908-7.532-6.488-7.787-6.87-.255-.254-1.915-2.416-1.915-4.706s1.15-3.307 1.532-3.816.894-.509 1.277-.509h.893c.255 0 .638-.127 1.021.763s1.277 3.18 1.404 3.308a.81.81 0 0 1 0 .763c-.127.254-.255.509-.51.763s-.51.636-.638.763c-.256.255-.51.51-.256.89.256.51 1.15 1.909 2.553 3.18 1.787 1.527 3.192 2.036 3.702 2.29.51.255.766.128 1.021-.127.256-.254 1.15-1.272 1.404-1.78.256-.51.639-.382 1.022-.255s2.68 1.272 3.063 1.526c.51.255.766.382.894.51.127.38.127 1.271-.255 2.289"
+              ></path></svg
+            >
+          </a>
+        </div>
       </div>
     </div>
-    <div class="footer__col footer__right">
-      <ul class="footer__contacts">
-        <li class="footer__contact">
-          <a href={`tel:${phoneE164}`} class="footer__contact-link">{phoneDisplay}</a>
-        </li>
-        <li class="footer__contact">
-          <a href={`mailto:${email}`} class="footer__contact-link">{email}</a>
-        </li>
-      </ul>
-      <div class="footer__socials">
-        <a href={telegramUrl} class="footer__social" aria-label="Написать в Telegram" target="_blank" rel="noopener noreferrer">
-          <svg
-            class="footer__social-icon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="70"
-            height="70"
-            viewBox="0 0 70 70"
-            fill="none"
-            aria-hidden="true"
-            ><rect width="69.781" height="69.781" fill="#ff7336" rx="34.891"></rect><path
-              fill="#f5f5f5"
-              d="m48.847 21.985-5.243 27.372s-.734 1.898-2.749.988L28.758 40.74l-.056-.029c1.634-1.52 14.305-13.317 14.859-13.852.857-.828.325-1.321-.67-.695L24.173 38.472l-7.221-2.516s-1.137-.418-1.246-1.328c-.11-.912 1.283-1.405 1.283-1.405l29.438-11.959s2.419-1.1 2.419.721"
-            ></path></svg
-          >
+
+    <div class="footer__bottom">
+      <nav class="footer__legal" aria-label="Юридическая информация">
+        <a href="#privacy-policy" class="footer__legal-link" data-legal-modal-trigger data-legal-doc="privacy">
+          Политика конфиденциальности
         </a>
-        <a href={whatsappUrl} class="footer__social" aria-label="Написать в WhatsApp" target="_blank" rel="noopener noreferrer">
-          <svg
-            class="footer__social-icon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="70"
-            height="70"
-            viewBox="0 0 70 70"
-            fill="none"
-            aria-hidden="true"
-            ><rect width="69.781" height="69.781" fill="#ff7336" rx="34.891"></rect><path
-              fill="#fafafa"
-              d="M48.72 21.044c-3.447-3.435-8.043-5.343-12.893-5.343-10.084 0-18.254 8.141-18.254 18.19 0 3.18.893 6.36 2.425 9.032l-2.553 9.413 9.702-2.544c2.68 1.4 5.616 2.163 8.68 2.163 10.084 0 18.254-8.141 18.254-18.19-.128-4.707-1.915-9.287-5.362-12.721m-4.085 19.335c-.383 1.018-2.17 2.035-3.064 2.163a7.2 7.2 0 0 1-2.808-.128c-.639-.254-1.532-.508-2.553-1.017-4.596-1.908-7.532-6.488-7.787-6.87-.255-.254-1.915-2.416-1.915-4.706s1.15-3.307 1.532-3.816.894-.509 1.277-.509h.893c.255 0 .638-.127 1.021.763s1.277 3.18 1.404 3.308a.81.81 0 0 1 0 .763c-.127.254-.255.509-.51.763s-.51.636-.638.763c-.256.255-.51.51-.256.89.256.51 1.15 1.909 2.553 3.18 1.787 1.527 3.192 2.036 3.702 2.29.51.255.766.128 1.021-.127.256-.254 1.15-1.272 1.404-1.78.256-.51.639-.382 1.022-.255s2.68 1.272 3.063 1.526c.51.255.766.382.894.51.127.38.127 1.271-.255 2.289"
-            ></path></svg
-          >
+        <a href="#personal-data-consent" class="footer__legal-link" data-legal-modal-trigger data-legal-doc="consent">
+          Согласие на обработку персональных данных
         </a>
-      </div>
+        <a href="#cookie-policy" class="footer__legal-link" data-legal-modal-trigger data-legal-doc="cookies">
+          Политика использования cookies
+        </a>
+      </nav>
+
+      <div class="footer__copyright">© 2026 «Orda AI»</div>
     </div>
   </Container>
 </footer>
@@ -75,16 +88,18 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
 
   .footer__container {
     display: flex;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .footer__content {
-    display: flex;
     flex-direction: column;
+    gap: 44px;
   }
 
-  .footer__line {
+  .footer__main {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .footer__requisites {
     font-size: 30px;
     font-style: normal;
     font-weight: 500;
@@ -92,16 +107,51 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
     letter-spacing: 0.3px;
 
     display: flex;
-    align-items: center;
-    gap: 28px;
+    flex-direction: column;
+    gap: 14px;
 
     color: var(--text-white);
   }
 
-  .footer__line--grey {
-    gap: 40px;
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
 
-    margin-top: auto;
+  .footer__legal {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 115%;
+    letter-spacing: 0.22px;
+
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 34px;
+    order: 2;
+
+    color: var(--text-grey);
+  }
+
+  .footer__legal-link {
+    white-space: nowrap;
+
+    color: inherit;
+    transition: color var(--transition-base);
+  }
+
+  .footer__copyright {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 115%;
+    letter-spacing: 0.22px;
+
+    flex: 0 0 auto;
+    white-space: nowrap;
+    order: 1;
 
     color: var(--text-grey);
   }
@@ -133,12 +183,19 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
   .footer__right {
     display: flex;
     align-items: flex-start;
-    gap: 100px;
+    justify-content: flex-end;
+    gap: 72px;
+    flex: 0 0 auto;
   }
 
   .footer__socials {
     display: flex;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .footer__social-icon {
+    width: 62px;
+    height: 62px;
   }
 
   .footer__social-icon rect,
@@ -155,6 +212,10 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .footer__legal-link:hover {
+      color: var(--accent-primery);
+    }
+
     .footer__social:hover .footer__social-icon rect {
       fill: var(--text-white);
     }
@@ -170,7 +231,32 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
       padding-bottom: 74px;
     }
 
+    .footer__container {
+      gap: 40px;
+    }
+
+    .footer__main {
+      gap: 36px;
+    }
+
+    .footer__requisites {
+      font-size: 24px;
+    }
+
+    .footer__legal,
+    .footer__copyright {
+      font-size: 20px;
+    }
+
+    .footer__contact-link {
+      font-size: 34px;
+    }
+
     .footer__right {
+      gap: 24px;
+    }
+
+    .footer__legal {
       gap: 24px;
     }
   }
@@ -182,25 +268,27 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
     }
 
     .footer__container {
-      flex-direction: column;
       gap: 60px;
     }
 
-    .footer__content {
-      gap: 48px;
-    }
-
-    .footer__line {
-      align-items: flex-start;
+    .footer__main,
+    .footer__bottom {
       flex-direction: column;
-      gap: 20px;
+      align-items: flex-start;
+      gap: 32px;
     }
 
     .footer__right {
-      gap: 100px;
+      justify-content: space-between;
+      gap: 48px;
     }
 
-    .footer__contact-link {
+    .footer__legal {
+      flex-wrap: wrap;
+    }
+
+    .footer__copyright {
+      white-space: normal;
     }
   }
 
@@ -210,12 +298,33 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
       padding-bottom: 100px;
     }
 
-    .footer__content {
-      gap: 70px;
+    .footer__container {
+      gap: 44px;
     }
 
-    .footer__line {
+    .footer__main,
+    .footer__bottom {
+      gap: 28px;
+    }
+
+    .footer__requisites {
+      flex-direction: column;
       font-size: 20px;
+      gap: 12px;
+    }
+
+    .footer__legal {
+      font-size: 17px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer__legal-link {
+      white-space: normal;
+    }
+
+    .footer__copyright {
+      font-size: 17px;
     }
 
     .footer__contact-link {
@@ -225,7 +334,7 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
     .footer__right {
       flex-direction: column;
 
-      gap: 10px;
+      gap: 24px;
     }
 
     .footer__socials {
@@ -239,8 +348,13 @@ const { phoneDisplay, phoneE164, email, telegramUrl, whatsappUrl } = settings;
   }
 
   @media (max-width: 374px) {
-    .footer__line {
+    .footer__requisites {
       font-size: 18px;
+    }
+
+    .footer__legal,
+    .footer__copyright {
+      font-size: 16px;
     }
 
     .footer__contact-link {

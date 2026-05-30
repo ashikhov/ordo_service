@@ -6,6 +6,8 @@ import "../styles/base.css";
 import "../styles/variables.css";
 import "../styles/utilites.css";
 import ContactModal from "../components/ContactModal.astro";
+import CookieConsent from "../components/CookieConsent.astro";
+import LegalModal from "../components/LegalModal.astro";
 
 const isLocalEnv = import.meta.env.APP_ENV === "local";
 ---
@@ -24,6 +26,8 @@ const isLocalEnv = import.meta.env.APP_ENV === "local";
   <body class="page__body">
     <slot />
     <ContactModal />
+    <LegalModal />
+    <CookieConsent />
   </body>
 </html>
 
