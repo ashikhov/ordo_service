@@ -3,17 +3,21 @@ import Container from "./Container.astro";
 import SupTitle from "./SupTitle.astro";
 import Title from "./Title.astro";
 import Button from "./Button.astro";
-import { Image } from "astro:assets";
-import abilityPreview from "../assets/images/ability-preview.svg";
+import financeLottie from "../assets/lottie/finance.json?url";
+import documentsLottie from "../assets/lottie/documents.json?url";
+import salesLottie from "../assets/lottie/sales.json?url";
+import communicationLottie from "../assets/lottie/communication.json?url";
+import optimizationLottie from "../assets/lottie/optimization.json?url";
+import monitoringLottie from "../assets/lottie/monitoring.json?url";
 
-/** Один слайд = чанк заголовка (до запятой) + картинка превью */
+/** Один слайд = чанк заголовка (до запятой) + Lottie-анимация */
 const abilitySlides = [
-  { chunk: "Управление финансами", image: abilityPreview },
-  { chunk: "документооборот", image: abilityPreview },
-  { chunk: "планирование  продаж", image: abilityPreview },
-  { chunk: "общение", image: abilityPreview },
-  { chunk: "оптимизация", image: abilityPreview },
-  { chunk: "мониторинг и ...", image: abilityPreview },
+  { chunk: "Управление финансами", animation: financeLottie },
+  { chunk: "документооборот", animation: documentsLottie },
+  { chunk: "планирование продаж", animation: salesLottie },
+  { chunk: "общение", animation: communicationLottie },
+  { chunk: "оптимизация", animation: optimizationLottie },
+  { chunk: "мониторинг и ...", animation: monitoringLottie },
 ] as const;
 ---
 
@@ -60,13 +64,10 @@ const abilitySlides = [
             {
               abilitySlides.map(slide => (
                 <div class="swiper-slide">
-                  <Image
-                    class="ability__preview-image"
-                    src={slide.image}
-                    alt=""
-                    width={920}
-                    height={741}
-                    loading="lazy"
+                  <div
+                    class="ability__preview-lottie"
+                    data-lottie-src={slide.animation}
+                    aria-hidden="true"
                   />
                 </div>
               ))
@@ -208,13 +209,21 @@ const abilitySlides = [
     display: flex;
     align-items: center;
     justify-content: center;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .ability__preview-image {
+  .ability__preview-lottie {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ability__preview-lottie svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   @media (max-width: 1919px) {
@@ -294,9 +303,23 @@ const abilitySlides = [
   import Swiper from "swiper";
   import type { Swiper as SwiperType } from "swiper/types";
   import { Autoplay, EffectFade } from "swiper/modules";
+  import lottie, { type AnimationItem } from "lottie-web";
   import "swiper/css/effect-fade";
 
   const AUTOPLAY_DELAY_MS = 5000;
+  const SLIDE_TRANSITION_MS = 900;
+
+  function playActiveLottie(animations: AnimationItem[], activeIndex: number) {
+    animations[activeIndex]?.goToAndPlay(0, true);
+  }
+
+  function stopInactiveLotties(animations: AnimationItem[], activeIndex: number) {
+    animations.forEach((animation, index) => {
+      if (index !== activeIndex) {
+        animation.goToAndStop(0, true);
+      }
+    });
+  }
 
   function syncChunkUi(root: HTMLElement, swiper: SwiperType) {
     const index = swiper.activeIndex;
@@ -329,11 +352,24 @@ const abilitySlides = [
     const el = root?.querySelector<HTMLElement>(".ability__preview-slider");
     if (!root || !el) return;
 
+    const animations = Array.from(root.querySelectorAll<HTMLElement>(".ability__preview-lottie")).map(container =>
+      lottie.loadAnimation({
+        container,
+        renderer: "svg",
+        loop: true,
+        autoplay: false,
+        path: container.dataset.lottieSrc ?? "",
+        rendererSettings: {
+          preserveAspectRatio: "xMidYMid meet",
+        },
+      })
+    );
+
     const swiper = new Swiper(el, {
       modules: [Autoplay, EffectFade],
       effect: "fade",
       fadeEffect: { crossFade: true },
-      speed: 500,
+      speed: SLIDE_TRANSITION_MS,
       rewind: true,
       allowTouchMove: false,
       autoplay: {
@@ -344,10 +380,16 @@ const abilitySlides = [
       on: {
         init(s) {
           syncChunkUi(root, s);
+          playActiveLottie(animations, s.activeIndex);
+          stopInactiveLotties(animations, s.activeIndex);
         },
         slideChange(s) {
           syncChunkUi(root, s);
+          playActiveLottie(animations, s.activeIndex);
           setActiveProgress(root, 0);
+        },
+        slideChangeTransitionEnd(s) {
+          stopInactiveLotties(animations, s.activeIndex);
         },
         autoplayTimeLeft(_s, timeLeft, ratioRemaining) {
           const fill = 1 - ratioRemaining;
