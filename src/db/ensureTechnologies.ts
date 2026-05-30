@@ -1,12 +1,11 @@
 import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import type Database from "better-sqlite3";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, "..", "..");
+const root = process.cwd();
 
 const UPLOAD_REL = "/uploads/seed";
+const uploadsDir = process.env.UPLOADS_DIR || join(root, "public", "uploads");
 
 const DEFAULT_TECH_SEED: {
   slug: string;
@@ -52,7 +51,7 @@ function ensureDir(p: string) {
 
 function copySeedIcon(relFromSrc: string, destName: string): string {
   const src = join(root, "src", relFromSrc);
-  const destDir = join(root, "public", "uploads", "seed");
+  const destDir = join(uploadsDir, "seed");
   ensureDir(destDir);
   const dest = join(destDir, destName);
   copyFileSync(src, dest);
@@ -76,7 +75,10 @@ export function ensureTechnologiesTable(sqlite: Database.Database): void {
   `);
 
   const cnt = sqlite.prepare("SELECT COUNT(*) AS c FROM technologies").get() as { c: number };
-  if (cnt.c > 0) return;
+  if (cnt.c > 0) {
+    DEFAULT_TECH_SEED.forEach(row => copySeedIcon(row.srcRel, row.destName));
+    return;
+  }
 
   const ins = sqlite.prepare(`
     INSERT INTO technologies (sort_order, slug, label, logo_url, logo_alt, logo_width, logo_height)

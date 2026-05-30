@@ -25,11 +25,12 @@ services:
       HOST: 0.0.0.0
       PORT: "4321"
       DATABASE_URL: file:/app/data/site.sqlite
+      UPLOADS_DIR: /app/dist/client/uploads
       SESSION_SECRET: ${SESSION_SECRET}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
     volumes:
       - ordo-data:/app/data
-      - ordo-uploads:/app/public/uploads
+      - ordo-uploads:/app/dist/client/uploads
     networks:
       - web
 

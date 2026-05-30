@@ -1,11 +1,13 @@
 #!/bin/sh
 set -eu
 
-# Том на /app/public/uploads при первом запуске пустой — копируем файлы из снимка образа (иначе пропадут upload'ы из сборки).
-if [ ! -d /app/public/uploads/seed ]; then
-  mkdir -p /app/public/uploads
+# Том с uploads при первом запуске пустой — копируем файлы из снимка образа (иначе пропадут upload'ы из сборки).
+UPLOADS_DIR="${UPLOADS_DIR:-/app/public/uploads}"
+
+if [ ! -d "$UPLOADS_DIR/seed" ]; then
+  mkdir -p "$UPLOADS_DIR"
   if [ -d /opt/ordo-seed/public-uploads ]; then
-    cp -a /opt/ordo-seed/public-uploads/. /app/public/uploads/
+    cp -a /opt/ordo-seed/public-uploads/. "$UPLOADS_DIR/"
   fi
 fi
 

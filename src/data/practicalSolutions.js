@@ -1,8 +1,8 @@
 import mrDoorsLogo from "../assets/images/mr-doors-logo.png";
 import avatar from "../assets/images/avatar.png";
-import autogenIcon from "../assets/icons/autogen.svg";
-import langchainIcon from "../assets/icons/langchain.svg";
-import llamaindexIcon from "../assets/icons/llamaindex.svg";
+import autogenIcon from "../assets/icons/autogen.svg?url";
+import langchainIcon from "../assets/icons/langchain.svg?url";
+import llamaindexIcon from "../assets/icons/llamaindex.svg?url";
 
 const cards = [
   {

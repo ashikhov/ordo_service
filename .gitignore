@@ -18,7 +18,7 @@ pnpm-debug.log*
 .env.production
 
 # local database
-data/
+/data/
 public/uploads/*
 !public/uploads/.gitkeep
 

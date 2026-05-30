@@ -52,7 +52,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const here = dirname(fileURLToPath(import.meta.url));
   const root = resolve(here, "..", "..", "..", "..");
-  const publicUploads = join(root, "public", "uploads");
+  const publicUploads = process.env.UPLOADS_DIR || join(root, "public", "uploads");
   mkdirSync(publicUploads, { recursive: true });
   const diskPath = join(publicUploads, name);
   writeFileSync(diskPath, buf);

@@ -38,12 +38,14 @@ RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/public ./public
+COPY --from=builder /app/src/assets/icons ./src/assets/icons
+COPY --from=builder /app/src/assets/icons ./dist/src/assets/icons
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN sed -i 's/\r$//' /docker-entrypoint.sh \
   && chmod +x /docker-entrypoint.sh
 
-RUN mkdir -p /app/data /app/public/uploads
+RUN mkdir -p /app/data /app/public/uploads /app/dist/client/uploads
 
 COPY --from=builder /app/public/uploads /opt/ordo-seed/public-uploads
 
