@@ -89,7 +89,7 @@ const heroPoster = await getImage({ src: heroPosterSrc, format: "webp" });
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: -660px 10px;
+    object-position: center;
     pointer-events: none;
   }
 
@@ -243,6 +243,10 @@ const heroPoster = await getImage({ src: heroPosterSrc, format: "webp" });
       --hero-padding-bottom: 32px;
 
       padding-top: 112px;
+    }
+
+    .hero__video {
+      object-position: -660px 10px;
     }
 
     .hero__content {
